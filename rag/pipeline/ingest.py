@@ -79,16 +79,22 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
                 figure_image.image_bytes,
                 content_type=figure_image.content_type,
             )
-            from rag.captioning.vlm_caption import caption_figure  # lazy: avoid loading the HF Inference client at import time
+            if el.text:
+                # A PDF-native "Figure N: ..." caption was found adjacent to this
+                # figure during parsing -- ground truth from the paper's authors,
+                # so prefer it over a VLM re-describing the cropped image.
+                caption = el.text
+            else:
+                from rag.captioning.vlm_caption import caption_figure  # lazy: avoid loading the HF Inference client at import time
 
-            try:
-                caption = caption_figure(figure_image)
-            except Exception as e:
-                # A single bad caption call (rate limit, model cold-start, network
-                # blip) shouldn't sink the whole paper's text+table chunks -- skip
-                # just this figure, still uploaded to the object store above.
-                log.warning("Caption failed for %s figure %s: %s", paper.arxiv_id, el.image_path, e)
-                continue
+                try:
+                    caption = caption_figure(figure_image)
+                except Exception as e:
+                    # A single bad caption call (rate limit, model cold-start, network
+                    # blip) shouldn't sink the whole paper's text+table chunks -- skip
+                    # just this figure, still uploaded to the object store above.
+                    log.warning("Caption failed for %s figure %s: %s", paper.arxiv_id, el.image_path, e)
+                    continue
             pending.append(
                 (
                     caption,

@@ -25,8 +25,12 @@ class Settings(BaseSettings):
     bedrock_embedding_model_id: str = "amazon.titan-embed-image-v1"
 
     # --- figure captioning (VLM, via HF Inference API -- no local download) ---
+    # Qwen2.5-VL's only live provider (featherless-ai) silently drops image
+    # input and answers text-only; gemma-3-27b-it via scaleway actually
+    # processes the image (verified via prompt_tokens scaling with image size).
     hf_token: str | None = None
-    caption_model: str = "Qwen/Qwen2.5-VL-7B-Instruct"
+    caption_model: str = "google/gemma-3-27b-it"
+    caption_provider: str = "scaleway"
 
     # --- pdf parsing ---
     parsing_strategy: str = "hi_res"  # unstructured strategy: hi_res needed for table/figure bbox

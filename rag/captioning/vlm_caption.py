@@ -1,8 +1,8 @@
 """Caption a figure/illustration with a vision-language model so it can be
 embedded and retrieved through the same text embedding space as everything else.
 
-Uses Qwen2.5-VL via the Hugging Face Inference API -- no local model download,
-no GPU required.
+Uses a VLM via the Hugging Face Inference API (see Settings.caption_model /
+caption_provider) -- no local model download, no GPU required.
 """
 import base64
 
@@ -21,7 +21,7 @@ _PROMPT = (
 
 def caption_figure(figure: FigureImage) -> str:
     settings = get_settings()
-    client = InferenceClient(model=settings.caption_model, token=settings.hf_token)
+    client = InferenceClient(model=settings.caption_model, provider=settings.caption_provider, token=settings.hf_token)
 
     data_uri = f"data:{figure.content_type};base64,{base64.standard_b64encode(figure.image_bytes).decode('utf-8')}"
 

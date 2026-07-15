@@ -10,6 +10,14 @@ Modality = Literal["text", "table", "figure"]
 
 @dataclass
 class BBox:
+    """Relative bounding box: each coordinate is a 0-1 fraction of the page's
+    width (x) or height (y), origin top-left. Source elements can report
+    coordinates in different native spaces (PixelSpace at the layout model's
+    resolution, PointSpace at 72 DPI, ...), so callers must multiply by
+    whatever pixel/point canvas they're actually rendering onto -- never
+    treat these as absolute pixels or points.
+    """
+
     x1: float
     y1: float
     x2: float
@@ -21,7 +29,10 @@ class ParsedElement:
     modality: Modality
     page_number: int
     bbox: BBox | None
-    text: str  # plain text (text elements) or serialized markdown (tables)
+    text: str  # plain text (text elements), serialized markdown (tables), or the
+    # PDF-native "Figure N: ..." caption if one was found adjacent to a figure
+    # (empty string means none was found; caller should call
+    # rag.captioning.vlm_caption.caption_figure() as a fallback)
     html: str | None = None  # raw HTML table, only for modality == "table"
     image_path: str | None = None  # local path to cropped image, only for modality == "figure"
     category: str | None = None  # raw unstructured category (e.g. "Title", "NarrativeText"); text elements only
