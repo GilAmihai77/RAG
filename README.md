@@ -1,0 +1,42 @@
+# Multimodal RAG
+
+Ingests arXiv papers and Hugging Face model cards, extracting text, tables,
+and figures as separate but jointly-searchable chunks. Text chunks, table
+markdown, and figure captions are all embedded into one vector space so a
+single hybrid (pgvector cosine + Postgres full-text) query retrieves across
+all three modalities.
+
+## Layout
+
+- `rag/sources/` -- discover candidate documents (arXiv API, HF Hub API)
+- `rag/parsing/` -- layout-aware PDF parsing (text/table/figure + page/bbox)
+- `rag/captioning/` -- VLM captioning for figures
+- `rag/embeddings/` -- swappable embedder (local sentence-transformers now, Bedrock Titan later)
+- `rag/storage/` -- object store (PDFs/images) + Postgres/pgvector chunk store
+- `rag/pipeline/` -- ingestion orchestration (fetch -> parse -> caption -> embed -> upsert)
+- `rag/retrieval/` -- hybrid query
+- `notebooks/` -- original exploratory notebooks; not used by the pipeline
+
+## Local dev
+
+```bash
+cp .env.example .env          # fill in ANTHROPIC_API_KEY at minimum
+docker compose up -d postgres
+pip install -e .
+alembic upgrade head           # creates documents/chunks tables + indexes
+
+# small local test run
+rag ingest --source arxiv --limit 10
+rag query "how do models handle long context windows?"
+```
+
+## Path to AWS
+
+1. Point `DATABASE_URL` at an Aurora PostgreSQL (pgvector) endpoint -- same
+   schema, same Alembic migrations, no code change.
+2. Set `STORAGE_BACKEND=s3` + `S3_BUCKET` -- swaps `LocalObjectStore` for
+   `S3ObjectStore` via `rag/storage/object_store.py`, no code change.
+3. Set `EMBEDDING_PROVIDER=bedrock` to switch to Titan Multimodal Embeddings
+   (requires a new Alembic migration to resize the `embedding` column to
+   match `EMBEDDING_DIM`).
+4. Containerize with the existing `Dockerfile` and run on ECS/Fargate.

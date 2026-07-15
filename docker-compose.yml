@@ -1,0 +1,40 @@
+services:
+  postgres:
+    # pgvector/pgvector ships the extension preinstalled. Pin the PG major
+    # version (16) to whatever Aurora PostgreSQL supports at deploy time --
+    # check the AWS docs for the current Aurora PostgreSQL version list before
+    # bumping this.
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://rag:rag@postgres:5432/rag
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /data/objects
+    volumes:
+      - ./data:/data
+      - hf_cache:/root/.cache/huggingface
+    command: ["--help"]
+
+volumes:
+  pg_data:
+  hf_cache:
