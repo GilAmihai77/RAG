@@ -1,11 +1,19 @@
 """Group unstructured's fine-grained text elements (title/paragraph/list-item)
 into passage-sized chunks for embedding, tracking the running section title.
 """
+import re
 from dataclasses import dataclass
 
-from rag.parsing.elements import ParsedElement
+from rag.parsing.elements import HEADING_RE, ParsedElement
 
 MAX_CHUNK_CHARS = 1200
+# ~15% of MAX_CHUNK_CHARS: carries the trailing sentence(s) of a chunk into
+# the next one so a chunk's opening line still has its preceding context.
+# Kept small enough that MAX_CHUNK_CHARS + OVERLAP_CHARS stays well under
+# e5-base-v2's 512-token ceiling (~340 tokens at ~4 chars/token).
+OVERLAP_CHARS = 150
+
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 
 @dataclass
@@ -15,32 +23,58 @@ class TextChunk:
     section_title: str | None
 
 
-def chunk_text_elements(elements: list[ParsedElement], max_chars: int = MAX_CHUNK_CHARS) -> list[TextChunk]:
+def _split_sentences(text: str) -> list[str]:
+    return [s for s in _SENTENCE_RE.split(text.strip()) if s]
+
+
+def chunk_text_elements(
+    elements: list[ParsedElement],
+    max_chars: int = MAX_CHUNK_CHARS,
+    overlap_chars: int = OVERLAP_CHARS,
+) -> list[TextChunk]:
     chunks: list[TextChunk] = []
-    buffer: list[str] = []
-    buffer_page: int | None = None
+    buffer: list[tuple[int, str]] = []  # (page_number, sentence)
     current_section: str | None = None
 
-    def flush():
-        if buffer:
-            chunks.append(TextChunk(text=" ".join(buffer).strip(), page_number=buffer_page, section_title=current_section))
-            buffer.clear()
+    def flush(carry_overlap: bool):
+        nonlocal buffer
+        if not buffer:
+            return
+        text = " ".join(s for _, s in buffer).strip()
+        chunks.append(TextChunk(text=text, page_number=buffer[0][0], section_title=current_section))
+
+        if not carry_overlap:
+            buffer = []
+            return
+
+        # Keep trailing sentences (never a partial one) up to overlap_chars
+        # as the next chunk's lead-in.
+        kept: list[tuple[int, str]] = []
+        kept_len = 0
+        for page, sentence in reversed(buffer):
+            kept.append((page, sentence))
+            kept_len += len(sentence)
+            if kept_len >= overlap_chars:
+                break
+        kept.reverse()
+        buffer = kept
 
     for el in elements:
         if el.modality != "text":
             continue
-        if el.category == "Title":
-            flush()
+        # unstructured's raw "Title" category isn't reliable as "this is a
+        # section heading" -- it also tags things like author-name lines the
+        # same way. Require heading-shaped text too, so a mistagged element
+        # can't corrupt current_section for everything downstream of it.
+        if el.category == "Title" and HEADING_RE.match(el.text.strip()):
+            flush(carry_overlap=False)  # new section -- don't blend context across it
             current_section = el.text.strip()
             continue
 
-        if buffer_page is None:
-            buffer_page = el.page_number
-        buffer.append(el.text.strip())
+        for sentence in _split_sentences(el.text):
+            buffer.append((el.page_number, sentence))
+            if sum(len(s) for _, s in buffer) >= max_chars:
+                flush(carry_overlap=True)
 
-        if sum(len(s) for s in buffer) >= max_chars:
-            flush()
-            buffer_page = None
-
-    flush()
+    flush(carry_overlap=False)
     return [c for c in chunks if c.text]

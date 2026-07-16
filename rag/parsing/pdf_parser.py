@@ -12,10 +12,33 @@ from pathlib import Path
 
 from unstructured.partition.pdf import partition_pdf
 
-from rag.parsing.elements import BBox, ParsedElement
+from rag.parsing.elements import BBox, HEADING_RE, ParsedElement
 
 _CAPTION_RE = re.compile(r"^(Figure|Table)\s+\d+", re.IGNORECASE)
-_HEADING_RE = re.compile(r"^(abstract|\d+(\.\d+)*\s+\S)", re.IGNORECASE)
+
+# Running heads, page numbers, and formulas: unstructured's hi_res OCR mangles
+# equations into meaningless character soup, and Header/Footer are never body
+# content -- none of these belong in a retrieval chunk.
+_NOISE_CATEGORIES = {"Header", "Footer", "Formula"}
+# hi_res frequently shreds rotated/sidebar text (e.g. the arXiv ID watermark)
+# into a run of 1-2 char elements; a real word/token is never this short.
+_MIN_TEXT_LEN = 3
+
+# Bare URLs (e.g. a code-release link inline in a footnote) and numeric
+# citation markers (e.g. "[27, 10, 53, 30, 48]" or "[1-3]") are noise for
+# retrieval/embedding -- they add tokens without adding meaning. URLs are
+# swapped for a placeholder rather than deleted outright so a lead-in phrase
+# like "Code available at ..." still reads as a complete sentence.
+_URL_RE = re.compile(r"https?://\S+")
+_CITATION_RE = re.compile(r"\[\d+(?:\s*[-,]\s*\d+)*\]")
+_EXTRA_SPACE_RE = re.compile(r"[ \t]{2,}")
+
+
+def _clean_text(text: str) -> str:
+    text = _URL_RE.sub("<url>", text)
+    text = _CITATION_RE.sub("", text)
+    text = _EXTRA_SPACE_RE.sub(" ", text)
+    return text.strip()
 
 
 def _first_heading_index(raw_elements: list, page_number: int) -> int | None:
@@ -32,7 +55,26 @@ def _first_heading_index(raw_elements: list, page_number: int) -> int | None:
         if (el.metadata.page_number or 0) != page_number:
             continue
         text = (el.text or "").strip()
-        if _HEADING_RE.match(text):
+        if HEADING_RE.match(text):
+            return i
+    return None
+
+
+# Acknowledgements/References/Bibliography headings aren't numbered, so they
+# never match HEADING_RE and never break the running section -- without this,
+# the whole citation list rides along as ordinary body text into the final
+# chunks. Unlike the front-matter case, unstructured often fuses this heading
+# into the same element as the paragraph that follows it (e.g. one element
+# reading "Acknowledgements We are grateful to..."), so matching only at the
+# very start of an element's text is what makes this reliable.
+_BACK_MATTER_RE = re.compile(r"^(acknowledge?ments?|references|bibliography)\b", re.IGNORECASE)
+
+
+def _first_back_matter_index(raw_elements: list) -> int | None:
+    """Index of the first back-matter-heading-like element in the whole document."""
+    for i, el in enumerate(raw_elements):
+        text = (el.text or "").strip()
+        if _BACK_MATTER_RE.match(text):
             return i
     return None
 
@@ -100,6 +142,7 @@ def parse_pdf(
     )
 
     page1_heading_index = _first_heading_index(raw_elements, page_number=1)
+    back_matter_index = _first_back_matter_index(raw_elements)
 
     elements: list[ParsedElement] = []
     consumed_caption_indices: set[int] = set()
@@ -111,11 +154,21 @@ def parse_pdf(
         page_number = el.metadata.page_number or 0
         bbox = _bbox_from_coordinates(el.metadata.coordinates)
 
+        if page_number == 1 and page1_heading_index is not None and i < page1_heading_index:
+            # front matter above the first heading (title, author/affiliation
+            # block) -- Document.title already comes from source metadata
+            # (ArxivPaper.title), not from this parse, so none of it is
+            # chunk-worthy regardless of category (Table misclassification,
+            # author names tagged Title, the paper's own title, ...)
+            continue
+
+        if back_matter_index is not None and i >= back_matter_index:
+            # acknowledgements/references/bibliography onward -- not
+            # retrieval-worthy content, and citation entries have no bbox/page
+            # structure worth preserving anyway
+            continue
+
         if category == "Table":
-            if page_number == 1 and page1_heading_index is not None and i < page1_heading_index:
-                # front matter above the first heading (title/author/affiliation
-                # block) misclassified as a table -- see _first_heading_index
-                continue
             elements.append(
                 ParsedElement(
                     modality="table",
@@ -145,14 +198,17 @@ def parse_pdf(
                 )
             )
         else:
-            if not el.text or not el.text.strip():
+            if category in _NOISE_CATEGORIES:
+                continue
+            text = _clean_text(el.text or "")
+            if len(text) < _MIN_TEXT_LEN:
                 continue
             elements.append(
                 ParsedElement(
                     modality="text",
                     page_number=page_number,
                     bbox=bbox,
-                    text=el.text,
+                    text=text,
                     category=category,
                 )
             )

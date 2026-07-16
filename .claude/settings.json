@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Read(C:\\Users\\GILAMI~1\\AppData\\Local\\Temp\\claude\\**)"
+      "Read(C:\\Users\\GILAMI~1\\AppData\\Local\\Temp\\claude\\**)",
+      "Read(//d/conda/envs/torch/**)"
     ]
   }
 }

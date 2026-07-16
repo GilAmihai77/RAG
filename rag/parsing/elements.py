@@ -2,10 +2,16 @@
 so downstream modules like chunking/tables can be used/tested without pulling
 in the PDF parsing stack.
 """
+import re
 from dataclasses import dataclass
 from typing import Literal
 
 Modality = Literal["text", "table", "figure"]
+
+# Shared between pdf_parser (front-matter detection) and chunking (section-title
+# tracking) -- kept here so chunking.py doesn't have to import the unstructured-
+# dependent pdf_parser module just for this pattern.
+HEADING_RE = re.compile(r"^(abstract|\d+(\.\d+)*\s+\S)", re.IGNORECASE)
 
 
 @dataclass

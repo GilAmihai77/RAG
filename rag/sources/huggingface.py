@@ -104,7 +104,9 @@ def discover_models(
                 tags=m.tags or [],
                 downloads=m.downloads or 0,
                 likes=m.likes or 0,
-                paper_arxiv_id=_extract_arxiv_id(f"{card.get('paper', '')} {card.get('citation', '')}"),
+                # HF auto-tags a repo with "arxiv:XXXX.XXXXX" whenever its README links an
+                # arXiv paper -- cardData.paper/citation are rarely filled in, so check tags too.
+                paper_arxiv_id=_extract_arxiv_id(f"{card.get('paper', '')} {card.get('citation', '')} {' '.join(m.tags or [])}"),
                 description=description,
                 intended_use=_clean_text(card.get("intended_use", "")),
                 limitations=_clean_text(card.get("limitations", "")),
