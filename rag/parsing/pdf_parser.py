@@ -14,7 +14,10 @@ from unstructured.partition.pdf import partition_pdf
 
 from rag.parsing.elements import BBox, HEADING_RE, ParsedElement
 
-_CAPTION_RE = re.compile(r"^(Figure|Table)\s+\d+", re.IGNORECASE)
+_CAPTION_RES = {
+    "Figure": re.compile(r"^Figure\s+\d+", re.IGNORECASE),
+    "Table": re.compile(r"^Table\s+\d+", re.IGNORECASE),
+}
 
 # Running heads, page numbers, and formulas: unstructured's hi_res OCR mangles
 # equations into meaningless character soup, and Header/Footer are never body
@@ -23,6 +26,20 @@ _NOISE_CATEGORIES = {"Header", "Footer", "Formula"}
 # hi_res frequently shreds rotated/sidebar text (e.g. the arXiv ID watermark)
 # into a run of 1-2 char elements; a real word/token is never this short.
 _MIN_TEXT_LEN = 3
+
+# A table of contents misclassified as a Table by the layout model (seen on
+# survey papers): TOC lines are full of leader-dot runs ("Introduction .... 3")
+# which never appear in a real data table.
+_LEADER_DOTS_RE = re.compile(r"\.{4,}")
+_TOC_LEADER_FRACTION = 0.05
+
+
+def _is_toc_like(text: str) -> bool:
+    if not text:
+        return False
+    leader_chars = sum(len(m) for m in _LEADER_DOTS_RE.findall(text))
+    return leader_chars / len(text) > _TOC_LEADER_FRACTION
+
 
 # Bare URLs (e.g. a code-release link inline in a footnote) and numeric
 # citation markers (e.g. "[27, 10, 53, 30, 48]" or "[1-3]") are noise for
@@ -79,25 +96,47 @@ def _first_back_matter_index(raw_elements: list) -> int | None:
     return None
 
 
-def _adjacent_caption(raw_elements: list, index: int, page_number: int) -> tuple[str, int] | None:
-    """Look at the next element for a PDF-native caption like "Figure 2: ...".
+# How many elements away from a float to look for its caption. Immediate
+# adjacency isn't enough: hi_res sometimes shears fragments off a table (e.g.
+# column headers as standalone UncategorizedText elements) that land between
+# the caption and the Table element in reading order.
+_CAPTION_SEARCH_WINDOW = 5
 
-    Academic PDFs place caption text immediately after the figure/table float in
-    reading order. When present it's ground truth (the authors' own words) and
+
+def _adjacent_caption(raw_elements: list, index: int, page_number: int, kind: str) -> tuple[str, int] | None:
+    """Look near a float element for a PDF-native caption like
+    "Figure 2: ..." / "Table 3: ...".
+
+    Academic convention puts figure captions below the figure and table
+    captions above the table, so the preferred direction depends on `kind`
+    ("Figure" or "Table") -- but both sides are tried, since layouts vary.
+    The caption itself is frequently misclassified by the layout model (e.g.
+    a table caption tagged NarrativeText), so category alone can't be
+    trusted; requiring the kind-specific "<kind> N" prefix is what keeps a
+    plain body paragraph ("In Table 3 rows (A), ...") from being swallowed as
+    a caption. The scan in each direction stops at a page change or another
+    Table/Image, so a caption is never stolen across a neighboring float.
+    When a caption is found it's ground truth (the authors' own words) and
     free, unlike a VLM re-describing the cropped image -- so prefer it over
     calling out to caption_figure() when we can find one.
     """
-    if index + 1 >= len(raw_elements):
-        return None
-    nxt = raw_elements[index + 1]
-    if (nxt.metadata.page_number or 0) != page_number:
-        return None
-    if nxt.category not in ("FigureCaption", "Caption", "NarrativeText"):
-        return None
-    text = (nxt.text or "").strip()
-    if not _CAPTION_RE.match(text):
-        return None
-    return text, index + 1
+    caption_re = _CAPTION_RES[kind]
+    before = range(index - 1, max(index - 1 - _CAPTION_SEARCH_WINDOW, -1), -1)
+    after = range(index + 1, min(index + 1 + _CAPTION_SEARCH_WINDOW, len(raw_elements)))
+    directions = (after, before) if kind == "Figure" else (before, after)
+    for direction in directions:
+        for j in direction:
+            el = raw_elements[j]
+            if (el.metadata.page_number or 0) != page_number:
+                break
+            if el.category in ("Table", "Image"):
+                break
+            if el.category not in ("FigureCaption", "Caption", "NarrativeText"):
+                continue
+            text = (el.text or "").strip()
+            if caption_re.match(text):
+                return text, j
+    return None
 
 
 def _bbox_from_coordinates(coordinates) -> BBox | None:
@@ -144,8 +183,22 @@ def parse_pdf(
     page1_heading_index = _first_heading_index(raw_elements, page_number=1)
     back_matter_index = _first_back_matter_index(raw_elements)
 
-    elements: list[ParsedElement] = []
+    # Pre-pass: attach PDF-native captions to table/figure floats. This can't
+    # happen inside the main loop -- a table's caption sits *above* it in
+    # reading order, so the loop would have already emitted it as a text
+    # element by the time it reaches the table.
+    captions: dict[int, str] = {}  # float element index -> caption text
     consumed_caption_indices: set[int] = set()
+    for i, el in enumerate(raw_elements):
+        if el.category not in ("Table", "Image"):
+            continue
+        kind = "Table" if el.category == "Table" else "Figure"
+        found = _adjacent_caption(raw_elements, i, el.metadata.page_number or 0, kind)
+        if found is not None and found[1] not in consumed_caption_indices:
+            captions[i] = found[0]
+            consumed_caption_indices.add(found[1])
+
+    elements: list[ParsedElement] = []
     for i, el in enumerate(raw_elements):
         if i in consumed_caption_indices:
             continue
@@ -169,6 +222,10 @@ def parse_pdf(
             continue
 
         if category == "Table":
+            if _is_toc_like(el.text or ""):
+                # a table of contents, not a data table -- the sections it
+                # lists are already chunked as text, so this is pure noise
+                continue
             elements.append(
                 ParsedElement(
                     modality="table",
@@ -176,18 +233,19 @@ def parse_pdf(
                     bbox=bbox,
                     text=el.text,
                     html=getattr(el.metadata, "text_as_html", None),
+                    caption=captions.get(i),
+                    # cropped table image (extract_image_block_types includes
+                    # "Table") -- used as VLM input when the table has no
+                    # caption and no parseable headers to embed
+                    image_path=getattr(el.metadata, "image_path", None),
                 )
             )
         elif category == "Image":
             image_path = getattr(el.metadata, "image_path", None)
             if image_path is None:
                 continue
-            caption = _adjacent_caption(raw_elements, i, page_number)
-            if caption is not None:
-                caption_text, caption_index = caption
-                consumed_caption_indices.add(caption_index)
-            else:
-                caption_text = ""  # filled in later by rag.captioning.vlm_caption
+            # empty caption -> filled in later by rag.captioning.vlm_caption
+            caption_text = captions.get(i, "")
             elements.append(
                 ParsedElement(
                     modality="figure",

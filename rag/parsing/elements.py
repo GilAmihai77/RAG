@@ -40,5 +40,7 @@ class ParsedElement:
     # (empty string means none was found; caller should call
     # rag.captioning.vlm_caption.caption_figure() as a fallback)
     html: str | None = None  # raw HTML table, only for modality == "table"
+    caption: str | None = None  # PDF-native "Table N: ..." caption, only for modality == "table"
+    # (figure captions live in `text`, see above)
     image_path: str | None = None  # local path to cropped image, only for modality == "figure"
     category: str | None = None  # raw unstructured category (e.g. "Title", "NarrativeText"); text elements only

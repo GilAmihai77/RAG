@@ -51,14 +51,18 @@ class Chunk(Base):
     bbox_x2: Mapped[float | None] = mapped_column(Float, nullable=True)
     bbox_y2: Mapped[float | None] = mapped_column(Float, nullable=True)
 
-    # what actually got embedded: raw text for text chunks, markdown for tables,
-    # VLM caption for figures -- always populated so retrieval is modality-agnostic
+    # what actually got embedded: raw text for text chunks, semantic-only text
+    # for tables (caption + headers + row labels -- never numeric cells, see
+    # rag.parsing.tables.table_embedding_text), caption for figures -- always
+    # populated so retrieval is modality-agnostic. The full table grid / figure
+    # image is only materialized into LLM context for final top-k chunks
+    # (rag.retrieval.context.build_context).
     text_for_embedding: Mapped[str] = mapped_column(Text, nullable=False)
 
     # modality-specific payloads, only one populated depending on `modality`
     table_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     image_uri: Mapped[str | None] = mapped_column(String, nullable=True)  # ObjectStore URI
-    caption: Mapped[str | None] = mapped_column(Text, nullable=True)  # figure only
+    caption: Mapped[str | None] = mapped_column(Text, nullable=True)  # figure/table only
 
     embedding_model: Mapped[str] = mapped_column(String, nullable=False)
     embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIM), nullable=False)

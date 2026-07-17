@@ -50,10 +50,21 @@ def query(
     modality: str = typer.Option(None, help="Restrict to text | table | figure"),
 ):
     """Run a hybrid (vector + full-text) query against the chunk store."""
+    from rag.retrieval.context import build_context
+
     results = retrieve(text, k=k, modality=modality)
-    for i, r in enumerate(results, start=1):
+    # skip image fetch: the CLI prints text, so the URI is enough
+    blocks = build_context(results, include_images=False)
+    for i, (r, block) in enumerate(zip(results, blocks), start=1):
         typer.echo(f"\n[{i}] {r.modality} | doc={r.doc_id} | page={r.page_number} | score={r.combined_score:.4f}")
-        typer.echo(f"    {r.text_for_embedding[:200]}")
+        if block.modality == "table":
+            for line in block.text.splitlines():
+                typer.echo(f"    {line}")
+        elif block.modality == "figure":
+            typer.echo(f"    {block.text[:200]}")
+            typer.echo(f"    image: {block.image_uri}")
+        else:
+            typer.echo(f"    {block.text[:200]}")
 
 
 if __name__ == "__main__":

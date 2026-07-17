@@ -17,7 +17,7 @@ from pathlib import Path
 
 from huggingface_hub import HfApi
 
-from rag.sources.huggingface import discover_models
+from rag.sources.huggingface import discover_models, semantic_tags
 
 OUT_DIR = Path(__file__).parent / "objects" / "model_card_inspections"
 
@@ -55,6 +55,8 @@ def main():
             w(f"[raw] cardData={json.dumps(info.cardData or {}, indent=2, default=str)[:2000]}")
             w("")
             w(f"[parsed] title={card.title!r}")
+            w(f"[parsed] pipeline_tag={card.pipeline_tag!r} base_model={card.base_model!r} datasets={card.datasets}")
+            w(f"[parsed] semantic_tags={semantic_tags(card.tags)}")
             w(f"[parsed] paper_arxiv_id={card.paper_arxiv_id}")
             w(f"[parsed] description={card.description!r}")
             w(f"[parsed] intended_use={card.intended_use!r}")

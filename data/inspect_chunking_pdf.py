@@ -19,6 +19,7 @@ import fitz  # pymupdf -- unused directly, but must be imported before unstructu
 # data/inspect_page.py, which hits the same ordering requirement)
 
 from rag.parsing.pdf_parser import parse_pdf
+from rag.parsing.tables import table_embedding_text, table_to_json
 from rag.pipeline.chunking import chunk_text_elements
 
 DEFAULT_PDF = Path(__file__).parent / "objects" / "sample_5pages.pdf"
@@ -62,7 +63,12 @@ def main():
             w("")
 
         for i, el in enumerate(table_elements):
-            w(f"=== table[{i}] page={el.page_number} ===")
+            w(f"=== table[{i}] page={el.page_number} caption={el.caption!r} ===")
+            embed_text = table_embedding_text(el.caption, table_to_json(el))
+            w(f"--- embedding text ({'VLM-summary fallback at ingest' if not embed_text else 'semantic'}) ---")
+            for line in embed_text.splitlines():
+                w(textwrap.fill(line, width=args.width))
+            w("--- raw grid text (context-only, never embedded) ---")
             w(textwrap.fill(el.text, width=args.width))
             w("")
 

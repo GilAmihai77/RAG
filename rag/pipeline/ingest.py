@@ -10,12 +10,13 @@ import tempfile
 from pathlib import Path
 
 import requests
+from sqlalchemy import delete
 
 from rag.config import get_settings
 from rag.embeddings import get_embedder
 from rag.parsing.figures import load_figure_image
 from rag.parsing.pdf_parser import parse_pdf
-from rag.parsing.tables import table_to_json, table_to_markdown
+from rag.parsing.tables import table_embedding_text, table_to_json
 from rag.pipeline.chunking import chunk_text_elements
 from rag.sources.arxiv import ArxivPaper
 from rag.sources.huggingface import HFModelCard
@@ -59,14 +60,37 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
 
         for el in table_elements:
             table_json = table_to_json(el)
-            markdown = table_to_markdown(table_json)
+            # Embed only the table's semantic text (caption/headers/row
+            # labels) -- numeric cells dilute a mean-pooled embedding and
+            # match no natural-language query. The full grid still reaches
+            # the LLM as markdown when this chunk survives final top-k
+            # retrieval (rag.retrieval.context.build_context).
+            text_for_embedding = table_embedding_text(el.caption, table_json)
+            caption = el.caption
+            if not text_for_embedding and el.image_path:
+                # No caption and no parseable headers -- summarize the
+                # table's cropped image with the VLM instead.
+                from rag.captioning.vlm_caption import caption_table  # lazy: avoid loading the HF Inference client at import time
+
+                try:
+                    caption = caption_table(load_figure_image(el.image_path))
+                    text_for_embedding = caption
+                except Exception as e:
+                    log.warning("Table summary failed for %s page %s: %s", paper.arxiv_id, el.page_number, e)
+            if not text_for_embedding:
+                # No semantic text obtainable at all -- skip the table rather
+                # than embed a wall of numbers (same policy as figures whose
+                # caption call fails).
+                log.warning("Skipping table on page %s of %s: no semantic text to embed", el.page_number, paper.arxiv_id)
+                continue
             pending.append(
                 (
-                    markdown,
+                    text_for_embedding,
                     dict(
                         modality="table",
                         page_number=el.page_number,
                         table_json=table_json,
+                        caption=caption,
                         bbox=el.bbox,
                     ),
                 )
@@ -119,6 +143,9 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
                     doc_metadata={"categories": paper.categories, "published": paper.published, "abstract": paper.abstract},
                 )
             )
+            # Re-ingesting the same paper (merge above) must replace its
+            # chunks, not pile new rows on top of the old embeddings.
+            session.execute(delete(Chunk).where(Chunk.doc_id == paper.arxiv_id))
             for (text, kwargs), embedding in zip(pending, embeddings):
                 bbox = kwargs.pop("bbox", None)
                 session.add(
@@ -141,11 +168,25 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
 
 
 def ingest_hf_model(model: HFModelCard) -> None:
-    """HF model cards are text-only -- one chunk per card, no PDF parsing needed."""
+    """HF model cards are text-only: one summary chunk (metadata header +
+    cleaned description) always, plus one chunk per extracted README section
+    (intended use / limitations / training), mirroring how paper sections
+    carry a section_title."""
     settings = get_settings()
     embedder = get_embedder()
 
-    embedding = embedder.embed_text([model.retrieval_text], is_query=False)[0]
+    card_chunks: list[tuple[str, str | None]] = [(model.retrieval_text, None)]
+    for section_title, section_text in (
+        ("Intended use", model.intended_use),
+        ("Limitations", model.limitations),
+        ("Training", model.training_summary),
+    ):
+        if section_text:
+            # prefix the model id so a section chunk stays self-describing
+            # when it's retrieved without its siblings
+            card_chunks.append((f"{model.hf_id} | {section_title}\n{section_text}", section_title))
+
+    embeddings = embedder.embed_text([text for text, _ in card_chunks], is_query=False)
 
     with get_session() as session:
         session.merge(
@@ -157,16 +198,18 @@ def ingest_hf_model(model: HFModelCard) -> None:
                 doc_metadata={"tags": model.tags, "downloads": model.downloads, "paper_arxiv_id": model.paper_arxiv_id},
             )
         )
-        session.add(
-            Chunk(
-                doc_id=model.hf_id,
-                modality="text",
-                page_number=None,
-                section_title=None,
-                text_for_embedding=model.retrieval_text,
-                embedding_model=settings.local_embedding_model
-                if settings.embedding_provider == "local"
-                else settings.bedrock_embedding_model_id,
-                embedding=embedding.tolist(),
+        session.execute(delete(Chunk).where(Chunk.doc_id == model.hf_id))
+        for (text, section_title), embedding in zip(card_chunks, embeddings):
+            session.add(
+                Chunk(
+                    doc_id=model.hf_id,
+                    modality="text",
+                    page_number=None,
+                    section_title=section_title,
+                    text_for_embedding=text,
+                    embedding_model=settings.local_embedding_model
+                    if settings.embedding_provider == "local"
+                    else settings.bedrock_embedding_model_id,
+                    embedding=embedding.tolist(),
+                )
             )
-        )

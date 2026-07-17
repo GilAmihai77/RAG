@@ -2,9 +2,11 @@
 combined with a weighted sum -- the SQL-native successor to the notebook's
 manual embedding + TF-IDF fusion (notebooks/retrieve_and_rank.ipynb).
 
-Because text chunks, table markdown, and figure captions are all embedded
-into the same vector space (see rag.embeddings), one query here searches
-across all three modalities; pass `modality` to restrict to one.
+Because text chunks, table captions/headers, and figure captions are all
+embedded into the same vector space (see rag.embeddings), one query here
+searches across all three modalities; pass `modality` to restrict to one.
+Full table grids and figure images enter the pipeline only after final top-k
+selection (rag.retrieval.context.build_context).
 """
 from dataclasses import dataclass
 from typing import Any, Literal

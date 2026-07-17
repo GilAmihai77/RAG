@@ -11,15 +11,24 @@ from huggingface_hub import InferenceClient
 from rag.config import get_settings
 from rag.parsing.figures import FigureImage
 
+# Direct instructions only -- no "You are indexing..." role framing, which
+# small caption VLMs tend to echo back into the caption itself, polluting the
+# embedded text with boilerplate. "From a scientific paper" stays: it's a fact
+# about the input that primes for axes/metrics vocabulary, not a persona.
 _PROMPT = (
-    "You are indexing a figure extracted from a scientific paper for retrieval. "
-    "Write a concise (2-4 sentence) description of what this figure shows: "
+    "Describe in 2-4 sentences what this figure from a scientific paper shows: "
     "chart type, axes/variables if visible, key trend or comparison, and any "
-    "caption-like text baked into the image. Do not speculate beyond what's visible."
+    "caption-like text baked into the image. Do not speculate beyond what is visible."
+)
+
+_TABLE_PROMPT = (
+    "Summarize in 1-2 sentences what this table from a scientific paper reports: "
+    "what is being compared or measured, and along which dimensions (column/row "
+    "headings). Do not list the numeric values. Do not speculate beyond what is visible."
 )
 
 
-def caption_figure(figure: FigureImage) -> str:
+def caption_figure(figure: FigureImage, prompt: str = _PROMPT) -> str:
     settings = get_settings()
     client = InferenceClient(model=settings.caption_model, provider=settings.caption_provider, token=settings.hf_token)
 
@@ -31,10 +40,16 @@ def caption_figure(figure: FigureImage) -> str:
                 "role": "user",
                 "content": [
                     {"type": "image_url", "image_url": {"url": data_uri}},
-                    {"type": "text", "text": _PROMPT},
+                    {"type": "text", "text": prompt},
                 ],
             }
         ],
         max_tokens=300,
     )
     return response.choices[0].message.content.strip()
+
+
+def caption_table(table_image: FigureImage) -> str:
+    """VLM summary of a table's cropped image -- the embedding-text fallback
+    for tables with no PDF-native caption and no parseable headers/labels."""
+    return caption_figure(table_image, prompt=_TABLE_PROMPT)

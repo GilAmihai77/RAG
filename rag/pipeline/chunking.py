@@ -35,16 +35,24 @@ def chunk_text_elements(
     chunks: list[TextChunk] = []
     buffer: list[tuple[int, str]] = []  # (page_number, sentence)
     current_section: str | None = None
+    # False right after a carry_overlap flush, until a new sentence is
+    # appended -- catches the case where a section boundary lands immediately
+    # after a max_chars flush, which would otherwise re-emit the carried
+    # overlap verbatim as its own chunk (a pure duplicate of the previous
+    # chunk's tail, with no new content).
+    buffer_has_new_content = True
 
     def flush(carry_overlap: bool):
-        nonlocal buffer
+        nonlocal buffer, buffer_has_new_content
         if not buffer:
             return
-        text = " ".join(s for _, s in buffer).strip()
-        chunks.append(TextChunk(text=text, page_number=buffer[0][0], section_title=current_section))
+        if buffer_has_new_content:
+            text = " ".join(s for _, s in buffer).strip()
+            chunks.append(TextChunk(text=text, page_number=buffer[0][0], section_title=current_section))
 
         if not carry_overlap:
             buffer = []
+            buffer_has_new_content = True
             return
 
         # Keep trailing sentences (never a partial one) up to overlap_chars
@@ -58,6 +66,7 @@ def chunk_text_elements(
                 break
         kept.reverse()
         buffer = kept
+        buffer_has_new_content = False
 
     for el in elements:
         if el.modality != "text":
@@ -73,6 +82,7 @@ def chunk_text_elements(
 
         for sentence in _split_sentences(el.text):
             buffer.append((el.page_number, sentence))
+            buffer_has_new_content = True
             if sum(len(s) for _, s in buffer) >= max_chars:
                 flush(carry_overlap=True)
 
