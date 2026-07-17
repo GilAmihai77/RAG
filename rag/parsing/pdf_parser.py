@@ -29,8 +29,11 @@ _MIN_TEXT_LEN = 3
 
 # A table of contents misclassified as a Table by the layout model (seen on
 # survey papers): TOC lines are full of leader-dot runs ("Introduction .... 3")
-# which never appear in a real data table.
-_LEADER_DOTS_RE = re.compile(r"\.{4,}")
+# which never appear in a real data table. The dots may come through
+# space-separated (". . . .") depending on the extraction path, so each dot
+# unit allows an optional trailing space. A letter/digit between dots breaks
+# the run, so decimals ("4.92 25.8") and initials ("J. R. R.") never match.
+_LEADER_DOTS_RE = re.compile(r"(?:\.\s?){4,}")
 _TOC_LEADER_FRACTION = 0.05
 
 
