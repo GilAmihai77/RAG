@@ -26,7 +26,7 @@ class Base(DeclarativeBase):
 class Document(Base):
     __tablename__ = "documents"
 
-    doc_id: Mapped[str] = mapped_column(String, primary_key=True)  # e.g. arxiv_id or hf_id
+    doc_id: Mapped[str] = mapped_column(String, primary_key=True)  # source-prefixed: "arxiv:2607.11881v1" | "hf:org/model"
     source: Mapped[str] = mapped_column(String, nullable=False)  # "arxiv" | "huggingface"
     title: Mapped[str] = mapped_column(Text, nullable=False)
     raw_object_uri: Mapped[str | None] = mapped_column(String, nullable=True)  # original PDF in ObjectStore

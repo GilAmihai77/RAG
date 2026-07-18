@@ -38,6 +38,11 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
     embedder = get_embedder()
     object_store = get_object_store()
 
+    # doc_id is the primary key across BOTH sources, so it carries a source
+    # prefix ("arxiv:2607.11881v1" / "hf:org/model") -- uniqueness must not
+    # rest on arxiv and HF never minting the same id string.
+    doc_id = f"arxiv:{paper.arxiv_id}"
+
     pdf_bytes = _download_pdf(paper.pdf_url)
     raw_uri = object_store.put(f"arxiv/{paper.arxiv_id}.pdf", pdf_bytes, content_type="application/pdf")
 
@@ -136,7 +141,7 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
         with get_session() as session:
             session.merge(
                 Document(
-                    doc_id=paper.arxiv_id,
+                    doc_id=doc_id,
                     source="arxiv",
                     title=paper.title,
                     raw_object_uri=raw_uri,
@@ -145,12 +150,12 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
             )
             # Re-ingesting the same paper (merge above) must replace its
             # chunks, not pile new rows on top of the old embeddings.
-            session.execute(delete(Chunk).where(Chunk.doc_id == paper.arxiv_id))
+            session.execute(delete(Chunk).where(Chunk.doc_id == doc_id))
             for (text, kwargs), embedding in zip(pending, embeddings):
                 bbox = kwargs.pop("bbox", None)
                 session.add(
                     Chunk(
-                        doc_id=paper.arxiv_id,
+                        doc_id=doc_id,
                         text_for_embedding=text,
                         embedding_model=settings.local_embedding_model
                         if settings.embedding_provider == "local"
@@ -188,21 +193,23 @@ def ingest_hf_model(model: HFModelCard) -> None:
 
     embeddings = embedder.embed_text([text for text, _ in card_chunks], is_query=False)
 
+    # same source-prefix scheme as ingest_arxiv_paper
+    doc_id = f"hf:{model.hf_id}"
     with get_session() as session:
         session.merge(
             Document(
-                doc_id=model.hf_id,
+                doc_id=doc_id,
                 source="huggingface",
                 title=model.title,
                 raw_object_uri=None,
                 doc_metadata={"tags": model.tags, "downloads": model.downloads, "paper_arxiv_id": model.paper_arxiv_id},
             )
         )
-        session.execute(delete(Chunk).where(Chunk.doc_id == model.hf_id))
+        session.execute(delete(Chunk).where(Chunk.doc_id == doc_id))
         for (text, section_title), embedding in zip(card_chunks, embeddings):
             session.add(
                 Chunk(
-                    doc_id=model.hf_id,
+                    doc_id=doc_id,
                     modality="text",
                     page_number=None,
                     section_title=section_title,
