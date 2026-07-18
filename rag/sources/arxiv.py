@@ -56,6 +56,7 @@ def discover_papers(
     limit: int = 50,
     batch_size: int = 100,
     max_fetch: int = 2000,
+    skip_ids: set[str] | None = None,
 ) -> list[ArxivPaper]:
     """Page through the arXiv API until `limit` LLM-related papers published
     after `from_date` are found.
@@ -63,6 +64,11 @@ def discover_papers(
     `limit` counts papers that pass the date + keyword filters (i.e. papers the
     caller will actually ingest), not raw API entries -- `max_fetch` caps the
     raw entries scanned so a narrow filter can't page through the API forever.
+    `skip_ids` (versioned arxiv ids, e.g. "2607.15275v1") are already-ingested
+    papers: they're dropped before counting toward `limit`, so re-running with
+    an overlapping --since window still ingests `limit` *new* papers. A new
+    version of a known paper (v2 when v1 was ingested) is NOT skipped -- the
+    caller decides how to replace the old version.
     """
     papers: dict[str, ArxivPaper] = {}
 
@@ -80,11 +86,14 @@ def discover_papers(
                 continue
             page_all_older = False
 
+            arxiv_id = entry.id.split("/")[-1]
+            if skip_ids and arxiv_id in skip_ids:
+                continue
+
             text_blob = f"{entry.title} {entry.summary}"
             if not _contains_llm_keyword(text_blob):
                 continue
 
-            arxiv_id = entry.id.split("/")[-1]
             papers[arxiv_id] = ArxivPaper(
                 arxiv_id=arxiv_id,
                 title=entry.title.strip().replace("\n", " "),

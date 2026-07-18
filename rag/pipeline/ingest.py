@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 import requests
-from sqlalchemy import delete
+from sqlalchemy import delete, select
 
 from rag.config import get_settings
 from rag.embeddings import get_embedder
@@ -25,6 +25,25 @@ from rag.storage.models import Chunk, Document
 from rag.storage.object_store import get_object_store
 
 log = logging.getLogger(__name__)
+
+
+def existing_doc_ids() -> set[str]:
+    """Source-prefixed doc_ids already in the store ("arxiv:..." / "hf:...")."""
+    with get_session() as session:
+        return {row[0] for row in session.execute(select(Document.doc_id))}
+
+
+def delete_documents(doc_ids: list[str]) -> None:
+    """Remove documents and their chunks (e.g. an arXiv v1 superseded by v2).
+
+    Object-store artifacts (raw PDF, figure crops) are left in place -- the
+    store has no delete API, and orphaned files are harmless.
+    """
+    if not doc_ids:
+        return
+    with get_session() as session:
+        session.execute(delete(Chunk).where(Chunk.doc_id.in_(doc_ids)))
+        session.execute(delete(Document).where(Document.doc_id.in_(doc_ids)))
 
 
 def _download_pdf(pdf_url: str, timeout: int = 30) -> bytes:

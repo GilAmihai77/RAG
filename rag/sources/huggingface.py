@@ -191,6 +191,7 @@ def discover_models(
     min_downloads: int = 10,
     limit: int = 50,
     max_scan: int = 5000,
+    skip_ids: set[str] | None = None,
 ) -> list[HFModelCard]:
     """Scan the HF hub (most recently modified first) until `limit` cards pass
     all filters.
@@ -198,7 +199,9 @@ def discover_models(
     `limit` counts cards the caller will actually ingest, not raw hub entries --
     the filters (date, downloads, LLM keywords, junk floor) reject the vast
     majority of hub listings, so the scan is lazy and `max_scan` caps how many
-    raw entries it may consume.
+    raw entries it may consume. `skip_ids` (bare hf ids, e.g. "org/model") are
+    already-ingested cards, dropped before counting toward `limit` -- so a
+    re-run with an overlapping --since window still finds `limit` new cards.
     """
     api = HfApi()
     # cardData=True is required on top of full=True -- without it the list
@@ -215,6 +218,8 @@ def discover_models(
             if not created or created < cutoff_date:
                 continue
             if m.downloads is not None and m.downloads < min_downloads:
+                continue
+            if skip_ids and m.modelId in skip_ids:
                 continue
             if not _is_llm_model(m):
                 continue

@@ -1,15 +1,22 @@
 """Entrypoint: `rag ingest --source arxiv --limit 50`, `rag query "..."`."""
 import logging
+import re
 from datetime import datetime
 
 import typer
 
-from rag.pipeline.ingest import ingest_arxiv_paper, ingest_hf_model
+from rag.pipeline.ingest import delete_documents, existing_doc_ids, ingest_arxiv_paper, ingest_hf_model
 from rag.retrieval.retriever import retrieve
 from rag.sources import arxiv, huggingface
 
 app = typer.Typer()
 log = logging.getLogger(__name__)
+
+_ARXIV_VERSION_RE = re.compile(r"v\d+$")
+
+
+def _base_arxiv_id(arxiv_id: str) -> str:
+    return _ARXIV_VERSION_RE.sub("", arxiv_id)
 
 
 @app.command()
@@ -22,17 +29,28 @@ def ingest(
     before pointing DATABASE_URL/STORAGE_BACKEND at AWS.
     """
     from_date = datetime.strptime(since, "%Y-%m-%d")
+    existing = existing_doc_ids()  # already-ingested docs are skipped, not re-ingested
 
     if source == "arxiv":
-        papers = arxiv.discover_papers(from_date=from_date, limit=limit)
+        known_arxiv = {d.removeprefix("arxiv:") for d in existing if d.startswith("arxiv:")}
+        papers = arxiv.discover_papers(from_date=from_date, limit=limit, skip_ids=known_arxiv)
         for i, paper in enumerate(papers, start=1):
             typer.echo(f"[{i}/{len(papers)}] ingesting arxiv:{paper.arxiv_id} - {paper.title[:60]}")
+            # a known paper with the same base id but older version (v1 when
+            # this is v2) is superseded -- delete it only after the new
+            # version ingests successfully, so a failure can't lose both
+            superseded = [f"arxiv:{a}" for a in known_arxiv if _base_arxiv_id(a) == _base_arxiv_id(paper.arxiv_id)]
             try:
                 ingest_arxiv_paper(paper)
             except Exception as e:
                 log.exception("Failed to ingest arxiv:%s: %s", paper.arxiv_id, e)
+            else:
+                if superseded:
+                    typer.echo(f"    replacing superseded version(s): {', '.join(superseded)}")
+                    delete_documents(superseded)
     elif source == "huggingface":
-        models = huggingface.discover_models(cutoff_date=from_date, limit=limit)
+        known_hf = {d.removeprefix("hf:") for d in existing if d.startswith("hf:")}
+        models = huggingface.discover_models(cutoff_date=from_date, limit=limit, skip_ids=known_hf)
         for i, model in enumerate(models, start=1):
             typer.echo(f"[{i}/{len(models)}] ingesting hf:{model.hf_id}")
             try:
