@@ -189,66 +189,79 @@ def _as_list(value) -> list[str]:
 def discover_models(
     cutoff_date: datetime,
     min_downloads: int = 10,
-    limit: int = 10000,
+    limit: int = 50,
+    max_scan: int = 5000,
 ) -> list[HFModelCard]:
+    """Scan the HF hub (most recently modified first) until `limit` cards pass
+    all filters.
+
+    `limit` counts cards the caller will actually ingest, not raw hub entries --
+    the filters (date, downloads, LLM keywords, junk floor) reject the vast
+    majority of hub listings, so the scan is lazy and `max_scan` caps how many
+    raw entries it may consume.
+    """
     api = HfApi()
-    try:
-        # cardData=True is required on top of full=True -- without it the list
-        # endpoint omits card metadata entirely and every card parses as {}
-        # (no base_model/datasets/pipeline_tag, title falls back to repo id).
-        models = list(api.list_models(full=True, cardData=True, sort="lastModified", direction=-1, limit=limit))
-    except HfHubHTTPError as e:
-        raise RuntimeError(f"HF API error: {e}") from e
+    # cardData=True is required on top of full=True -- without it the list
+    # endpoint omits card metadata entirely and every card parses as {}
+    # (no base_model/datasets/pipeline_tag, title falls back to repo id).
+    models = api.list_models(full=True, cardData=True, sort="lastModified", direction=-1, limit=max_scan)
 
     results: list[HFModelCard] = []
-    for m in models:
-        created = m.created_at.replace(tzinfo=None) if m.created_at else None
-        if not created or created < cutoff_date:
-            continue
-        if m.downloads is not None and m.downloads < min_downloads:
-            continue
-        if not _is_llm_model(m):
-            continue
+    try:
+        for m in models:
+            if len(results) >= limit:
+                break
+            created = m.created_at.replace(tzinfo=None) if m.created_at else None
+            if not created or created < cutoff_date:
+                continue
+            if m.downloads is not None and m.downloads < min_downloads:
+                continue
+            if not _is_llm_model(m):
+                continue
 
-        card = m.cardData or {}
-        readme_text = ""
-        try:
-            readme_text = ModelCard.load(m.modelId).text
-        except Exception:
-            pass
+            card = m.cardData or {}
+            readme_text = ""
+            try:
+                readme_text = ModelCard.load(m.modelId).text
+            except Exception:
+                pass
 
-        description = _clean_text(card.get("description", "") or readme_text)
-        if len(description) < _MIN_DESCRIPTION_CHARS:
-            description = ""
-        description = _truncate_sentences(description, _MAX_DESCRIPTION_CHARS)
-        sections = _extract_sections(readme_text)
+            description = _clean_text(card.get("description", "") or readme_text)
+            if len(description) < _MIN_DESCRIPTION_CHARS:
+                description = ""
+            description = _truncate_sentences(description, _MAX_DESCRIPTION_CHARS)
+            sections = _extract_sections(readme_text)
 
-        tags = m.tags or []
-        if not description and not semantic_tags(tags):
-            # nothing semantic to embed at all -- prefer losing the card to
-            # embedding markup noise (same policy as caption-less tables)
-            continue
+            tags = m.tags or []
+            if not description and not semantic_tags(tags):
+                # nothing semantic to embed at all -- prefer losing the card to
+                # embedding markup noise (same policy as caption-less tables)
+                continue
 
-        base_models = _as_list(card.get("base_model"))
-        results.append(
-            HFModelCard(
-                hf_id=m.modelId,
-                title=card.get("model_name", m.modelId),
-                tags=tags,
-                downloads=m.downloads or 0,
-                likes=m.likes or 0,
-                # HF auto-tags a repo with "arxiv:XXXX.XXXXX" whenever its README links an
-                # arXiv paper -- cardData.paper/citation are rarely filled in, so check tags too.
-                paper_arxiv_id=_extract_arxiv_id(f"{card.get('paper', '')} {card.get('citation', '')} {' '.join(tags)}"),
-                description=description,
-                intended_use=sections.get("intended_use", "") or _clean_text(card.get("intended_use", "")),
-                limitations=sections.get("limitations", "") or _clean_text(card.get("limitations", "")),
-                training_summary=sections.get("training_summary", "") or _clean_text(card.get("training_data", "")),
-                created_at=created,
-                last_modified=m.lastModified,
-                pipeline_tag=card.get("pipeline_tag") or getattr(m, "pipeline_tag", None),
-                base_model=base_models[0] if base_models else None,
-                datasets=_as_list(card.get("datasets")),
+            base_models = _as_list(card.get("base_model"))
+            results.append(
+                HFModelCard(
+                    hf_id=m.modelId,
+                    title=card.get("model_name", m.modelId),
+                    tags=tags,
+                    downloads=m.downloads or 0,
+                    likes=m.likes or 0,
+                    # HF auto-tags a repo with "arxiv:XXXX.XXXXX" whenever its README links an
+                    # arXiv paper -- cardData.paper/citation are rarely filled in, so check tags too.
+                    paper_arxiv_id=_extract_arxiv_id(f"{card.get('paper', '')} {card.get('citation', '')} {' '.join(tags)}"),
+                    description=description,
+                    intended_use=sections.get("intended_use", "") or _clean_text(card.get("intended_use", "")),
+                    limitations=sections.get("limitations", "") or _clean_text(card.get("limitations", "")),
+                    training_summary=sections.get("training_summary", "") or _clean_text(card.get("training_data", "")),
+                    created_at=created,
+                    last_modified=m.lastModified,
+                    pipeline_tag=card.get("pipeline_tag") or getattr(m, "pipeline_tag", None),
+                    base_model=base_models[0] if base_models else None,
+                    datasets=_as_list(card.get("datasets")),
+                )
             )
-        )
+    except HfHubHTTPError as e:
+        # list_models is a lazy generator, so HTTP errors surface here during
+        # iteration, not at the call above
+        raise RuntimeError(f"HF API error: {e}") from e
     return results

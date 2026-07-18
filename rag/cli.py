@@ -15,7 +15,7 @@ log = logging.getLogger(__name__)
 @app.command()
 def ingest(
     source: str = typer.Option(..., help="arxiv | huggingface"),
-    limit: int = typer.Option(50, help="Max documents to ingest, for a quick local test run"),
+    limit: int = typer.Option(50, help="Documents to actually ingest (discovery keeps scanning until this many pass the filters)"),
     since: str = typer.Option("2025-01-01", help="Only include documents from this date onward (YYYY-MM-DD)"),
 ):
     """Discover + ingest a small batch of documents -- meant for local dry runs
@@ -24,17 +24,17 @@ def ingest(
     from_date = datetime.strptime(since, "%Y-%m-%d")
 
     if source == "arxiv":
-        papers = arxiv.discover_papers(from_date=from_date, max_results=limit, batch_size=min(limit, 100))
-        for i, paper in enumerate(papers[:limit], start=1):
-            typer.echo(f"[{i}/{min(limit, len(papers))}] ingesting arxiv:{paper.arxiv_id} - {paper.title[:60]}")
+        papers = arxiv.discover_papers(from_date=from_date, limit=limit)
+        for i, paper in enumerate(papers, start=1):
+            typer.echo(f"[{i}/{len(papers)}] ingesting arxiv:{paper.arxiv_id} - {paper.title[:60]}")
             try:
                 ingest_arxiv_paper(paper)
             except Exception as e:
                 log.exception("Failed to ingest arxiv:%s: %s", paper.arxiv_id, e)
     elif source == "huggingface":
         models = huggingface.discover_models(cutoff_date=from_date, limit=limit)
-        for i, model in enumerate(models[:limit], start=1):
-            typer.echo(f"[{i}/{min(limit, len(models))}] ingesting hf:{model.hf_id}")
+        for i, model in enumerate(models, start=1):
+            typer.echo(f"[{i}/{len(models)}] ingesting hf:{model.hf_id}")
             try:
                 ingest_hf_model(model)
             except Exception as e:

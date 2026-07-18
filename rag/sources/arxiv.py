@@ -53,23 +53,32 @@ def _fetch_page(search_query: str, start: int, batch_size: int) -> feedparser.Fe
 
 def discover_papers(
     from_date: datetime,
-    max_results: int = 4000,
+    limit: int = 50,
     batch_size: int = 100,
+    max_fetch: int = 2000,
 ) -> list[ArxivPaper]:
-    """Page through the arXiv API, keeping LLM-related papers published after `from_date`."""
+    """Page through the arXiv API until `limit` LLM-related papers published
+    after `from_date` are found.
+
+    `limit` counts papers that pass the date + keyword filters (i.e. papers the
+    caller will actually ingest), not raw API entries -- `max_fetch` caps the
+    raw entries scanned so a narrow filter can't page through the API forever.
+    """
     papers: dict[str, ArxivPaper] = {}
 
-    for start in range(0, max_results, batch_size):
+    for start in range(0, max_fetch, batch_size):
         feed = _fetch_page(SEARCH_QUERY, start=start, batch_size=batch_size)
         if not feed.entries:
             break
 
+        page_all_older = True
         for entry in feed.entries:
             if not hasattr(entry, "published"):
                 continue
             published = datetime.strptime(entry.published, "%Y-%m-%dT%H:%M:%SZ")
             if published < from_date:
                 continue
+            page_all_older = False
 
             text_blob = f"{entry.title} {entry.summary}"
             if not _contains_llm_keyword(text_blob):
@@ -85,5 +94,12 @@ def discover_papers(
                 updated=entry.updated,
                 pdf_url=next(l.href for l in entry.links if l.type == "application/pdf"),
             )
+            if len(papers) >= limit:
+                return list(papers.values())
+
+        if page_all_older:
+            # feed is sorted by submittedDate descending, so once an entire
+            # page predates from_date the remaining pages will too
+            break
 
     return list(papers.values())
