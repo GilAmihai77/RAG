@@ -6,11 +6,23 @@ the page and reports a bounding box + page number per element, plus keeps
 tables and figures as distinct element types instead of flattening everything
 to plain text.
 """
+import os
 import re
+import sys
 import tempfile
 from pathlib import Path
 
-from unstructured.partition.pdf import partition_pdf
+import fitz  # noqa: F401  -- PyMuPDF must load before unstructured pulls in onnxruntime, or onnxruntime's DLL import fails on this Windows/conda stack
+
+# tesseract.exe ships in the conda env's Library\bin, which isn't on PATH when
+# python is launched by absolute path (no `conda activate`) -- and unstructured's
+# hi_res OCR shells out to plain "tesseract". Prepend it so parsing works
+# regardless of how the interpreter was started.
+_CONDA_LIBRARY_BIN = Path(sys.prefix) / "Library" / "bin"
+if _CONDA_LIBRARY_BIN.is_dir() and str(_CONDA_LIBRARY_BIN) not in os.environ.get("PATH", "").split(os.pathsep):
+    os.environ["PATH"] = str(_CONDA_LIBRARY_BIN) + os.pathsep + os.environ.get("PATH", "")
+
+from unstructured.partition.pdf import partition_pdf  # noqa: E402
 
 from rag.parsing.elements import BBox, HEADING_RE, ParsedElement
 
