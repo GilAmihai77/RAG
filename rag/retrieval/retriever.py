@@ -3,7 +3,9 @@ fused with weighted Reciprocal Rank Fusion, then reranked by a cross-encoder.
 
 RRF works on ranks, not raw scores, so the unbounded ts_rank_cd scale and the
 [0,1] cosine scale never mix (a raw weighted sum let the vector term dominate
-regardless of alpha). The fused top rerank_candidates (default 30) then go
+regardless of alpha). The full-text branch matches query terms with OR
+semantics (partial coverage qualifies, fuller coverage ranks higher) rather
+than plainto_tsquery's all-terms AND. The fused top rerank_candidates (default 30) then go
 through a cross-encoder that scores each (query, chunk_text) pair jointly --
 one batched forward pass -- and the top k by that score are returned.
 
@@ -47,7 +49,18 @@ def _vector_literal(vec: np.ndarray) -> str:
 
 _HYBRID_SQL = text(
     """
-    WITH vector_ranked AS (
+    WITH or_query AS (
+        -- plainto_tsquery ANDs every term, which drops a chunk over one
+        -- missing word; re-join the lexemes with OR so partial coverage still
+        -- matches, and let ts_rank_cd's cover-density scoring rank fuller,
+        -- tighter coverage higher. An empty tsquery (all stopwords) matches
+        -- nothing, same as before.
+        SELECT CASE WHEN raw.q = ''::tsquery THEN raw.q
+                    ELSE to_tsquery('english', replace(raw.q::text, ' & ', ' | '))
+               END AS tsq
+        FROM (SELECT plainto_tsquery('english', :query_text) AS q) raw
+    ),
+    vector_ranked AS (
         SELECT chunk_id,
                1 - (embedding <=> (:query_embedding)::vector) AS vector_score,
                ROW_NUMBER() OVER (ORDER BY embedding <=> (:query_embedding)::vector) AS rank
@@ -61,11 +74,10 @@ _HYBRID_SQL = text(
                ROW_NUMBER() OVER (ORDER BY text_score DESC) AS rank
         FROM (
             SELECT chunk_id,
-                   ts_rank_cd(to_tsvector('english', text_for_embedding),
-                              plainto_tsquery('english', :query_text)) AS text_score
-            FROM chunks
+                   ts_rank_cd(to_tsvector('english', text_for_embedding), or_query.tsq) AS text_score
+            FROM chunks, or_query
             WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
-              AND to_tsvector('english', text_for_embedding) @@ plainto_tsquery('english', :query_text)
+              AND to_tsvector('english', text_for_embedding) @@ or_query.tsq
             ORDER BY text_score DESC
             LIMIT :candidate_k
         ) matches
