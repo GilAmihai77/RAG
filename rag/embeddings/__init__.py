@@ -1,12 +1,19 @@
+from functools import lru_cache
+
 from rag.config import get_settings
 from rag.embeddings.base import Embedder
 
 
+@lru_cache
 def get_embedder() -> Embedder:
     """Factory that returns the configured Embedder implementation.
 
     Swap EMBEDDING_PROVIDER in .env (local -> bedrock) to change backend
     without touching any calling code -- both implement the same interface.
+
+    Cached: constructing LocalEmbedder loads the SentenceTransformer and
+    re-checks model files against the HF Hub (~3.7s) -- without the cache
+    every retrieve()/ingest call paid that, not just the first.
     """
     settings = get_settings()
     if settings.embedding_provider == "local":
