@@ -26,9 +26,15 @@ from unstructured.partition.pdf import partition_pdf  # noqa: E402
 
 from rag.parsing.elements import BBox, HEADING_RE, ParsedElement
 
+# Caption prefixes: "Figure 2", "Fig. 3", "FIG 4", "Image 2", "Figure S1",
+# "Fig. A.2" (appendix/supplementary ids), "TABLE II" (IEEE roman numerals).
+# Still anchored to the element start and requiring a number, so a body
+# paragraph mentioning "in Figure 3" or starting "Image quality..." never
+# matches. This matters more now that a PDF-native caption is the only way a
+# figure gets ingested (no VLM fallback -- see rag.pipeline.ingest).
 _CAPTION_RES = {
-    "Figure": re.compile(r"^Figure\s+\d+", re.IGNORECASE),
-    "Table": re.compile(r"^Table\s+\d+", re.IGNORECASE),
+    "Figure": re.compile(r"^(?:fig(?:ure)?\.?|image)\s*(?:[A-Z]\.?)?(?:\d+|[IVXLC]+\b)", re.IGNORECASE),
+    "Table": re.compile(r"^tab(?:le)?\.?\s*(?:[A-Z]\.?)?(?:\d+|[IVXLC]+\b)", re.IGNORECASE),
 }
 
 # Running heads, page numbers, and formulas: unstructured's hi_res OCR mangles

@@ -121,28 +121,22 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
             )
 
         for el in figure_elements:
+            if not el.text:
+                # Only figures with a PDF-native "Figure N: ..." caption (the
+                # authors' own words, found adjacent during parsing) are
+                # ingested. A VLM re-describing the cropped image yields
+                # generic text ("two robot arms and a toy car") with no real
+                # semantic signal, so embedding it would only add noise --
+                # skip the figure entirely, image upload included.
+                log.info("Skipping uncaptioned figure on page %s of %s", el.page_number, paper.arxiv_id)
+                continue
+            caption = el.text
             figure_image = load_figure_image(el.image_path)
             image_uri = object_store.put(
                 f"arxiv/{paper.arxiv_id}/figures/{Path(el.image_path).name}",
                 figure_image.image_bytes,
                 content_type=figure_image.content_type,
             )
-            if el.text:
-                # A PDF-native "Figure N: ..." caption was found adjacent to this
-                # figure during parsing -- ground truth from the paper's authors,
-                # so prefer it over a VLM re-describing the cropped image.
-                caption = el.text
-            else:
-                from rag.captioning.vlm_caption import caption_figure  # lazy: avoid loading the HF Inference client at import time
-
-                try:
-                    caption = caption_figure(figure_image)
-                except Exception as e:
-                    # A single bad caption call (rate limit, model cold-start, network
-                    # blip) shouldn't sink the whole paper's text+table chunks -- skip
-                    # just this figure, still uploaded to the object store above.
-                    log.warning("Caption failed for %s figure %s: %s", paper.arxiv_id, el.image_path, e)
-                    continue
             pending.append(
                 (
                     caption,
