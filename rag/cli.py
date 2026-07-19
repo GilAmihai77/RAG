@@ -74,7 +74,8 @@ def query(
     # skip image fetch: the CLI prints text, so the URI is enough
     blocks = build_context(results, include_images=False)
     for i, (r, block) in enumerate(zip(results, blocks), start=1):
-        typer.echo(f"\n[{i}] {r.modality} | doc={r.doc_id} | page={r.page_number} | score={r.combined_score:.4f}")
+        score = f"rerank={r.rerank_score:.4f}" if r.rerank_score is not None else f"rrf={r.combined_score:.4f}"
+        typer.echo(f"\n[{i}] {r.modality} | doc={r.doc_id} | page={r.page_number} | {score}")
         if block.modality == "table":
             for line in block.text.splitlines():
                 typer.echo(f"    {line}")
@@ -99,7 +100,8 @@ def ask(
     if result.chunks:
         typer.echo("\nSources:")
         for i, c in enumerate(result.chunks, start=1):
-            typer.echo(f"  [{i}] {c.modality} | doc={c.doc_id} | page={c.page_number} | score={c.combined_score:.4f}")
+            score = f"rerank={c.rerank_score:.4f}" if c.rerank_score is not None else f"rrf={c.combined_score:.4f}"
+            typer.echo(f"  [{i}] {c.modality} | doc={c.doc_id} | page={c.page_number} | {score}")
 
 
 @app.command()

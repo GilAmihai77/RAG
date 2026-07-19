@@ -53,9 +53,10 @@ class ChunkResult(BaseModel):
     # tables, caption for figures (see rag.retrieval.context).
     text: str
     image_url: str | None
-    combined_score: float
+    combined_score: float  # weighted RRF of the vector and full-text rankings
     vector_score: float
     text_score: float
+    rerank_score: float | None  # cross-encoder score (results are ordered by this when enabled)
 
 
 class QueryResponse(BaseModel):
@@ -83,6 +84,7 @@ def _chunk_results(chunks, blocks) -> list[ChunkResult]:
             combined_score=chunk.combined_score,
             vector_score=chunk.vector_score,
             text_score=chunk.text_score,
+            rerank_score=chunk.rerank_score,
         )
         for chunk, block in zip(chunks, blocks)
     ]

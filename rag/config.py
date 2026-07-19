@@ -32,17 +32,6 @@ class Settings(BaseSettings):
     caption_model: str = "google/gemma-3-27b-it"
     caption_provider: str = "scaleway"
 
-    # --- answer generation (final RAG stage: query + context -> LLM) ---
-    # "hf": Llama 3.3 70B through the HF Inference API (works anywhere with an
-    # HF_TOKEN; the model is far too big to run locally). "bedrock": the same
-    # model through AWS Bedrock, so the deployed service authenticates with its
-    # IAM role instead of an HF token.
-    llm_provider: Literal["hf", "bedrock"] = "hf"
-    llm_model: str = "meta-llama/Llama-3.3-70B-Instruct"
-    bedrock_llm_model_id: str = "us.meta.llama3-3-70b-instruct-v1:0"  # cross-region inference profile
-    llm_max_tokens: int = 1024
-    llm_temperature: float = 0.2
-
     # --- answer generation (final RAG stage: question + context -> LLM) ---
     # Qwen2.5-VL is multimodal, so retrieved figure images go into the prompt
     # alongside text chunks and markdown tables. "hf" (local dev): HF
@@ -69,7 +58,18 @@ class Settings(BaseSettings):
     parsing_strategy: str = "hi_res"  # unstructured strategy: hi_res needed for table/figure bbox
 
     # --- retrieval ---
-    hybrid_alpha: float = 0.7  # weight on vector similarity vs. full-text rank
+    # Stage 1 fusion: weighted Reciprocal Rank Fusion of the vector and
+    # full-text rankings. Rank-based, so the unbounded ts_rank_cd scale and
+    # the [0,1] cosine scale never mix.
+    hybrid_alpha: float = 0.7  # weight on the vector RRF term vs. the full-text RRF term
+    rrf_k: int = 60  # RRF damping constant: contribution_i = 1 / (rrf_k + rank_i)
+    # Stage 2: cross-encoder reranks the fused pool down to the caller's k.
+    # Scores (query, text_for_embedding) pairs in one batch; MiniLM-L-6 does
+    # 30 pairs in well under a second on CPU (~90 MB weights). Swap for
+    # BAAI/bge-reranker-v2-m3 if quality matters more than CPU latency.
+    reranker_enabled: bool = True
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 30  # fused candidates fed to the cross-encoder
 
 
 @lru_cache
