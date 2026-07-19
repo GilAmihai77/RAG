@@ -63,22 +63,14 @@ class QueryResponse(BaseModel):
     results: list[ChunkResult]
 
 
-@app.get("/health")
-def health() -> dict:
-    return {"status": "ok"}
+class AnswerResponse(BaseModel):
+    query: str
+    answer: str
+    sources: list[ChunkResult]  # the context blocks the LLM saw, rank order == citation numbering
 
 
-@app.get("/query", response_model=QueryResponse)
-def query(
-    q: str = Query(..., min_length=1, description="Natural-language query"),
-    k: int = Query(10, ge=1, le=50),
-    modality: Literal["text", "table", "figure"] | None = None,
-) -> QueryResponse:
-    chunks = retrieve(q, k=k, modality=modality)
-    # include_images=False: blocks only need text here; figure bytes are
-    # streamed lazily via /figures/{chunk_id} when the client asks for them
-    blocks = build_context(chunks, include_images=False)
-    results = [
+def _chunk_results(chunks, blocks) -> list[ChunkResult]:
+    return [
         ChunkResult(
             # raw-SQL retrieval hands chunk_id back as uuid.UUID, not str
             chunk_id=str(chunk.chunk_id),
@@ -94,7 +86,38 @@ def query(
         )
         for chunk, block in zip(chunks, blocks)
     ]
-    return QueryResponse(query=q, results=results)
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.get("/query", response_model=QueryResponse)
+def query(
+    q: str = Query(..., min_length=1, description="Natural-language query"),
+    k: int = Query(10, ge=1, le=50),
+    modality: Literal["text", "table", "figure"] | None = None,
+) -> QueryResponse:
+    chunks = retrieve(q, k=k, modality=modality)
+    # include_images=False: blocks only need text here; figure bytes are
+    # streamed lazily via /figures/{chunk_id} when the client asks for them
+    blocks = build_context(chunks, include_images=False)
+    return QueryResponse(query=q, results=_chunk_results(chunks, blocks))
+
+
+@app.get("/ask", response_model=AnswerResponse)
+def ask(
+    q: str = Query(..., min_length=1, description="Natural-language question"),
+    k: int = Query(6, ge=1, le=20),
+    modality: Literal["text", "table", "figure"] | None = None,
+) -> AnswerResponse:
+    """Full RAG turn: retrieval + multimodal context + LLM answer (see
+    rag.generation). Slower than /query -- it waits on the LLM call."""
+    from rag.generation import answer as generate_answer
+
+    result = generate_answer(q, k=k, modality=modality)
+    return AnswerResponse(query=q, answer=result.answer, sources=_chunk_results(result.chunks, result.blocks))
 
 
 @app.get("/figures/{chunk_id}")

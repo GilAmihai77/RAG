@@ -36,7 +36,9 @@ dev machine; only the read path (API) runs in AWS.
 | `STORAGE_BACKEND` | `local` | `s3` |
 | `S3_BUCKET` | – | bucket name |
 | `AWS_REGION` | – | e.g. `us-east-1` |
-| `HF_TOKEN` | set | only needed for **ingest** (VLM captioning), not for the API |
+| `HF_TOKEN` | set | needed for ingest (VLM table summaries) and for the API **iff** `LLM_PROVIDER=hf` |
+| `LLM_PROVIDER` | `hf` | `hf` or `bedrock` |
+| `BEDROCK_LLM_MODEL_ID` | – | Qwen2.5-VL model id / Marketplace endpoint ARN (only if `LLM_PROVIDER=bedrock`) |
 
 `EMBEDDING_DIM` stays 768 (e5-base-v2). It is baked into the `vector(768)`
 column at migration time — decide the embedding model **before** step 3.
@@ -125,11 +127,14 @@ conventional alternative; same image, same env, more setup.)
 - Source: the ECR image, port **8000**, start command `serve`
 - CPU/memory: **1 vCPU / 3 GB** (the e5 model + torch need ~2 GB; OOM shows up
   as the service dying during warmup)
-- Env vars: `DATABASE_URL`, `STORAGE_BACKEND=s3`, `S3_BUCKET`, `AWS_REGION`
-  (put the DB password in Secrets Manager and reference it, rather than a
-  plain env var, if this outlives the course)
+- Env vars: `DATABASE_URL`, `STORAGE_BACKEND=s3`, `S3_BUCKET`, `AWS_REGION`,
+  plus the LLM choice: either `LLM_PROVIDER=hf` + `HF_TOKEN`, or
+  `LLM_PROVIDER=bedrock` + `BEDROCK_LLM_MODEL_ID` (put the DB password and
+  HF token in Secrets Manager and reference them, rather than plain env
+  vars, if this outlives the course)
 - Instance role: needs `s3:GetObject` on `arn:aws:s3:::<bucket>/*`
-  (for `/figures/{chunk_id}`)
+  (for `/figures/{chunk_id}` and for figure images sent to the LLM), and
+  `bedrock:InvokeModel` on the Qwen model/endpoint if `LLM_PROVIDER=bedrock`
 - Networking: a **VPC connector** into the RDS VPC, and RDS's security group
   must allow 5432 from the connector's security group. Once this works,
   RDS public access from step 2 can be turned off.
@@ -143,6 +148,7 @@ conventional alternative; same image, same env, more setup.)
 curl https://<service-url>/health
 curl "https://<service-url>/query?q=one-shot+imitation+from+human+video&k=3"
 curl -o fig.jpg "https://<service-url>/figures/<chunk_id-from-previous-response>"
+curl "https://<service-url>/ask?q=how+does+one-shot+imitation+from+human+video+work&k=6"
 ```
 
 Expect the same results as local: mixed text/table/figure hits, tables as

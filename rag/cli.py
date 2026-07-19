@@ -86,6 +86,23 @@ def query(
 
 
 @app.command()
+def ask(
+    question: str,
+    k: int = typer.Option(6, help="Context chunks to retrieve"),
+    modality: str = typer.Option(None, help="Restrict context to text | table | figure"),
+):
+    """Full RAG turn: retrieve -> multimodal context -> LLM answer (rag.generation)."""
+    from rag.generation import answer as generate_answer
+
+    result = generate_answer(question, k=k, modality=modality)
+    typer.echo(result.answer)
+    if result.chunks:
+        typer.echo("\nSources:")
+        for i, c in enumerate(result.chunks, start=1):
+            typer.echo(f"  [{i}] {c.modality} | doc={c.doc_id} | page={c.page_number} | score={c.combined_score:.4f}")
+
+
+@app.command()
 def serve(
     host: str = typer.Option("0.0.0.0", help="Bind address (0.0.0.0 for containers)"),
     port: int = typer.Option(8000),

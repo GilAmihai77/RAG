@@ -32,6 +32,39 @@ class Settings(BaseSettings):
     caption_model: str = "google/gemma-3-27b-it"
     caption_provider: str = "scaleway"
 
+    # --- answer generation (final RAG stage: query + context -> LLM) ---
+    # "hf": Llama 3.3 70B through the HF Inference API (works anywhere with an
+    # HF_TOKEN; the model is far too big to run locally). "bedrock": the same
+    # model through AWS Bedrock, so the deployed service authenticates with its
+    # IAM role instead of an HF token.
+    llm_provider: Literal["hf", "bedrock"] = "hf"
+    llm_model: str = "meta-llama/Llama-3.3-70B-Instruct"
+    bedrock_llm_model_id: str = "us.meta.llama3-3-70b-instruct-v1:0"  # cross-region inference profile
+    llm_max_tokens: int = 1024
+    llm_temperature: float = 0.2
+
+    # --- answer generation (final RAG stage: question + context -> LLM) ---
+    # Qwen2.5-VL is multimodal, so retrieved figure images go into the prompt
+    # alongside text chunks and markdown tables. "hf" (local dev): HF
+    # Inference API with HF_TOKEN -- the model is far too big to run locally.
+    # "bedrock" (AWS option): same model, authenticated via the service's IAM
+    # role instead of a token.
+    # NOTE (hf): verify any model/provider combo actually processes images
+    # (probe: prompt_tokens must jump when an image is attached, and a
+    # solid-color image must be named correctly). Verified 2026-07:
+    # featherless-ai silently DROPS images for Qwen2.5-VL-32B-Instruct (its
+    # only provider) but processes them for the 72B -- hence 72B here; the
+    # 32B is left as the Bedrock default, where AWS runs the model itself.
+    llm_provider: Literal["hf", "bedrock"] = "hf"
+    llm_model: str = "Qwen/Qwen2.5-VL-72B-Instruct"
+    llm_hf_provider: str = "featherless-ai"
+    # Verify the id/availability in your region; if Qwen2.5-VL is only offered
+    # through Bedrock Marketplace there, set this to the endpoint ARN instead
+    # (converse() accepts either).
+    bedrock_llm_model_id: str = "qwen.qwen2-5-vl-32b-instruct-v1:0"
+    llm_max_tokens: int = 1024
+    llm_temperature: float = 0.2
+
     # --- pdf parsing ---
     parsing_strategy: str = "hi_res"  # unstructured strategy: hi_res needed for table/figure bbox
 
