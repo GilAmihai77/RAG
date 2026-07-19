@@ -24,6 +24,8 @@ dependencies = [
     "lxml>=5.2",
     "html5lib>=1.1",
     "beautifulsoup4>=4.12",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
 ]
 
 [project.optional-dependencies]

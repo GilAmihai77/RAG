@@ -35,6 +35,27 @@ services:
       - hf_cache:/root/.cache/huggingface
     command: ["--help"]
 
+  # Query API (read path only) -- same image, `rag serve` instead of a batch
+  # command. Mirrors the AWS shape: on ECS/App Runner this exact container runs
+  # with DATABASE_URL -> RDS and STORAGE_BACKEND=s3.
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://rag:rag@postgres:5432/rag
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /data/objects
+    volumes:
+      - ./data:/data
+      - hf_cache:/root/.cache/huggingface
+    ports:
+      - "8000:8000"
+    command: ["serve"]
+
 volumes:
   pg_data:
   hf_cache:

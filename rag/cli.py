@@ -85,5 +85,16 @@ def query(
             typer.echo(f"    {block.text[:200]}")
 
 
+@app.command()
+def serve(
+    host: str = typer.Option("0.0.0.0", help="Bind address (0.0.0.0 for containers)"),
+    port: int = typer.Option(8000),
+):
+    """Run the FastAPI query service (rag.api) -- the container entrypoint on AWS."""
+    import uvicorn
+
+    uvicorn.run("rag.api:app", host=host, port=port)
+
+
 if __name__ == "__main__":
     app()

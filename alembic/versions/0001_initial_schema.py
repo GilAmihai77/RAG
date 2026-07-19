@@ -58,12 +58,15 @@ def upgrade() -> None:
     op.create_index("ix_chunks_doc_id", "chunks", ["doc_id"])
     op.create_index("ix_chunks_modality", "chunks", ["modality"])
 
-    # ivfflat needs `lists` tuned to table size; 100 is a reasonable default for
-    # a dataset in the tens-of-thousands-of-chunks range (rule of thumb: rows/1000).
-    # Re-tune (or switch to hnsw) once real ingestion volume is known.
+    # HNSW rather than ivfflat: ivfflat computes its cluster centroids at index
+    # CREATE time, so building it here -- on an empty table, before the initial
+    # bulk ingest -- would leave it with garbage centroids and poor recall
+    # unless rebuilt afterwards. HNSW needs no training data (the graph grows
+    # per-insert), so an index created empty stays good, and its recall/speed
+    # is better at this scale anyway. m/ef_construction are pgvector defaults.
     op.execute(
-        "CREATE INDEX ix_chunks_embedding_ivfflat ON chunks "
-        "USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100)"
+        "CREATE INDEX ix_chunks_embedding_hnsw ON chunks "
+        "USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64)"
     )
 
     # full-text search index backing the hybrid retrieval query
@@ -75,7 +78,7 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     op.drop_index("ix_chunks_text_fts", table_name="chunks")
-    op.drop_index("ix_chunks_embedding_ivfflat", table_name="chunks")
+    op.drop_index("ix_chunks_embedding_hnsw", table_name="chunks")
     op.drop_index("ix_chunks_modality", table_name="chunks")
     op.drop_index("ix_chunks_doc_id", table_name="chunks")
     op.drop_table("chunks")

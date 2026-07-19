@@ -44,7 +44,7 @@ _HYBRID_SQL = text(
     WITH vector_scores AS (
         SELECT chunk_id, 1 - (embedding <=> (:query_embedding)::vector) AS vector_score
         FROM chunks
-        WHERE (:modality IS NULL OR modality = :modality)
+        WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
         ORDER BY embedding <=> (:query_embedding)::vector
         LIMIT :candidate_k
     ),
@@ -52,7 +52,7 @@ _HYBRID_SQL = text(
         SELECT chunk_id,
                ts_rank_cd(to_tsvector('english', text_for_embedding), plainto_tsquery('english', :query_text)) AS text_score
         FROM chunks
-        WHERE (:modality IS NULL OR modality = :modality)
+        WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
           AND to_tsvector('english', text_for_embedding) @@ plainto_tsquery('english', :query_text)
     )
     SELECT c.chunk_id, c.doc_id, c.modality, c.page_number, c.section_title,

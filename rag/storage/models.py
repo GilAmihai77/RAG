@@ -74,5 +74,5 @@ class Chunk(Base):
 
 Index("ix_chunks_doc_id", Chunk.doc_id)
 Index("ix_chunks_modality", Chunk.modality)
-# ANN index -- created via raw SQL in the Alembic migration (ivfflat needs a
-# populated table to pick `lists`, so it's not expressed here as a plain Index)
+# ANN (HNSW) + full-text GIN indexes are created via raw SQL in the Alembic
+# migration -- neither is expressible as a plain SQLAlchemy Index here
