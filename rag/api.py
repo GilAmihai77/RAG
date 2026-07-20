@@ -21,6 +21,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 from sqlalchemy import select
 
+from rag.config import get_settings
 from rag.retrieval.context import build_context
 from rag.retrieval.retriever import retrieve
 from rag.storage.db import get_session
@@ -32,11 +33,17 @@ log = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def _lifespan(app: FastAPI):
-    # Load the embedding model at startup, not on the first user query --
-    # otherwise whoever queries first eats the multi-second model load.
+    # Load the embedding model (and reranker, if enabled) at startup, not on
+    # the first user query -- otherwise whoever queries first eats the
+    # multi-second model load.
     from rag.embeddings import get_embedder
 
     get_embedder().embed_text(["warmup"], is_query=True)
+
+    if get_settings().reranker_enabled:
+        from rag.retrieval.reranker import get_reranker
+
+        get_reranker().predict([("warmup", "warmup")])
     yield
 
 

@@ -12,7 +12,7 @@ dev machine; only the read path (API) runs in AWS.
   dev machine           │   App Runner (or ECS Fargate)          RDS PostgreSQL 16  │
   ─────────────         │   ┌──────────────────────┐             ┌───────────────┐  │
   alembic upgrade head ─┼──►│  rag serve (:8000)    │── SQL ────► │  pgvector     │  │
-  rag ingest ... ───────┼──►│  /query /figures      │             │  documents    │  │
+  rag ingest ... ───────┼──►│  /query /ask /figures │             │  documents    │  │
        │                │   │  /health              │             │  chunks+HNSW  │  │
        │                │   └──────────┬───────────┘             └───────────────┘  │
        │                │              │ GetObject                                  │
@@ -42,6 +42,12 @@ dev machine; only the read path (API) runs in AWS.
 
 `EMBEDDING_DIM` stays 768 (e5-base-v2). It is baked into the `vector(768)`
 column at migration time — decide the embedding model **before** step 3.
+
+Retrieval tuning (`HYBRID_ALPHA`, `RRF_K`, `RERANKER_ENABLED`,
+`RERANKER_MODEL`, `RERANK_CANDIDATES`) isn't in the table above because it's
+algorithm config, not per-environment — same values in local and AWS, defaults
+live in `rag/config.py`. Only touch these in AWS if `/query` latency or result
+quality needs tuning post-deploy.
 
 ## Step 1 — S3 bucket
 
@@ -125,8 +131,9 @@ health checks — no ALB/cluster to assemble. (ECS Fargate + ALB is the
 conventional alternative; same image, same env, more setup.)
 
 - Source: the ECR image, port **8000**, start command `serve`
-- CPU/memory: **1 vCPU / 3 GB** (the e5 model + torch need ~2 GB; OOM shows up
-  as the service dying during warmup)
+- CPU/memory: **1 vCPU / 3 GB** (the e5 embedder + torch need ~2 GB; the
+  MiniLM-L-6 cross-encoder reranker adds only ~90 MB more, so 3 GB still
+  holds. OOM shows up as the service dying during warmup)
 - Env vars: `DATABASE_URL`, `STORAGE_BACKEND=s3`, `S3_BUCKET`, `AWS_REGION`,
   plus the LLM choice: either `LLM_PROVIDER=hf` + `HF_TOKEN`, or
   `LLM_PROVIDER=bedrock` + `BEDROCK_LLM_MODEL_ID` (put the DB password and
@@ -138,9 +145,12 @@ conventional alternative; same image, same env, more setup.)
 - Networking: a **VPC connector** into the RDS VPC, and RDS's security group
   must allow 5432 from the connector's security group. Once this works,
   RDS public access from step 2 can be turned off.
-- Health check: path `/health`, and be generous — startup loads torch + the
-  embedding model (1–3 min). Set the health check interval/threshold so the
-  service isn't killed mid-warmup.
+- Health check: path `/health`, and be generous — startup loads torch, the
+  embedding model, and (if `RERANKER_ENABLED=true`, the default) the
+  cross-encoder reranker (1–3 min). Set the health check interval/threshold so
+  the service isn't killed mid-warmup. `rag/api.py`'s `_lifespan` warms both
+  models before `/health` reports ready, so no request pays a cold-load
+  penalty.
 
 ## Step 7 — Verify
 
@@ -166,6 +176,10 @@ markdown, figures with an `image_url` that streams the jpeg.
 - **Switching embedding models later** (multilingual-e5: drop-in 768; bge-m3:
   1024) requires a full re-embed, and for a dim change, a new migration
   altering `vector(768)` — from-scratch reruns of steps 3–4 also work.
+- **`/query` latency**: two-stage retrieval (RRF fusion, then a cross-encoder
+  over `RERANK_CANDIDATES` pairs — 30 by default) adds a batched CPU forward
+  pass per query on top of the DB round-trip. If that's too slow in practice,
+  lower `RERANK_CANDIDATES` (e.g. ~15) before reaching for more CPU.
 - **Rough monthly cost** (us-east-1): RDS db.t4g.small ~$25, App Runner
   1 vCPU/3 GB ~$40 always-on (scales to ~$0 compute if configured to pause /
   min instances 0 is not supported — ECS Fargate with the task stopped is the
