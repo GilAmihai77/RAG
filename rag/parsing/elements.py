@@ -11,7 +11,19 @@ Modality = Literal["text", "table", "figure"]
 # Shared between pdf_parser (front-matter detection) and chunking (section-title
 # tracking) -- kept here so chunking.py doesn't have to import the unstructured-
 # dependent pdf_parser module just for this pattern.
-HEADING_RE = re.compile(r"^(abstract|\d+(\.\d+)*\s+\S)", re.IGNORECASE)
+# Two ways a heading can look: numbered ("1 Introduction", "2.3 Methodology")
+# or one of a closed set of common *unnumbered* top-level section names,
+# anchored to end-of-string so "the introduction covers..." body text doesn't
+# false-match. Acknowledgements/References/Bibliography are deliberately left
+# out of the whitelist -- pdf_parser._BACK_MATTER_RE already owns those, with
+# looser matching (mid-element, no Title-category requirement) that this
+# stricter pattern shouldn't duplicate.
+_UNNUMBERED_HEADINGS = (
+    r"introduction|related work|background|methodology|methods?|results|discussion|conclusions?"
+)
+HEADING_RE = re.compile(
+    rf"^(abstract|\d+(\.\d+)*\s+\S|({_UNNUMBERED_HEADINGS})\s*:?\s*$)", re.IGNORECASE
+)
 
 
 @dataclass
