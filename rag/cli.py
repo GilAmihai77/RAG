@@ -1,6 +1,7 @@
 """Entrypoint: `rag ingest --source arxiv --limit 50`, `rag query "..."`."""
 import logging
 import re
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
 
 import typer
@@ -8,6 +9,7 @@ import typer
 from rag.pipeline.ingest import delete_documents, existing_doc_ids, ingest_arxiv_paper, ingest_hf_model
 from rag.retrieval.retriever import retrieve
 from rag.sources import arxiv, huggingface
+from rag.sources.arxiv import ArxivPaper
 
 app = typer.Typer()
 log = logging.getLogger(__name__)
@@ -19,11 +21,31 @@ def _base_arxiv_id(arxiv_id: str) -> str:
     return _ARXIV_VERSION_RE.sub("", arxiv_id)
 
 
+def _ingest_one_arxiv(paper: ArxivPaper) -> tuple[str, str | None]:
+    """Runs in a worker process (hi_res parsing is the CPU-bound cost, so
+    parallelizing across processes -- not threads -- actually uses more cores).
+    Returns (arxiv_id, error_message_or_None) instead of raising, since an
+    exception raised inside a worker still needs to surface as a per-paper
+    failure rather than aborting the whole pool.
+    """
+    try:
+        ingest_arxiv_paper(paper)
+    except Exception as e:
+        return paper.arxiv_id, str(e)
+    return paper.arxiv_id, None
+
+
 @app.command()
 def ingest(
     source: str = typer.Option(..., help="arxiv | huggingface"),
     limit: int = typer.Option(50, help="Documents to actually ingest (discovery keeps scanning until this many pass the filters)"),
     since: str = typer.Option("2025-01-01", help="Only include documents from this date onward (YYYY-MM-DD)"),
+    workers: int = typer.Option(
+        1,
+        help="Parallel worker processes for arxiv hi_res parsing (CPU-bound -- ignored for huggingface, which is already I/O-bound "
+        "and fast sequential). Each worker loads its own copy of the layout/OCR/embedding models, so pick this against free RAM, "
+        "not just core count.",
+    ),
 ):
     """Discover + ingest a small batch of documents -- meant for local dry runs
     before pointing DATABASE_URL/STORAGE_BACKEND at AWS.
@@ -34,20 +56,39 @@ def ingest(
     if source == "arxiv":
         known_arxiv = {d.removeprefix("arxiv:") for d in existing if d.startswith("arxiv:")}
         papers = arxiv.discover_papers(from_date=from_date, limit=limit, skip_ids=known_arxiv)
-        for i, paper in enumerate(papers, start=1):
-            typer.echo(f"[{i}/{len(papers)}] ingesting arxiv:{paper.arxiv_id} - {paper.title[:60]}")
+
+        def _replace_superseded(paper: ArxivPaper) -> None:
             # a known paper with the same base id but older version (v1 when
             # this is v2) is superseded -- delete it only after the new
             # version ingests successfully, so a failure can't lose both
             superseded = [f"arxiv:{a}" for a in known_arxiv if _base_arxiv_id(a) == _base_arxiv_id(paper.arxiv_id)]
-            try:
-                ingest_arxiv_paper(paper)
-            except Exception as e:
-                log.exception("Failed to ingest arxiv:%s: %s", paper.arxiv_id, e)
-            else:
-                if superseded:
-                    typer.echo(f"    replacing superseded version(s): {', '.join(superseded)}")
-                    delete_documents(superseded)
+            if superseded:
+                typer.echo(f"    replacing superseded version(s): {', '.join(superseded)}")
+                delete_documents(superseded)
+
+        if workers <= 1:
+            for i, paper in enumerate(papers, start=1):
+                typer.echo(f"[{i}/{len(papers)}] ingesting arxiv:{paper.arxiv_id} - {paper.title[:60]}")
+                arxiv_id, err = _ingest_one_arxiv(paper)
+                if err is not None:
+                    log.error("Failed to ingest arxiv:%s: %s", arxiv_id, err)
+                else:
+                    _replace_superseded(paper)
+        else:
+            # Discovery already produced the full, fixed paper list above, so
+            # there's no cross-worker race on `existing`/`known_arxiv` -- each
+            # worker only ever touches its own paper's rows.
+            with ProcessPoolExecutor(max_workers=workers) as pool:
+                futures = {pool.submit(_ingest_one_arxiv, paper): paper for paper in papers}
+                for i, future in enumerate(as_completed(futures), start=1):
+                    paper = futures[future]
+                    arxiv_id, err = future.result()
+                    if err is not None:
+                        typer.echo(f"[{i}/{len(papers)}] FAILED arxiv:{arxiv_id}: {err}")
+                        log.error("Failed to ingest arxiv:%s: %s", arxiv_id, err)
+                    else:
+                        typer.echo(f"[{i}/{len(papers)}] ingested arxiv:{arxiv_id} - {paper.title[:60]}")
+                        _replace_superseded(paper)
     elif source == "huggingface":
         known_hf = {d.removeprefix("hf:") for d in existing if d.startswith("hf:")}
         models = huggingface.discover_models(cutoff_date=from_date, limit=limit, skip_ids=known_hf)
