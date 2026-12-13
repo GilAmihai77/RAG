@@ -4,8 +4,12 @@ Ported from notebooks/get_arxiv_data.ipynb. Full PDF text extraction (parsing,
 tables, figures) now happens in rag.parsing, not here -- this module's job is
 just to find candidate papers and their PDF URLs.
 """
+import multiprocessing
+import time
 import urllib.parse
-from dataclasses import dataclass
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, field
 from datetime import datetime
 
 import feedparser
@@ -23,6 +27,40 @@ LLM_KEYWORDS = [
     "transformer-based language model",
 ]
 
+# arXiv's API terms: at most one request every 3 seconds, one connection at a time.
+MIN_REQUEST_INTERVAL_S = 3.0
+
+# When the last arXiv request finished (0 = none yet). Its built-in lock also
+# serializes requests. Worker processes must receive the parent's instance via
+# share_rate_limit, or each would throttle only itself.
+_last_request = multiprocessing.Value("d", 0.0)
+
+
+def rate_limit_state():
+    """Shared limiter state to hand to worker processes (see share_rate_limit)."""
+    return _last_request
+
+
+def share_rate_limit(state) -> None:
+    """ProcessPoolExecutor initializer: adopt the parent's limiter state."""
+    global _last_request
+    _last_request = state
+
+
+@contextmanager
+def arxiv_request() -> Iterator[None]:
+    """Wrap every HTTP request to arXiv in this. Holds the lock for the whole
+    request, so there is only ever one connection open across all workers."""
+    with _last_request.get_lock():
+        # time.time(), not monotonic(): the value is compared across processes
+        wait = _last_request.value + MIN_REQUEST_INTERVAL_S - time.time()
+        if wait > 0:
+            time.sleep(min(wait, MIN_REQUEST_INTERVAL_S))
+        try:
+            yield
+        finally:
+            _last_request.value = time.time()
+
 
 @dataclass
 class ArxivPaper:
@@ -33,6 +71,7 @@ class ArxivPaper:
     published: str
     updated: str
     pdf_url: str
+    authors: list[str] = field(default_factory=list)
 
 
 def _contains_llm_keyword(text: str) -> bool:
@@ -48,7 +87,8 @@ def _fetch_page(search_query: str, start: int, batch_size: int) -> feedparser.Fe
         f"&start={start}&max_results={batch_size}"
         f"&sortBy=submittedDate&sortOrder=descending"
     )
-    return feedparser.parse(url)
+    with arxiv_request():
+        return feedparser.parse(url)
 
 
 def discover_papers(
@@ -102,6 +142,7 @@ def discover_papers(
                 published=entry.published,
                 updated=entry.updated,
                 pdf_url=next(l.href for l in entry.links if l.type == "application/pdf"),
+                authors=[a["name"] for a in entry.get("authors", []) if a.get("name")],
             )
             if len(papers) >= limit:
                 return list(papers.values())

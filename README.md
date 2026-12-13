@@ -1,5 +1,13 @@
 # Multimodal RAG
 
+New LLMs and research papers are released constantly, but even frontier models
+such as ChatGPT and Claude only know what was published before their training
+cutoff. This project closes that gap: it maintains a routinely updated
+knowledge base of arXiv papers and Hugging Face model cards, retrieves the
+passages, tables, and figures relevant to a question, and supplies them to an
+LLM as context. Answers can therefore draw on recent models and research that
+the LLM never saw in training.
+
 Ingests arXiv papers and Hugging Face model cards, extracting text, tables,
 and figures as separate but jointly-searchable chunks. Text chunks, table
 markdown, and figure captions are all embedded into one vector space so a
@@ -70,3 +78,15 @@ prompt). It is independent of the rest of the stack, so it works against a
 local database; `tests/test_azure_openai.py` checks a live deployment both
 answers and actually reads the attached figures, and skips when the endpoint
 and key are unset.
+
+## Data sources and credits
+
+Thank you to arXiv for use of its open access interoperability. This project is
+not affiliated with or endorsed by arXiv or Hugging Face.
+
+Papers and model cards remain the property of their respective authors and are
+subject to their individual licences. The corpus is not distributed with this
+repository; it is downloaded from the original sources when you run ingestion.
+Saved outputs in `notebooks/` contain some excerpts. Query results link back to
+the original paper or model page. Anyone deploying this project publicly is
+responsible for complying with the licences of the content they serve.

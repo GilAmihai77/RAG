@@ -41,6 +41,19 @@ class RetrievedChunk:
     text_score: float
     combined_score: float  # weighted RRF of the two rankings
     rerank_score: float | None = None  # cross-encoder score; None if reranking disabled
+    # attribution, from the parent document
+    title: str | None = None
+    authors: list[str] | None = None  # None for model cards and papers ingested before authors were stored
+
+    @property
+    def source_url(self) -> str | None:
+        """Link to the original paper/model page, derived from the doc_id prefix."""
+        source, _, source_id = self.doc_id.partition(":")
+        if source == "arxiv":
+            return f"https://arxiv.org/abs/{source_id}"
+        if source == "hf":
+            return f"https://huggingface.co/{source_id}"
+        return None
 
 
 def _vector_literal(vec: np.ndarray) -> str:
@@ -84,11 +97,13 @@ _HYBRID_SQL = text(
     )
     SELECT c.chunk_id, c.doc_id, c.modality, c.page_number, c.section_title,
            c.text_for_embedding, c.table_json, c.image_uri, c.caption,
+           d.title, d.doc_metadata->'authors' AS authors,
            COALESCE(v.vector_score, 0) AS vector_score,
            COALESCE(t.text_score, 0) AS text_score,
            :alpha * COALESCE(1.0 / (:rrf_k + v.rank), 0)
            + (1 - :alpha) * COALESCE(1.0 / (:rrf_k + t.rank), 0) AS combined_score
     FROM chunks c
+    JOIN documents d ON d.doc_id = c.doc_id
     LEFT JOIN vector_ranked v ON v.chunk_id = c.chunk_id
     LEFT JOIN text_ranked t ON t.chunk_id = c.chunk_id
     WHERE v.chunk_id IS NOT NULL OR t.chunk_id IS NOT NULL

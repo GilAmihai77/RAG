@@ -18,7 +18,7 @@ from rag.parsing.figures import load_figure_image
 from rag.parsing.pdf_parser import parse_pdf
 from rag.parsing.tables import table_embedding_text, table_to_json
 from rag.pipeline.chunking import chunk_text_elements
-from rag.sources.arxiv import ArxivPaper
+from rag.sources.arxiv import ArxivPaper, arxiv_request
 from rag.sources.huggingface import HFModelCard
 from rag.storage.db import get_session
 from rag.storage.models import Chunk, Document
@@ -47,7 +47,8 @@ def delete_documents(doc_ids: list[str]) -> None:
 
 
 def _download_pdf(pdf_url: str, timeout: int = 30) -> bytes:
-    response = requests.get(pdf_url, timeout=timeout)
+    with arxiv_request():
+        response = requests.get(pdf_url, timeout=timeout)
     response.raise_for_status()
     return response.content
 
@@ -158,7 +159,12 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
                     source="arxiv",
                     title=paper.title,
                     raw_object_uri=raw_uri,
-                    doc_metadata={"categories": paper.categories, "published": paper.published, "abstract": paper.abstract},
+                    doc_metadata={
+                        "authors": paper.authors,
+                        "categories": paper.categories,
+                        "published": paper.published,
+                        "abstract": paper.abstract,
+                    },
                 )
             )
             # Re-ingesting the same paper (merge above) must replace its

@@ -53,6 +53,10 @@ app = FastAPI(title="RAG query API", lifespan=_lifespan)
 class ChunkResult(BaseModel):
     chunk_id: str
     doc_id: str
+    # attribution: who wrote the source and where the original lives
+    title: str | None
+    authors: list[str] | None  # None for model cards and papers ingested before authors were stored
+    source_url: str | None
     modality: str
     page_number: int | None
     section_title: str | None
@@ -83,6 +87,9 @@ def _chunk_results(chunks, blocks) -> list[ChunkResult]:
             # raw-SQL retrieval hands chunk_id back as uuid.UUID, not str
             chunk_id=str(chunk.chunk_id),
             doc_id=chunk.doc_id,
+            title=chunk.title,
+            authors=chunk.authors,
+            source_url=chunk.source_url,
             modality=chunk.modality,
             page_number=chunk.page_number,
             section_title=chunk.section_title,

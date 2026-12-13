@@ -7,7 +7,7 @@ from datetime import datetime
 import typer
 
 from rag.pipeline.ingest import delete_documents, existing_doc_ids, ingest_arxiv_paper, ingest_hf_model
-from rag.retrieval.retriever import retrieve
+from rag.retrieval.retriever import RetrievedChunk, retrieve
 from rag.sources import arxiv, huggingface
 from rag.sources.arxiv import ArxivPaper
 
@@ -19,6 +19,13 @@ _ARXIV_VERSION_RE = re.compile(r"v\d+$")
 
 def _base_arxiv_id(arxiv_id: str) -> str:
     return _ARXIV_VERSION_RE.sub("", arxiv_id)
+
+
+def _credit(chunk: RetrievedChunk) -> str:
+    """One-line attribution: title, authors (when stored), link to the original."""
+    authors = chunk.authors or []
+    names = ", ".join(authors[:3]) + (" et al." if len(authors) > 3 else "")
+    return " | ".join(p for p in (chunk.title, names, chunk.source_url) if p)
 
 
 def _ingest_one_arxiv(paper: ArxivPaper) -> tuple[str, str | None]:
@@ -78,7 +85,12 @@ def ingest(
             # Discovery already produced the full, fixed paper list above, so
             # there's no cross-worker race on `existing`/`known_arxiv` -- each
             # worker only ever touches its own paper's rows.
-            with ProcessPoolExecutor(max_workers=workers) as pool:
+            with ProcessPoolExecutor(
+                max_workers=workers,
+                # one arXiv rate limit across all workers, not one each
+                initializer=arxiv.share_rate_limit,
+                initargs=(arxiv.rate_limit_state(),),
+            ) as pool:
                 futures = {pool.submit(_ingest_one_arxiv, paper): paper for paper in papers}
                 for i, future in enumerate(as_completed(futures), start=1):
                     paper = futures[future]
@@ -117,6 +129,7 @@ def query(
     for i, (r, block) in enumerate(zip(results, blocks), start=1):
         score = f"rerank={r.rerank_score:.4f}" if r.rerank_score is not None else f"rrf={r.combined_score:.4f}"
         typer.echo(f"\n[{i}] {r.modality} | doc={r.doc_id} | page={r.page_number} | {score}")
+        typer.echo(f"    {_credit(r)}")
         if block.modality == "table":
             for line in block.text.splitlines():
                 typer.echo(f"    {line}")
@@ -143,6 +156,7 @@ def ask(
         for i, c in enumerate(result.chunks, start=1):
             score = f"rerank={c.rerank_score:.4f}" if c.rerank_score is not None else f"rrf={c.combined_score:.4f}"
             typer.echo(f"  [{i}] {c.modality} | doc={c.doc_id} | page={c.page_number} | {score}")
+            typer.echo(f"      {_credit(c)}")
 
 
 @app.command()
