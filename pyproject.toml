@@ -19,6 +19,7 @@ dependencies = [
     "requests>=2.32",
     "feedparser>=6.0",
     "huggingface_hub>=0.28,<1.0",
+    "openai>=1.100",  # Azure OpenAI answer generation (llm_provider="azure")
     "pandas>=2.2",
     "tqdm>=4.66",
     "lxml>=5.2",

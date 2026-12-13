@@ -7,14 +7,19 @@ assembled multimodally (rag.retrieval.context.build_context with images):
 - table chunk  -> caption + full markdown grid
 - figure chunk -> PDF-native caption + the cropped image itself
 
-Two interchangeable backends behind one `answer()` call, selected by
+Three interchangeable backends behind one `answer()` call, selected by
 Settings.llm_provider:
 
-- "hf" (local dev default): HF Inference API via InferenceClient -- the same
-  mechanism as figure/table captioning, no local download (32B doesn't fit a
-  dev machine).
+- "azure" (default): GPT-5.x on Azure OpenAI, via the stock `openai` client
+  pointed at the resource's v1 endpoint. Swaps Qwen2.5-VL for a hosted
+  multimodal model, so figures still enter the prompt as images.
+- "hf": HF Inference API via InferenceClient -- the same mechanism as
+  figure/table captioning, no local download (32B doesn't fit a dev machine).
 - "bedrock" (AWS option): the Bedrock converse API, so the deployed service
   authenticates with its IAM role instead of shipping an HF token.
+
+"hf" and "azure" both speak the OpenAI chat schema and share
+`_openai_content`; Bedrock's converse API has its own message shape.
 """
 import base64
 import logging
@@ -64,12 +69,9 @@ def _prompt_parts(question: str, chunks: list[RetrievedChunk], blocks: list[Cont
     return parts
 
 
-def _generate_hf(parts: list[_Part]) -> str:
-    from huggingface_hub import InferenceClient
-
-    settings = get_settings()
-    client = InferenceClient(model=settings.llm_model, provider=settings.llm_hf_provider, token=settings.hf_token)
-
+def _openai_content(parts: list[_Part]) -> list[dict]:
+    """Render prompt parts into OpenAI-style chat content (used by both the HF
+    Inference API, which speaks the OpenAI schema, and Azure OpenAI)."""
     content: list[dict] = []
     for part in parts:
         if part[0] == "text":
@@ -77,6 +79,16 @@ def _generate_hf(parts: list[_Part]) -> str:
         else:
             data_uri = f"data:{part[2]};base64,{base64.standard_b64encode(part[1]).decode('utf-8')}"
             content.append({"type": "image_url", "image_url": {"url": data_uri}})
+    return content
+
+
+def _generate_hf(parts: list[_Part]) -> str:
+    from huggingface_hub import InferenceClient
+
+    settings = get_settings()
+    client = InferenceClient(model=settings.llm_model, provider=settings.llm_hf_provider, token=settings.hf_token)
+
+    content = _openai_content(parts)
 
     response = client.chat_completion(
         messages=[
@@ -114,6 +126,53 @@ def _generate_bedrock(parts: list[_Part]) -> str:
     return response["output"]["message"]["content"][0]["text"]
 
 
+def _generate_azure(parts: list[_Part]) -> str:
+    from openai import OpenAI
+
+    settings = get_settings()
+    if not settings.azure_openai_endpoint or not settings.azure_openai_api_key:
+        raise RuntimeError("LLM_PROVIDER=azure requires AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_API_KEY")
+
+    # A Foundry project exposes two different URLs and the portal shows the
+    # wrong one first: the *project* endpoint (.../api/projects/<name>) is for
+    # the agents/projects SDK, not for inference. Catch it here -- otherwise
+    # the mistake surfaces as an opaque 404 on the first question.
+    endpoint = settings.azure_openai_endpoint.rstrip("/")
+    if "/api/projects" in endpoint:
+        raise RuntimeError(
+            f"AZURE_OPENAI_ENDPOINT is a Foundry project endpoint ({endpoint}); "
+            "use the resource's Azure OpenAI endpoint instead "
+            "(https://<resource>.openai.azure.com or https://<resource>.services.ai.azure.com)"
+        )
+    endpoint = endpoint.removesuffix("/openai/v1").removesuffix("/openai")
+
+    # Azure's "v1" surface speaks plain OpenAI, so the stock client works with
+    # no api-version pinning; `model` carries the deployment name.
+    client = OpenAI(api_key=settings.azure_openai_api_key, base_url=f"{endpoint}/openai/v1/")
+
+    response = client.chat.completions.create(
+        model=settings.azure_openai_deployment,
+        messages=[
+            {"role": "system", "content": _SYSTEM_PROMPT},
+            {"role": "user", "content": _openai_content(parts)},
+        ],
+        # No temperature/max_tokens: GPT-5.x reasoning models reject both (see
+        # Settings.azure_max_completion_tokens for why the cap is separate).
+        max_completion_tokens=settings.azure_max_completion_tokens,
+        reasoning_effort=settings.azure_reasoning_effort,
+    )
+    choice = response.choices[0]
+    if not choice.message.content:
+        # Reasoning burned the whole budget before emitting an answer -- the
+        # API returns 200 with an empty message, which would otherwise surface
+        # as a blank answer with no explanation.
+        raise RuntimeError(
+            f"Azure returned no answer text (finish_reason={choice.finish_reason!r}); "
+            "raise AZURE_MAX_COMPLETION_TOKENS or lower AZURE_REASONING_EFFORT"
+        )
+    return choice.message.content
+
+
 def answer(
     question: str,
     k: int = 6,
@@ -128,8 +187,11 @@ def answer(
     # attached to the prompt -- the answering model is a VLM
     blocks = build_context(chunks, include_images=True)
     parts = _prompt_parts(question, chunks, blocks)
-    if get_settings().llm_provider == "bedrock":
+    provider = get_settings().llm_provider
+    if provider == "bedrock":
         text = _generate_bedrock(parts)
+    elif provider == "azure":
+        text = _generate_azure(parts)
     else:
         text = _generate_hf(parts)
     return Answer(question=question, answer=text, chunks=chunks, blocks=blocks)

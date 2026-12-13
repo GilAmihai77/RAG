@@ -33,18 +33,20 @@ class Settings(BaseSettings):
     caption_provider: str = "scaleway"
 
     # --- answer generation (final RAG stage: question + context -> LLM) ---
-    # Qwen2.5-VL is multimodal, so retrieved figure images go into the prompt
-    # alongside text chunks and markdown tables. "hf" (local dev): HF
-    # Inference API with HF_TOKEN -- the model is far too big to run locally.
-    # "bedrock" (AWS option): same model, authenticated via the service's IAM
-    # role instead of a token.
+    # Every backend is multimodal, so retrieved figure images go into the
+    # prompt alongside text chunks and markdown tables.
+    # "azure" (default): GPT-5.x on Azure OpenAI (see the azure_* block below).
+    # "hf": Qwen2.5-VL on the HF Inference API with HF_TOKEN -- the model is
+    # far too big to run locally.
+    # "bedrock" (AWS option): same Qwen model, authenticated via the service's
+    # IAM role instead of a token.
     # NOTE (hf): verify any model/provider combo actually processes images
     # (probe: prompt_tokens must jump when an image is attached, and a
     # solid-color image must be named correctly). Verified 2026-07:
     # featherless-ai silently DROPS images for Qwen2.5-VL-32B-Instruct (its
     # only provider) but processes them for the 72B -- hence 72B here; the
     # 32B is left as the Bedrock default, where AWS runs the model itself.
-    llm_provider: Literal["hf", "bedrock"] = "hf"
+    llm_provider: Literal["hf", "bedrock", "azure"] = "azure"
     llm_model: str = "Qwen/Qwen2.5-VL-72B-Instruct"
     llm_hf_provider: str = "featherless-ai"
     # Verify the id/availability in your region; if Qwen2.5-VL is only offered
@@ -53,6 +55,26 @@ class Settings(BaseSettings):
     bedrock_llm_model_id: str = "qwen.qwen2-5-vl-32b-instruct-v1:0"
     llm_max_tokens: int = 1024
     llm_temperature: float = 0.2
+
+    # --- answer generation via Azure OpenAI (llm_provider="azure") ---
+    # Talks to Azure's "v1" API surface with the stock `openai` client, so
+    # there's no api-version to pin -- just the resource endpoint plus the
+    # deployment name you gave the model in the Foundry portal.
+    # Endpoint is the resource root -- the client appends /openai/v1/ itself, so
+    # strip any operation path the portal's copy button included.
+    azure_openai_endpoint: str | None = None  # https://<resource>.services.ai.azure.com
+    azure_openai_api_key: str | None = None
+    # Deployment name, which need not match the model name. gpt-5.6-luna is the
+    # cheap tier ($0.20/$1.20 per 1M in/out) and takes image input, so figure
+    # crops still reach the model.
+    azure_openai_deployment: str = "gpt-5.6-luna"
+    # GPT-5.x are reasoning models: temperature/top_p/max_tokens are rejected
+    # outright, and thinking tokens are billed and counted as output. So the
+    # cap is separate from llm_max_tokens and deliberately much higher -- it
+    # has to cover reasoning *plus* the visible answer, and a prompt that runs
+    # out mid-thought returns an empty message.
+    azure_max_completion_tokens: int = 4096
+    azure_reasoning_effort: Literal["none", "minimal", "low", "medium", "high"] = "low"
 
     # --- pdf parsing ---
     parsing_strategy: str = "hi_res"  # unstructured strategy: hi_res needed for table/figure bbox

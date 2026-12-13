@@ -61,3 +61,12 @@ code, only `Settings`/env vars differ:
 4. Set `LLM_PROVIDER=bedrock` + `BEDROCK_LLM_MODEL_ID` to switch answer
    generation to the Bedrock converse API (IAM role auth instead of `HF_TOKEN`).
 5. Containerize with the existing `Dockerfile` and run on ECS Fargate / App Runner.
+
+Answer generation defaults to Azure (`LLM_PROVIDER=azure`), which routes the
+final LLM call at a GPT-5.x deployment via `AZURE_OPENAI_ENDPOINT` /
+`AZURE_OPENAI_API_KEY` / `AZURE_OPENAI_DEPLOYMENT` (default deployment
+`gpt-5.6-luna` -- takes image input, so retrieved figures still go into the
+prompt). It is independent of the rest of the stack, so it works against a
+local database; `tests/test_azure_openai.py` checks a live deployment both
+answers and actually reads the attached figures, and skips when the endpoint
+and key are unset.
