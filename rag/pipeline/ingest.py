@@ -244,7 +244,12 @@ def ingest_hf_model(model: HFModelCard) -> None:
                 source="huggingface",
                 title=model.title,
                 raw_object_uri=None,
-                doc_metadata={"tags": model.tags, "downloads": model.downloads, "paper_arxiv_id": model.paper_arxiv_id},
+                doc_metadata={
+                    "model_type": model.model_type,
+                    "tags": model.tags,
+                    "downloads": model.downloads,
+                    "paper_arxiv_id": model.paper_arxiv_id,
+                },
             )
         )
         session.execute(delete(Chunk).where(Chunk.doc_id == doc_id))

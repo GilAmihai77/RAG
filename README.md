@@ -51,13 +51,15 @@ generation are exposed over HTTP by `rag/api.py` (`/query` for retrieval only,
 Requires Python 3.11+, Docker, and, for PDF parsing, Tesseract and Poppler on
 your `PATH` (the `Dockerfile` installs both in the container).
 
-Ingestion and `rag query` work with the defaults in `.env.example`. Two
+Ingestion and `rag query` work with the defaults in `.env.example`. Three
 features need credentials in `.env`:
 
 - **`rag ask`**: either `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY`, or
   `LLM_PROVIDER=hf` and `HF_TOKEN`.
 - **Summaries of uncaptioned tables**: `HF_TOKEN`. Without it, those tables are
   indexed by their headers and row labels only.
+- **Checking that a paper is really about LLMs**: `HF_TOKEN`. Without it, any paper
+  whose title or abstract mentions LLMs is ingested.
 
 ```bash
 cp .env.example .env
@@ -79,6 +81,11 @@ pytest
 the earliest date to include (default `2025-01-01`), and `--workers N` parses
 arXiv PDFs in parallel; each worker loads its own copy of the models, so choose
 N by available RAM.
+
+For Hugging Face, `--limit` is split between LLMs (half), embedding models and
+rerankers (a quarter each). Models are taken in order of downloads, with at least
+1,000 downloads and at most two of each type per
+author, skipping repackaged copies such as GGUF.
 
 ## Path to AWS
 

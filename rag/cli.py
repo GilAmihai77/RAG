@@ -10,6 +10,7 @@ from rag.pipeline.ingest import delete_documents, existing_doc_ids, ingest_arxiv
 from rag.retrieval.retriever import RetrievedChunk, retrieve
 from rag.sources import arxiv, huggingface
 from rag.sources.arxiv import ArxivPaper
+from rag.sources.relevance import is_about_llms
 
 app = typer.Typer()
 log = logging.getLogger(__name__)
@@ -63,7 +64,7 @@ def ingest(
     if source == "arxiv":
         known_arxiv = {d.removeprefix("arxiv:") for d in existing if d.startswith("arxiv:")}
         try:
-            papers = arxiv.discover_papers(from_date=from_date, limit=limit, skip_ids=known_arxiv)
+            papers = arxiv.discover_papers(from_date=from_date, limit=limit, skip_ids=known_arxiv, is_relevant=is_about_llms)
         except arxiv.ArxivError as e:
             typer.echo(f"{e}. Nothing was ingested.", err=True)
             raise typer.Exit(code=1)
@@ -111,7 +112,7 @@ def ingest(
         known_hf = {d.removeprefix("hf:") for d in existing if d.startswith("hf:")}
         models = huggingface.discover_models(cutoff_date=from_date, limit=limit, skip_ids=known_hf)
         for i, model in enumerate(models, start=1):
-            typer.echo(f"[{i}/{len(models)}] ingesting hf:{model.hf_id}")
+            typer.echo(f"[{i}/{len(models)}] ingesting hf:{model.hf_id} ({model.model_type})")
             try:
                 ingest_hf_model(model)
             except Exception as e:

@@ -5,7 +5,7 @@ import pytest
 from typer.testing import CliRunner
 
 from rag import cli
-from rag.sources import arxiv
+from rag.sources import arxiv, relevance
 
 FEED = b"""<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><entry>
@@ -70,3 +70,22 @@ def test_cli_reports_search_failure(fake_arxiv, monkeypatch):
     result = CliRunner().invoke(cli.app, ["ingest", "--source", "arxiv"])
     assert result.exit_code == 1
     assert "arXiv search failed" in result.output
+
+
+def test_irrelevant_papers_are_dropped(fake_arxiv):
+    fake_arxiv[0].extend([_response(200, FEED), _response(200, EMPTY_FEED)])
+    assert arxiv.discover_papers(datetime(2025, 1, 1), limit=1, is_relevant=lambda title, abstract: False) == []
+
+
+@pytest.mark.parametrize("reply, expected", [("It maps tools.\nMENTION", False), ("It trains LLMs.\n**CORE**", True), ("", True)])
+def test_relevance_verdict(monkeypatch, reply, expected):
+    monkeypatch.setattr(relevance, "hf_chat", lambda *a, **kw: reply)
+    assert relevance.is_about_llms("t", "a") is expected
+
+
+def test_relevance_check_failure_keeps_the_paper(monkeypatch):
+    def fail(*a, **kw):
+        raise RuntimeError("no credits")
+
+    monkeypatch.setattr(relevance, "hf_chat", fail)
+    assert relevance.is_about_llms("t", "a")

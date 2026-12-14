@@ -8,7 +8,7 @@ import logging
 import multiprocessing
 import time
 import urllib.parse
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -125,6 +125,7 @@ def discover_papers(
     batch_size: int = 100,
     max_fetch: int = 2000,
     skip_ids: set[str] | None = None,
+    is_relevant: Callable[[str, str], bool] | None = None,
 ) -> list[ArxivPaper]:
     """Page through the arXiv API until `limit` LLM-related papers published
     after `from_date` are found.
@@ -137,6 +138,8 @@ def discover_papers(
     an overlapping --since window still ingests `limit` *new* papers. A new
     version of a known paper (v2 when v1 was ingested) is NOT skipped -- the
     caller decides how to replace the old version.
+    `is_relevant(title, abstract)` is a closer check run on papers that pass the
+    keyword filter (see rag.sources.relevance); rejected ones don't count either.
     """
     papers: dict[str, ArxivPaper] = {}
 
@@ -165,10 +168,16 @@ def discover_papers(
             if not _contains_llm_keyword(text_blob):
                 continue
 
+            title = entry.title.strip().replace("\n", " ")
+            abstract = entry.summary.strip().replace("\n", " ")
+            if is_relevant and not is_relevant(title, abstract):
+                log.info("Skipping arxiv:%s, not mainly about LLMs: %s", arxiv_id, title)
+                continue
+
             papers[arxiv_id] = ArxivPaper(
                 arxiv_id=arxiv_id,
-                title=entry.title.strip().replace("\n", " "),
-                abstract=entry.summary.strip().replace("\n", " "),
+                title=title,
+                abstract=abstract,
                 categories=[t["term"] for t in entry.tags],
                 published=entry.published,
                 updated=entry.updated,

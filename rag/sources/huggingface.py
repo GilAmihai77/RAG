@@ -1,4 +1,4 @@
-"""Discover LLM-related Hugging Face model cards.
+"""Discover Hugging Face model cards for LLMs, embedding models and rerankers.
 
 Ported from notebooks/get_HF_data.ipynb. HF model cards are text-only (no PDFs,
 tables, or figures to extract), so this feeds straight into the text chunking
@@ -8,14 +8,35 @@ Cleaning philosophy mirrors the table-embedding change in rag.parsing.tables:
 embed the card's semantic content (task, tags, base model, datasets, cleaned
 prose) and keep markup/plumbing noise out of the vector space.
 """
+import logging
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
 
 from huggingface_hub import HfApi, ModelCard
 from huggingface_hub.utils import HfHubHTTPError
 
-KEYWORDS = ["llm", "large language model", "small language model", "slm", "vlm", "transformer", "rag", "chat"]
+log = logging.getLogger(__name__)
+
+# --- model type --------------------------------------------------------------
+# Decided by the hub's task label where it is specific enough, else by name/tags.
+_LLM_TASKS = {"text-generation", "image-text-to-text"}
+# Hold embedding models and rerankers, but also audio/vision encoders and
+# sentiment classifiers, so these need a signal in the name or tags as well.
+_MIXED_TASKS = {"feature-extraction", "text-classification"}
+_RERANKER_NAME_RE = re.compile(r"rerank|cross-encoder", re.I)
+_EMBEDDING_NAME_RE = re.compile(r"embed", re.I)
+_EMBEDDING_TAGS = {"sentence-transformers", "mteb"}
+# Whole words only: "rag" is inside "storage", "chat" inside "chatterbox".
+# Only used for models with no task label.
+_LLM_KEYWORD_RE = re.compile(
+    r"(?<![a-z0-9])(llm|slm|vlm|rag|chat|large language model|small language model)s?(?![a-z0-9])", re.I
+)
+# Other people's conversions of a model: same card, nothing new to say.
+_REPACKAGED_RE = re.compile(
+    r"gguf|onnx|awq|gptq|mlx|exl[23]|bnb|openvino|nvfp4|(?<![a-z0-9])(fp[48]|int[48]|[48]-?bits?)(?![a-z0-9])", re.I
+)
 
 # --- README cleaning -------------------------------------------------------
 # Order matters: HTML comments and image/badge markup must be stripped before
@@ -64,9 +85,13 @@ _MAX_DESCRIPTION_CHARS = 800
 _MAX_SECTION_CHARS = 1200
 
 
+_TYPE_LABELS = {"llm": "LLM", "embedding": "embedding model", "reranker": "reranker"}
+
+
 @dataclass
 class HFModelCard:
     hf_id: str
+    model_type: str  # "llm" | "embedding" | "reranker"
     title: str
     tags: list[str]
     downloads: int
@@ -87,7 +112,7 @@ class HFModelCard:
         # Metadata header first: task/tags/base-model/datasets are the
         # strongest retrieval signals a card has (and for junk-prose cards,
         # the only ones). Prose follows, already cleaned + sentence-truncated.
-        parts = [self.hf_id]
+        parts = [self.hf_id, f"type: {_TYPE_LABELS[self.model_type]}"]
         if self.pipeline_tag:
             parts.append(f"task: {self.pipeline_tag}")
         semantic = semantic_tags(self.tags)
@@ -99,11 +124,6 @@ class HFModelCard:
             parts.append("datasets: " + ", ".join(self.datasets[:5]))
         header = " | ".join(parts)
         self.retrieval_text = f"{header}\n{self.description}" if self.description else header
-
-
-def _contains_keyword(text: str) -> bool:
-    text = (text or "").lower()
-    return any(k in text for k in KEYWORDS)
 
 
 def _clean_text(text: str) -> str:
@@ -172,12 +192,34 @@ def _extract_arxiv_id(text: str) -> str | None:
     return match.group(1) if match else None
 
 
-def _is_llm_model(model) -> bool:
-    if _contains_keyword(model.modelId) or any(_contains_keyword(t) for t in model.tags or []):
-        return True
-    card = model.cardData or {}
-    fields = [card.get("description", ""), card.get("intended_use", ""), card.get("limitations", ""), card.get("training_data", "")]
-    return any(_contains_keyword(f) for f in fields)
+def model_type(model) -> str | None:
+    """"llm", "embedding" or "reranker"; None for anything else."""
+    task = model.pipeline_tag
+    tags = {t.lower() for t in model.tags or []}
+    if task == "text-ranking":
+        return "reranker"
+    if task and task not in _LLM_TASKS | _MIXED_TASKS | {"sentence-similarity"}:
+        return None
+    if _RERANKER_NAME_RE.search(model.id):
+        return "reranker"
+    if task == "sentence-similarity":
+        return "embedding"
+    if task == "text-classification":
+        return None  # the sentence-transformers tag is on plain classifiers too
+    if _EMBEDDING_NAME_RE.search(model.id) or (task == "feature-extraction" and tags & _EMBEDDING_TAGS):
+        return "embedding"
+    if task in _LLM_TASKS:
+        return "llm"
+    if task is None and any(_LLM_KEYWORD_RE.search(t) for t in [model.id, *(tags - _TAG_DROP_EXACT)]):
+        return "llm"
+    return None
+
+
+def type_quotas(limit: int) -> dict[str, int]:
+    """Half LLMs, a quarter each embedding models and rerankers. Without this,
+    LLMs (far more common) would take nearly every slot."""
+    quarter = limit // 4
+    return {"llm": limit - 2 * quarter, "embedding": quarter, "reranker": quarter}
 
 
 def _as_list(value) -> list[str]:
@@ -188,40 +230,49 @@ def _as_list(value) -> list[str]:
 
 def discover_models(
     cutoff_date: datetime,
-    min_downloads: int = 10,
+    min_downloads: int = 1000,
     limit: int = 50,
     max_scan: int = 5000,
+    max_per_author: int = 2,
     skip_ids: set[str] | None = None,
 ) -> list[HFModelCard]:
-    """Scan the HF hub (most recently modified first) until `limit` cards pass
-    all filters.
+    """Scan the HF hub, most downloaded first, until each model type has its
+    share of `limit` (see type_quotas).
 
-    `limit` counts cards the caller will actually ingest, not raw hub entries --
-    the filters (date, downloads, LLM keywords, junk floor) reject the vast
-    majority of hub listings, so the scan is lazy and `max_scan` caps how many
-    raw entries it may consume. `skip_ids` (bare hf ids, e.g. "org/model") are
-    already-ingested cards, dropped before counting toward `limit` -- so a
-    re-run with an overlapping --since window still finds `limit` new cards.
+    Most recently updated first used to fill up with repackaged copies and one
+    author's variants; `max_per_author` (per type) and _REPACKAGED_RE guard
+    against both.
+    `limit` counts cards the caller will actually ingest, not raw hub entries;
+    `max_scan` caps how many raw entries may be read. Fewer than `limit` come
+    back if a type runs out. `skip_ids` (bare hf ids, e.g. "org/model") are
+    already-ingested cards, dropped before counting toward `limit`, so a re-run
+    continues down the list.
     """
     api = HfApi()
     # cardData=True is required on top of full=True -- without it the list
     # endpoint omits card metadata entirely and every card parses as {}
     # (no base_model/datasets/pipeline_tag, title falls back to repo id).
-    models = api.list_models(full=True, cardData=True, sort="lastModified", direction=-1, limit=max_scan)
+    models = api.list_models(full=True, cardData=True, sort="downloads", limit=max_scan)
 
     results: list[HFModelCard] = []
+    missing = type_quotas(limit)
+    per_author: Counter[tuple[str, str]] = Counter()  # (author, model type)
     try:
         for m in models:
-            if len(results) >= limit:
+            if not any(missing.values()):
                 break
+            if (m.downloads or 0) < min_downloads:
+                break  # sorted, so the rest have fewer
             created = m.created_at.replace(tzinfo=None) if m.created_at else None
             if not created or created < cutoff_date:
                 continue
-            if m.downloads is not None and m.downloads < min_downloads:
-                continue
             if skip_ids and m.modelId in skip_ids:
                 continue
-            if not _is_llm_model(m):
+            kind = model_type(m)
+            if not missing.get(kind) or _REPACKAGED_RE.search(m.modelId):
+                continue
+            author = (m.modelId.split("/")[0], kind)
+            if per_author[author] >= max_per_author:
                 continue
 
             card = m.cardData or {}
@@ -244,9 +295,12 @@ def discover_models(
                 continue
 
             base_models = _as_list(card.get("base_model"))
+            missing[kind] -= 1
+            per_author[author] += 1
             results.append(
                 HFModelCard(
                     hf_id=m.modelId,
+                    model_type=kind,
                     title=card.get("model_name", m.modelId),
                     tags=tags,
                     downloads=m.downloads or 0,
@@ -269,4 +323,6 @@ def discover_models(
         # list_models is a lazy generator, so HTTP errors surface here during
         # iteration, not at the call above
         raise RuntimeError(f"HF API error: {e}") from e
+    if any(missing.values()):
+        log.warning("Not enough matching models, still missing: %s", {k: n for k, n in missing.items() if n})
     return results
