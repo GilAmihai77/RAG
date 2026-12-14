@@ -62,7 +62,13 @@ def ingest(
 
     if source == "arxiv":
         known_arxiv = {d.removeprefix("arxiv:") for d in existing if d.startswith("arxiv:")}
-        papers = arxiv.discover_papers(from_date=from_date, limit=limit, skip_ids=known_arxiv)
+        try:
+            papers = arxiv.discover_papers(from_date=from_date, limit=limit, skip_ids=known_arxiv)
+        except arxiv.ArxivError as e:
+            typer.echo(f"{e}. Nothing was ingested.", err=True)
+            raise typer.Exit(code=1)
+        if not papers:
+            typer.echo("No new matching arXiv papers found.")
 
         def _replace_superseded(paper: ArxivPaper) -> None:
             # a known paper with the same base id but older version (v1 when

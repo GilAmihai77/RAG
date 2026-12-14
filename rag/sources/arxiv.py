@@ -4,6 +4,7 @@ Ported from notebooks/get_arxiv_data.ipynb. Full PDF text extraction (parsing,
 tables, figures) now happens in rag.parsing, not here -- this module's job is
 just to find candidate papers and their PDF URLs.
 """
+import logging
 import multiprocessing
 import time
 import urllib.parse
@@ -13,6 +14,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 import feedparser
+import requests
+
+log = logging.getLogger(__name__)
 
 SEARCH_QUERY = "cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.IR"
 
@@ -29,6 +33,14 @@ LLM_KEYWORDS = [
 
 # arXiv's API terms: at most one request every 3 seconds, one connection at a time.
 MIN_REQUEST_INTERVAL_S = 3.0
+
+# Waits before retrying a search arXiv refused (rate limit or server trouble).
+RETRY_WAITS_S = (30, 60, 120)
+_RETRY_STATUSES = {429, 500, 502, 503, 504}
+
+
+class ArxivError(RuntimeError):
+    """arXiv search failed, as opposed to finding no papers."""
 
 # When the last arXiv request finished (0 = none yet). Its built-in lock also
 # serializes requests. Worker processes must receive the parent's instance via
@@ -80,15 +92,31 @@ def _contains_llm_keyword(text: str) -> bool:
 
 
 def _fetch_page(search_query: str, start: int, batch_size: int) -> feedparser.FeedParserDict:
-    base_url = "http://export.arxiv.org/api/query?"
+    base_url = "https://export.arxiv.org/api/query?"
     encoded_query = urllib.parse.quote(search_query, safe="")
     url = (
         f"{base_url}search_query={encoded_query}"
         f"&start={start}&max_results={batch_size}"
         f"&sortBy=submittedDate&sortOrder=descending"
     )
-    with arxiv_request():
-        return feedparser.parse(url)
+    # Fetched with requests, not feedparser: feedparser turns an error page into
+    # an empty feed, which looks the same as "no papers found".
+    for wait in (*RETRY_WAITS_S, None):
+        try:
+            with arxiv_request():
+                response = requests.get(url, timeout=60)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            problem = f"{type(e).__name__}: {e}"
+        else:
+            if response.ok:
+                return feedparser.parse(response.content)
+            problem = f"HTTP {response.status_code}: {response.text.strip()[:200]}"
+            if response.status_code not in _RETRY_STATUSES:
+                break
+        if wait is not None:
+            log.warning("arXiv search failed (%s), retrying in %ss", problem, wait)
+            time.sleep(wait)
+    raise ArxivError(f"arXiv search failed ({problem})")
 
 
 def discover_papers(
@@ -115,6 +143,9 @@ def discover_papers(
     for start in range(0, max_fetch, batch_size):
         feed = _fetch_page(SEARCH_QUERY, start=start, batch_size=batch_size)
         if not feed.entries:
+            if start == 0:
+                # the query covers whole categories, so it always has results
+                raise ArxivError("arXiv search returned no entries at all")
             break
 
         page_all_older = True
