@@ -24,7 +24,8 @@ if _CONDA_LIBRARY_BIN.is_dir() and str(_CONDA_LIBRARY_BIN) not in os.environ.get
 
 from unstructured.partition.pdf import partition_pdf  # noqa: E402
 
-from rag.parsing.elements import BBox, HEADING_RE, ParsedElement
+from rag.parsing.elements import BBox, HEADING_RE, ParsedElement  # noqa: E402
+from rag.parsing.figures import composite_figure_region, is_fragment  # noqa: E402
 
 # Caption prefixes: "Figure 2", "Fig. 3", "FIG 4", "Image 2", "Figure S1",
 # "Fig. A.2" (appendix/supplementary ids), "TABLE II" (IEEE roman numerals).
@@ -33,7 +34,12 @@ from rag.parsing.elements import BBox, HEADING_RE, ParsedElement
 # matches. This matters more now that a PDF-native caption is the only way a
 # figure gets ingested (no VLM fallback -- see rag.pipeline.ingest).
 _CAPTION_RES = {
-    "Figure": re.compile(r"^(?:fig(?:ure)?\.?|image)\s*(?:[A-Z]\.?)?(?:\d+|[IVXLC]+\b)", re.IGNORECASE),
+    # "Image N" needs a delimiter after it: "Image 1 shows an ancient..." is
+    # text inside a figure, not a caption
+    "Figure": re.compile(
+        r"^(?:fig(?:ure)?\.?\s*(?:[A-Z]\.?)?(?:\d+|[IVXLC]+\b)|image\s*(?:[A-Z]\.?)?(?:\d+|[IVXLC]+)\s*[:.|])",
+        re.IGNORECASE,
+    ),
     "Table": re.compile(r"^tab(?:le)?\.?\s*(?:[A-Z]\.?)?(?:\d+|[IVXLC]+\b)", re.IGNORECASE),
 }
 
@@ -179,6 +185,14 @@ def _bbox_from_coordinates(coordinates) -> BBox | None:
     return BBox(x1=min(xs), y1=min(ys), x2=max(xs), y2=max(ys))
 
 
+def _render_region(pdf_path: str | Path, page_number: int, bbox: BBox, out_path: Path) -> None:
+    with fitz.open(pdf_path) as doc:
+        page = doc[page_number - 1]
+        w, h = page.rect.width, page.rect.height
+        clip = fitz.Rect(bbox.x1 * w, bbox.y1 * h, bbox.x2 * w, bbox.y2 * h)
+        page.get_pixmap(clip=clip, dpi=200).save(out_path)
+
+
 def parse_pdf(
     pdf_path: str | Path,
     strategy: str = "hi_res",
@@ -210,12 +224,31 @@ def parse_pdf(
     # element by the time it reaches the table.
     captions: dict[int, str] = {}  # float element index -> caption text
     consumed_caption_indices: set[int] = set()
+    regions: dict[int, tuple[BBox, str]] = {}  # fragment index -> whole-figure bbox + crop
     for i, el in enumerate(raw_elements):
         if el.category not in ("Table", "Image"):
             continue
         kind = "Table" if el.category == "Table" else "Figure"
         found = _adjacent_caption(raw_elements, i, el.metadata.page_number or 0, kind)
         if found is not None and found[1] not in consumed_caption_indices:
+            if kind == "Figure" and is_fragment(_bbox_from_coordinates(el.metadata.coordinates)):
+                # The layout model split a composite figure into icons and
+                # labels; crop the whole figure from the page instead of
+                # passing one icon off as it.
+                page_number = el.metadata.page_number or 0
+                caption_bbox = _bbox_from_coordinates(raw_elements[found[1]].metadata.coordinates)
+                page_elements = [
+                    (other.category, b)
+                    for other in raw_elements
+                    if (other.metadata.page_number or 0) == page_number
+                    and (b := _bbox_from_coordinates(other.metadata.coordinates)) is not None
+                ]
+                region = composite_figure_region(caption_bbox, page_elements) if caption_bbox else None
+                if region is None:
+                    continue  # no usable figure; the caption stays in the text
+                path = image_output_dir / f"figure-{page_number}-{i}-full.jpg"
+                _render_region(pdf_path, page_number, region, path)
+                regions[i] = (region, str(path))
             captions[i] = found[0]
             consumed_caption_indices.add(found[1])
 
@@ -263,6 +296,8 @@ def parse_pdf(
             )
         elif category == "Image":
             image_path = getattr(el.metadata, "image_path", None)
+            if i in regions:
+                bbox, image_path = regions[i]
             if image_path is None:
                 continue
             # empty caption -> filled in later by rag.captioning.vlm_caption

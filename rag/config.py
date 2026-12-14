@@ -36,19 +36,21 @@ class Settings(BaseSettings):
     # Every backend is multimodal, so retrieved figure images go into the
     # prompt alongside text chunks and markdown tables.
     # "azure" (default): GPT-5.x on Azure OpenAI (see the azure_* block below).
-    # "hf": Qwen2.5-VL on the HF Inference API with HF_TOKEN -- the model is
+    # "hf": Qwen3-VL on the HF Inference API with HF_TOKEN -- the model is
     # far too big to run locally.
-    # "bedrock" (AWS option): same Qwen model, authenticated via the service's
+    # "bedrock" (AWS option): Qwen2.5-VL, authenticated via the service's
     # IAM role instead of a token.
     # NOTE (hf): verify any model/provider combo actually processes images
     # (probe: prompt_tokens must jump when an image is attached, and a
     # solid-color image must be named correctly). Verified 2026-07:
     # featherless-ai silently DROPS images for Qwen2.5-VL-32B-Instruct (its
-    # only provider) but processed them for the 72B -- hence 72B here; the
+    # only provider) but processed them for the 72B; the
     # 32B is left as the Bedrock default, where AWS runs the model itself.
     llm_provider: Literal["hf", "bedrock", "azure"] = "azure"
-    llm_model: str = "Qwen/Qwen2.5-VL-72B-Instruct"
-    llm_hf_provider: str = "parasail"  # 2026-12: the 72B's only live provider
+    # 2026-12: moved from the 72B to Qwen3-VL-235B. On figure questions the 72B
+    # replied with a bare citation ("[1]") every time; it was also rate-limited.
+    llm_model: str = "Qwen/Qwen3-VL-235B-A22B-Instruct"
+    llm_hf_provider: str = "deepinfra"
     # Verify the id/availability in your region; if Qwen2.5-VL is only offered
     # through Bedrock Marketplace there, set this to the endpoint ARN instead
     # (converse() accepts either).

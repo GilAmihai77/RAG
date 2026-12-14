@@ -1,6 +1,6 @@
 """Answer generation: the final RAG stage (question + retrieved context -> LLM).
 
-The answering model is Qwen2.5-VL -- a vision-language model -- so context is
+The answering model is a vision-language model, so context is
 assembled multimodally (rag.retrieval.context.build_context with images):
 
 - text chunk   -> its text
@@ -11,7 +11,7 @@ Three interchangeable backends behind one `answer()` call, selected by
 Settings.llm_provider:
 
 - "azure" (default): GPT-5.x on Azure OpenAI, via the stock `openai` client
-  pointed at the resource's v1 endpoint. Swaps Qwen2.5-VL for a hosted
+  pointed at the resource's v1 endpoint. A hosted
   multimodal model, so figures still enter the prompt as images.
 - "hf": Hugging Face Inference Providers, via the stock `openai` client
   pointed at HF's OpenAI-compatible router (uses prepaid HF credits).

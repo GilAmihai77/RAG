@@ -18,7 +18,7 @@ search are fused with weighted Reciprocal Rank Fusion (`rag/retrieval/retriever.
 then the fused candidates are reranked by a cross-encoder
 (`rag/retrieval/reranker.py`) before the top k are returned. On top of that,
 `rag/generation.py` assembles the retrieved chunks (text, table markdown,
-figure images) into a multimodal prompt and calls an LLM (Qwen2.5-VL) for a
+figure images) into a multimodal prompt and calls a vision-capable LLM for a
 full question -> answer turn. Both stages are exposed over HTTP by
 `rag/api.py` (`/query` for retrieval only, `/ask` for retrieval + generation).
 
