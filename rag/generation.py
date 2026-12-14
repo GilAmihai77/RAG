@@ -188,18 +188,23 @@ def _is_chart(table: RetrievedChunk) -> bool:
 def _retrieve_context(
     question: str, k: int, modality: Literal["text", "table", "figure"] | None
 ) -> list[RetrievedChunk]:
-    """Top k chunks, plus the best-matching table(s) if none of them is a table.
+    """Top k chunks, plus the best-matching table(s) from the same documents if
+    none of them is a table.
 
     Prose about a table usually outranks the table itself, yet often leaves out
-    the numbers asked for. The best table is always added; the next ones only
-    if the reranker scores them relevant (> 0), since the right table is not
-    always ranked first. They go after the top k rather than displacing it.
+    the numbers asked for. Only documents already in the top k are searched: a
+    table from another paper invites crediting its numbers to the wrong one.
+    Their best table is always added; the next ones only if the reranker scores
+    them relevant (> 0), since the right table is not always ranked first. They
+    go after the top k rather than displacing it.
     """
     chunks = retrieve(question, k=k, modality=modality)
     if not chunks or modality is not None or any(c.modality == "table" for c in chunks):
         return chunks
+    doc_ids = sorted({c.doc_id for c in chunks})
     # fetch a few spare in case some are charts
-    tables = [t for t in retrieve(question, k=2 * _MAX_EXTRA_TABLES, modality="table") if not _is_chart(t)]
+    candidates = retrieve(question, k=2 * _MAX_EXTRA_TABLES, modality="table", doc_ids=doc_ids)
+    tables = [t for t in candidates if not _is_chart(t)]
     extra = [t for i, t in enumerate(tables[:_MAX_EXTRA_TABLES]) if i == 0 or (t.rerank_score or 0) > 0]
     return chunks + extra
 

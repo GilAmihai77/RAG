@@ -79,6 +79,7 @@ _HYBRID_SQL = text(
                ROW_NUMBER() OVER (ORDER BY embedding <=> (:query_embedding)::vector) AS rank
         FROM chunks
         WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
+          AND ((:doc_ids)::text[] IS NULL OR doc_id = ANY((:doc_ids)::text[]))
         ORDER BY embedding <=> (:query_embedding)::vector
         LIMIT :candidate_k
     ),
@@ -90,6 +91,7 @@ _HYBRID_SQL = text(
                    ts_rank_cd(to_tsvector('english', text_for_embedding), or_query.tsq) AS text_score
             FROM chunks, or_query
             WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
+              AND ((:doc_ids)::text[] IS NULL OR doc_id = ANY((:doc_ids)::text[]))
               AND to_tsvector('english', text_for_embedding) @@ or_query.tsq
             ORDER BY text_score DESC
             LIMIT :candidate_k
@@ -120,11 +122,13 @@ def retrieve(
     modality: Literal["text", "table", "figure"] | None = None,
     candidate_k: int = 200,
     rerank: bool | None = None,
+    doc_ids: list[str] | None = None,
 ) -> list[RetrievedChunk]:
     """Two-stage retrieval: RRF-fused hybrid search, then cross-encoder rerank.
 
     `rerank=None` follows settings.reranker_enabled; pass False to get the
     raw fusion ranking (e.g. for evaluating the stages separately).
+    `doc_ids` restricts the search to those documents.
     """
     settings = get_settings()
     alpha = alpha if alpha is not None else settings.hybrid_alpha
@@ -145,6 +149,7 @@ def retrieve(
                 "alpha": alpha,
                 "rrf_k": settings.rrf_k,
                 "modality": modality,
+                "doc_ids": doc_ids,
                 "candidate_k": candidate_k,
                 "k": fetch_k,
             },
