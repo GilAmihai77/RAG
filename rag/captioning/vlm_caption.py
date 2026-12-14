@@ -6,9 +6,8 @@ caption_provider) -- no local model download, no GPU required.
 """
 import base64
 
-from huggingface_hub import InferenceClient
-
 from rag.config import get_settings
+from rag.hf_router import hf_chat
 from rag.parsing.figures import FigureImage
 
 # Direct instructions only -- no "You are indexing..." role framing, which
@@ -24,17 +23,19 @@ _PROMPT = (
 _TABLE_PROMPT = (
     "Summarize in 1-2 sentences what this table from a scientific paper reports: "
     "what is being compared or measured, and along which dimensions (column/row "
-    "headings). Do not list the numeric values. Do not speculate beyond what is visible."
+    "headings). Use the headings' own wording. If it is actually a chart, say so. "
+    "Do not list the numeric values. Do not speculate beyond what is visible. "
+    "Reply with the summary only."
 )
 
 
 def caption_figure(figure: FigureImage, prompt: str = _PROMPT) -> str:
     settings = get_settings()
-    client = InferenceClient(model=settings.caption_model, provider=settings.caption_provider, token=settings.hf_token)
-
     data_uri = f"data:{figure.content_type};base64,{base64.standard_b64encode(figure.image_bytes).decode('utf-8')}"
 
-    response = client.chat_completion(
+    return hf_chat(
+        settings.caption_model,
+        settings.caption_provider,
         messages=[
             {
                 "role": "user",
@@ -45,11 +46,10 @@ def caption_figure(figure: FigureImage, prompt: str = _PROMPT) -> str:
             }
         ],
         max_tokens=300,
-    )
-    return response.choices[0].message.content.strip()
+    ).strip()
 
 
 def caption_table(table_image: FigureImage) -> str:
-    """VLM summary of a table's cropped image -- the embedding-text fallback
-    for tables with no PDF-native caption and no parseable headers/labels."""
+    """VLM summary of a table's cropped image, for tables with no PDF-native
+    caption: their OCR'd headers and labels alone are too thin to search on."""
     return caption_figure(table_image, prompt=_TABLE_PROMPT)

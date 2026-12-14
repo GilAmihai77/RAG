@@ -24,13 +24,12 @@ class Settings(BaseSettings):
     embedding_dim: int = 768  # must match the active embedding model/provider
     bedrock_embedding_model_id: str = "amazon.titan-embed-image-v1"
 
-    # --- figure captioning (VLM, via HF Inference API -- no local download) ---
-    # Qwen2.5-VL's only live provider (featherless-ai) silently drops image
-    # input and answers text-only; gemma-3-27b-it via scaleway actually
-    # processes the image (verified via prompt_tokens scaling with image size).
+    # --- summaries of uncaptioned tables (VLM, via HF -- no local download) ---
+    # Picked over gemma-3-27b-it (2026-12), which misread metrics on the same
+    # tables. Verify a new model/provider really reads the image.
     hf_token: str | None = None
-    caption_model: str = "google/gemma-3-27b-it"
-    caption_provider: str = "scaleway"
+    caption_model: str = "Qwen/Qwen3-VL-30B-A3B-Instruct"
+    caption_provider: str = "deepinfra"
 
     # --- answer generation (final RAG stage: question + context -> LLM) ---
     # Every backend is multimodal, so retrieved figure images go into the

@@ -39,7 +39,7 @@ full question -> answer turn. Both stages are exposed over HTTP by
 
 ```bash
 cp .env.example .env          # local defaults work as-is; add HF_TOKEN for
-                               # figure captioning and/or LLM_PROVIDER=hf
+                               # table summaries and/or LLM_PROVIDER=hf
 docker compose up -d postgres
 pip install -e ".[dev]"
 alembic upgrade head           # creates documents/chunks tables + indexes

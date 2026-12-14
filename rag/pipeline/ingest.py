@@ -53,6 +53,32 @@ def _download_pdf(pdf_url: str, timeout: int = 30) -> bytes:
     return response.content
 
 
+def _table_text(caption: str | None, table_json: dict, image_path: str | None, where: str) -> tuple[str, str | None]:
+    """(text to embed, caption to store) for a table.
+
+    Embeds only the table's semantic text (caption/headers/row labels) --
+    numeric cells dilute a mean-pooled embedding and match no natural-language
+    query. The full grid still reaches the LLM when this chunk survives final
+    top-k retrieval (rag.retrieval.context.build_context).
+    """
+    if caption or not image_path:
+        return table_embedding_text(caption, table_json), caption
+
+    # No caption: headers and labels alone rarely say what a table is about
+    # (and OCR garbles them), so have the VLM summarize the cropped image.
+    from rag.captioning.vlm_caption import caption_table
+
+    try:
+        summary = caption_table(load_figure_image(image_path))
+    except Exception as e:
+        log.warning("Table summary failed for %s: %s", where, e)
+        summary = ""
+    if not summary:
+        return table_embedding_text(None, table_json), None
+    # Labelled in the stored caption so the LLM doesn't take it for the authors' words
+    return table_embedding_text(summary, table_json), f"(Auto-generated description) {summary}"
+
+
 def ingest_arxiv_paper(paper: ArxivPaper) -> None:
     settings = get_settings()
     embedder = get_embedder()
@@ -87,23 +113,7 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
             table_json = table_to_json(el)
             if is_contents_list(el.caption, table_json):
                 continue  # the sections it lists are already chunked as text
-            # Embed only the table's semantic text (caption/headers/row
-            # labels) -- numeric cells dilute a mean-pooled embedding and
-            # match no natural-language query. The full grid still reaches
-            # the LLM as markdown when this chunk survives final top-k
-            # retrieval (rag.retrieval.context.build_context).
-            text_for_embedding = table_embedding_text(el.caption, table_json)
-            caption = el.caption
-            if not text_for_embedding and el.image_path:
-                # No caption and no parseable headers -- summarize the
-                # table's cropped image with the VLM instead.
-                from rag.captioning.vlm_caption import caption_table  # lazy: avoid loading the HF Inference client at import time
-
-                try:
-                    caption = caption_table(load_figure_image(el.image_path))
-                    text_for_embedding = caption
-                except Exception as e:
-                    log.warning("Table summary failed for %s page %s: %s", paper.arxiv_id, el.page_number, e)
+            text_for_embedding, caption = _table_text(el.caption, table_json, el.image_path, where=f"{paper.arxiv_id} page {el.page_number}")
             if not text_for_embedding:
                 # No semantic text obtainable at all -- skip the table rather
                 # than embed a wall of numbers (same policy as figures whose

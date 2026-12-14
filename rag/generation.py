@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from rag.config import get_settings
+from rag.hf_router import hf_chat
 from rag.retrieval.context import ContextBlock, build_context
 from rag.retrieval.retriever import RetrievedChunk, retrieve
 
@@ -85,29 +86,17 @@ def _openai_content(parts: list[_Part]) -> list[dict]:
 
 
 def _generate_hf(parts: list[_Part]) -> str:
-    from openai import OpenAI
-
     settings = get_settings()
-    if not settings.hf_token:
-        raise RuntimeError("LLM_PROVIDER=hf requires HF_TOKEN")
-
-    # The router rather than InferenceClient: huggingface_hub hardcodes its
-    # provider list and URLs per release, so a pinned version can't reach
-    # newer providers. "model:provider" pins the provider.
-    client = OpenAI(api_key=settings.hf_token, base_url="https://router.huggingface.co/v1")
-
-    content = _openai_content(parts)
-
-    response = client.chat.completions.create(
-        model=f"{settings.llm_model}:{settings.llm_hf_provider}",
+    return hf_chat(
+        settings.llm_model,
+        settings.llm_hf_provider,
         messages=[
             {"role": "system", "content": _SYSTEM_PROMPT},
-            {"role": "user", "content": content},
+            {"role": "user", "content": _openai_content(parts)},
         ],
         max_tokens=settings.llm_max_tokens,
         temperature=settings.llm_temperature,
     )
-    return response.choices[0].message.content
 
 
 def _generate_bedrock(parts: list[_Part]) -> str:
