@@ -6,6 +6,9 @@ import re
 from io import StringIO
 from typing import Any
 
+# Unused here, but must load before pandas: on Windows, importing pandas first
+# makes torch's c10.dll fail to initialize (WinError 1114).
+import torch  # noqa: F401  isort: skip
 import pandas as pd
 
 from rag.parsing.elements import ParsedElement
