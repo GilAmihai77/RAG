@@ -22,6 +22,10 @@ _NUMERIC_CELL_RE = re.compile(r"^[\d\s.,;:%+\-±^*/()eExX×KMBk]*$")
 # out its own caption (the embedder's window is ~512 tokens anyway).
 _MAX_ROW_LABELS = 20
 
+# Starts the stored caption of a table described by the VLM, so neither the LLM
+# nor rag.generation takes it for the authors' own caption.
+AUTO_DESCRIPTION_PREFIX = "(Auto-generated description)"
+
 
 # Section names that give away a table of contents parsed as a data table.
 _CONTENTS_ENTRY_RE = re.compile(

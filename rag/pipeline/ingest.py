@@ -16,7 +16,7 @@ from rag.config import get_settings
 from rag.embeddings import get_embedder
 from rag.parsing.figures import load_figure_image
 from rag.parsing.pdf_parser import parse_pdf
-from rag.parsing.tables import is_contents_list, table_embedding_text, table_to_json
+from rag.parsing.tables import AUTO_DESCRIPTION_PREFIX, is_contents_list, table_embedding_text, table_to_json
 from rag.pipeline.chunking import chunk_text_elements
 from rag.sources.arxiv import ArxivPaper, arxiv_request
 from rag.sources.huggingface import HFModelCard
@@ -76,7 +76,7 @@ def _table_text(caption: str | None, table_json: dict, image_path: str | None, w
     if not summary:
         return table_embedding_text(None, table_json), None
     # Labelled in the stored caption so the LLM doesn't take it for the authors' words
-    return table_embedding_text(summary, table_json), f"(Auto-generated description) {summary}"
+    return table_embedding_text(summary, table_json), f"{AUTO_DESCRIPTION_PREFIX} {summary}"
 
 
 def ingest_arxiv_paper(paper: ArxivPaper) -> None:

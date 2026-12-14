@@ -24,11 +24,13 @@ Settings.llm_provider:
 import base64
 import logging
 import mimetypes
+import re
 from dataclasses import dataclass
 from typing import Literal
 
 from rag.config import get_settings
 from rag.hf_router import hf_chat
+from rag.parsing.tables import AUTO_DESCRIPTION_PREFIX
 from rag.retrieval.context import ContextBlock, build_context
 from rag.retrieval.retriever import RetrievedChunk, retrieve
 
@@ -171,13 +173,44 @@ def _generate_azure(parts: list[_Part]) -> str:
     return choice.message.content
 
 
+# Charts that the layout model took for tables: the table VLM says so in its
+# description. Not worth adding -- the LLM matches bar segments to the wrong
+# legend entries and states wrong numbers.
+_CHART_RE = re.compile(r"\b(charts?|plots?)\b", re.IGNORECASE)
+_MAX_EXTRA_TABLES = 3
+
+
+def _is_chart(table: RetrievedChunk) -> bool:
+    caption = table.caption or ""
+    return caption.startswith(AUTO_DESCRIPTION_PREFIX) and bool(_CHART_RE.search(caption))
+
+
+def _retrieve_context(
+    question: str, k: int, modality: Literal["text", "table", "figure"] | None
+) -> list[RetrievedChunk]:
+    """Top k chunks, plus the best-matching table(s) if none of them is a table.
+
+    Prose about a table usually outranks the table itself, yet often leaves out
+    the numbers asked for. The best table is always added; the next ones only
+    if the reranker scores them relevant (> 0), since the right table is not
+    always ranked first. They go after the top k rather than displacing it.
+    """
+    chunks = retrieve(question, k=k, modality=modality)
+    if not chunks or modality is not None or any(c.modality == "table" for c in chunks):
+        return chunks
+    # fetch a few spare in case some are charts
+    tables = [t for t in retrieve(question, k=2 * _MAX_EXTRA_TABLES, modality="table") if not _is_chart(t)]
+    extra = [t for i, t in enumerate(tables[:_MAX_EXTRA_TABLES]) if i == 0 or (t.rerank_score or 0) > 0]
+    return chunks + extra
+
+
 def answer(
     question: str,
     k: int = 6,
     modality: Literal["text", "table", "figure"] | None = None,
 ) -> Answer:
     """Full RAG turn: hybrid retrieval -> multimodal context -> LLM answer."""
-    chunks = retrieve(question, k=k, modality=modality)
+    chunks = _retrieve_context(question, k, modality)
     if not chunks:
         return Answer(question=question, answer="No relevant documents found for this question.", chunks=[], blocks=[])
 
