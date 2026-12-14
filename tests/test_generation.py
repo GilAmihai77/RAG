@@ -22,19 +22,37 @@ def _context(monkeypatch, top, tables, modality=None):
 TEXT = _chunk("text", "text")
 
 
-def test_best_table_is_added_even_when_it_scores_low(monkeypatch):
-    tables = [_chunk("a", "table", -9.0), _chunk("b", "table", -10.0)]
-    assert _context(monkeypatch, [TEXT], tables) == ["text", "a"]
+def test_related_tables_are_added_up_to_the_limit(monkeypatch):
+    tables = [_chunk(i, "table", s) for i, s in (("a", 4.0), ("b", -4.0), ("c", -4.5))]
+    assert _context(monkeypatch, [TEXT], tables) == ["text", "a", "b"]
 
 
-def test_more_tables_are_added_only_if_relevant_and_up_to_the_limit(monkeypatch):
-    tables = [_chunk(i, "table", s) for i, s in (("a", 4.0), ("b", 3.0), ("c", 2.0), ("d", 1.0))]
-    assert _context(monkeypatch, [TEXT], tables) == ["text", "a", "b", "c"]
+def test_unrelated_tables_are_not_added(monkeypatch):
+    assert _context(monkeypatch, [TEXT], [_chunk("a", "table", -9.0)]) == ["text"]
+
+
+def test_a_weak_table_in_the_top_k_does_not_stop_the_search(monkeypatch):
+    own = _chunk("own", "table", 1.0)
+    assert _context(monkeypatch, [TEXT, own], [own, _chunk("a", "table", -1.0)]) == ["text", "own", "a"]
+
+
+def test_a_strong_table_stops_the_search_in_its_own_document_only(monkeypatch):
+    own = _chunk("own", "table", 4.0)
+    tables = [own, _chunk("a", "table", 2.0), _chunk("b", "table", 1.0, doc_id="arxiv:2")]
+    assert _context(monkeypatch, [TEXT, own], tables) == ["text", "own"]
+    text2 = _chunk("text2", "text", doc_id="arxiv:2")
+    assert _context(monkeypatch, [own, text2], tables) == ["own", "text2", "b"]
+
+
+def test_documents_take_turns(monkeypatch):
+    top = [TEXT, _chunk("text2", "text", doc_id="arxiv:2")]
+    tables = [_chunk("a", "table", 3.0), _chunk("b", "table", 2.0), _chunk("c", "table", -4.0, doc_id="arxiv:2")]
+    assert _context(monkeypatch, top, tables) == ["text", "text2", "a", "c"]
 
 
 def test_tables_from_other_documents_are_not_added(monkeypatch):
     other = _chunk("other", "table", 9.0, doc_id="arxiv:2")
-    assert _context(monkeypatch, [TEXT], [other, _chunk("a", "table", -9.0)]) == ["text", "a"]
+    assert _context(monkeypatch, [TEXT], [other, _chunk("a", "table", 1.0)]) == ["text", "a"]
     assert _context(monkeypatch, [TEXT], [other]) == ["text"]
 
 
@@ -44,6 +62,6 @@ def test_charts_mistaken_for_tables_are_not_added(monkeypatch):
     assert _context(monkeypatch, [TEXT], [chart, authors_words]) == ["text", "a"]
 
 
-@pytest.mark.parametrize("top, modality", [([TEXT, _chunk("own", "table")], None), ([TEXT], "text"), ([], None)])
+@pytest.mark.parametrize("top, modality", [([TEXT], "text"), ([], None)])
 def test_nothing_is_added_when_not_needed(monkeypatch, top, modality):
     assert _context(monkeypatch, top, [_chunk("a", "table", 5.0)], modality) == [c.chunk_id for c in top]

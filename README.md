@@ -28,8 +28,9 @@ then the fused candidates are reranked by a cross-encoder
 (`rag/retrieval/reranker.py`) before the top k are returned. On top of that,
 `rag/generation.py` assembles the retrieved chunks (text, full tables as
 markdown plus their images, figure images) into a multimodal prompt and calls a
-vision-capable LLM for a full question -> answer turn. If no table made the top
-k, it also adds the best-matching tables from the same documents. Retrieval and
+vision-capable LLM for a full question -> answer turn. It also adds up
+to two more matching tables from the same documents, unless a strongly matching
+one is already there. Retrieval and
 generation are exposed over HTTP by `rag/api.py` (`/query` for retrieval only,
 `/ask` for retrieval + generation).
 

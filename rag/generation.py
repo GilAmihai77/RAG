@@ -26,6 +26,7 @@ import logging
 import mimetypes
 import re
 from dataclasses import dataclass
+from itertools import zip_longest
 from typing import Literal
 
 from rag.config import get_settings
@@ -177,7 +178,14 @@ def _generate_azure(parts: list[_Part]) -> str:
 # description. Not worth adding -- the LLM matches bar segments to the wrong
 # legend entries and states wrong numbers.
 _CHART_RE = re.compile(r"\b(charts?|plots?)\b", re.IGNORECASE)
-_MAX_EXTRA_TABLES = 3
+_MAX_EXTRA_TABLES = 2
+# Reranker score below which a table is clearly unrelated. Well under 0 because
+# captions say little: tables that held the answer scored as low as -4.2.
+_MIN_TABLE_SCORE = -5.0
+# From this score up, a table in the top k is taken to be the right one. Adding
+# others from its paper then only hurts: with a second table in the prompt the
+# LLM read the wrong row of the first, 6 times out of 6.
+_STRONG_TABLE_SCORE = 3.0
 
 
 def _is_chart(table: RetrievedChunk) -> bool:
@@ -188,25 +196,32 @@ def _is_chart(table: RetrievedChunk) -> bool:
 def _retrieve_context(
     question: str, k: int, modality: Literal["text", "table", "figure"] | None
 ) -> list[RetrievedChunk]:
-    """Top k chunks, plus the best-matching table(s) from the same documents if
-    none of them is a table.
+    """Top k chunks, plus the best-matching other tables from the same documents.
 
     Prose about a table usually outranks the table itself, yet often leaves out
-    the numbers asked for. Only documents already in the top k are searched: a
-    table from another paper invites crediting its numbers to the wrong one.
-    Their best table is always added; the next ones only if the reranker scores
-    them relevant (> 0), since the right table is not always ranked first. They
-    go after the top k rather than displacing it.
+    the numbers asked for. A table already in the top k stops the search in its
+    paper only if it matches strongly, since it can be the wrong one. Only documents in the top k are searched:
+    a table from another paper invites crediting its numbers to the wrong one.
+    Documents take turns (each one's best table first), so a question comparing
+    two papers gets a table from both. The tables go after the top k rather than
+    displacing it.
     """
     chunks = retrieve(question, k=k, modality=modality)
-    if not chunks or modality is not None or any(c.modality == "table" for c in chunks):
+    if not chunks or modality is not None:
         return chunks
-    doc_ids = sorted({c.doc_id for c in chunks})
-    # fetch a few spare in case some are charts
-    candidates = retrieve(question, k=2 * _MAX_EXTRA_TABLES, modality="table", doc_ids=doc_ids)
-    tables = [t for t in candidates if not _is_chart(t)]
-    extra = [t for i, t in enumerate(tables[:_MAX_EXTRA_TABLES]) if i == 0 or (t.rerank_score or 0) > 0]
-    return chunks + extra
+    seen = {c.chunk_id for c in chunks}
+    answered = {c.doc_id for c in chunks if c.modality == "table" and (c.rerank_score or 0) >= _STRONG_TABLE_SCORE}
+    doc_ids = sorted({c.doc_id for c in chunks} - answered)
+    if not doc_ids:
+        return chunks
+    candidates = retrieve(question, k=get_settings().rerank_candidates, modality="table", doc_ids=doc_ids)
+
+    by_doc: dict[str, list[RetrievedChunk]] = {}
+    for table in candidates:  # best first
+        if table.chunk_id not in seen and not _is_chart(table) and (table.rerank_score or 0) >= _MIN_TABLE_SCORE:
+            by_doc.setdefault(table.doc_id, []).append(table)
+    in_turns = [t for same_rank in zip_longest(*by_doc.values()) for t in same_rank if t]
+    return chunks + in_turns[:_MAX_EXTRA_TABLES]
 
 
 def answer(
