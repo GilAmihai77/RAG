@@ -5,7 +5,7 @@ the deployed stack (ECS/App Runner + RDS + S3) can serve users without shell
 access. Ingestion stays a CLI/batch concern -- this app is read-only.
 
 Figures: the object store (local disk or a private S3 bucket) isn't browsable
-by clients, so figure results carry an `image_url` pointing back at this
+by clients, so figure and table results carry an `image_url` pointing back at this
 service (/figures/{chunk_id}), which streams the bytes server-side. Serving by
 chunk_id rather than by raw URI keeps clients from fetching arbitrary
 objects/paths through us.
@@ -94,7 +94,7 @@ def _chunk_results(chunks, blocks) -> list[ChunkResult]:
             page_number=chunk.page_number,
             section_title=chunk.section_title,
             text=block.text,
-            image_url=f"/figures/{chunk.chunk_id}" if chunk.modality == "figure" and chunk.image_uri else None,
+            image_url=f"/figures/{chunk.chunk_id}" if chunk.image_uri else None,
             combined_score=chunk.combined_score,
             vector_score=chunk.vector_score,
             text_score=chunk.text_score,

@@ -8,7 +8,8 @@ chunks that actually survived final top-k selection:
 - text chunk   -> its text as-is
 - table chunk  -> caption + the full markdown grid rendered from table_json
                   (the numbers re-enter the pipeline here, where the
-                  answering LLM can read them -- never in the embedding)
+                  answering LLM can read them -- never in the embedding) + the
+                  cropped table image, since OCR can garble headers and cells
 - figure chunk -> caption + the cropped image bytes from the object store,
                   ready for a multimodal message
 """
@@ -26,8 +27,8 @@ log = logging.getLogger(__name__)
 class ContextBlock:
     modality: str  # "text" | "table" | "figure"
     text: str  # prompt-facing text for this block
-    image_bytes: bytes | None = None  # figures only (None if fetch failed or skipped)
-    image_uri: str | None = None  # figures only
+    image_bytes: bytes | None = None  # figures and tables (None if fetch failed or skipped)
+    image_uri: str | None = None  # figures and tables
     source: RetrievedChunk | None = None  # provenance (doc, page, scores)
 
 
@@ -37,19 +38,23 @@ def build_context(chunks: list[RetrievedChunk], include_images: bool = True) -> 
 
     blocks: list[ContextBlock] = []
     for chunk in chunks:
+        image_bytes = None
+        if include_images and chunk.image_uri:
+            try:
+                image_bytes = object_store.get(chunk.image_uri)
+            except Exception as e:
+                # A missing/unreachable image shouldn't sink the whole
+                # context -- the caption or markdown alone is still useful.
+                log.warning("Failed to fetch image %s: %s", chunk.image_uri, e)
         if chunk.modality == "table" and chunk.table_json:
             markdown = table_to_markdown(chunk.table_json)
             text = f"{chunk.caption}\n{markdown}" if chunk.caption else markdown
-            blocks.append(ContextBlock(modality="table", text=text, source=chunk))
+            blocks.append(
+                ContextBlock(
+                    modality="table", text=text, image_bytes=image_bytes, image_uri=chunk.image_uri, source=chunk
+                )
+            )
         elif chunk.modality == "figure":
-            image_bytes = None
-            if include_images and chunk.image_uri:
-                try:
-                    image_bytes = object_store.get(chunk.image_uri)
-                except Exception as e:
-                    # A missing/unreachable image shouldn't sink the whole
-                    # context -- the caption alone is still useful.
-                    log.warning("Failed to fetch figure %s: %s", chunk.image_uri, e)
             blocks.append(
                 ContextBlock(
                     modality="figure",

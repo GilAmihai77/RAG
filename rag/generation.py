@@ -4,7 +4,7 @@ The answering model is a vision-language model, so context is
 assembled multimodally (rag.retrieval.context.build_context with images):
 
 - text chunk   -> its text
-- table chunk  -> caption + full markdown grid
+- table chunk  -> caption + full markdown grid + the cropped table image
 - figure chunk -> PDF-native caption + the cropped image itself
 
 Three interchangeable backends behind one `answer()` call, selected by
@@ -36,8 +36,10 @@ log = logging.getLogger(__name__)
 _SYSTEM_PROMPT = (
     "You are a research assistant answering questions about machine-learning "
     "papers and model cards. Answer using ONLY the numbered context blocks "
-    "provided: paper text, tables (as markdown), and figures (attached as "
-    "images, each immediately after its caption block). Cite the blocks you "
+    "provided: paper text, tables (as markdown), and figures. The image of a "
+    "table or figure is attached immediately after its block. Table markdown "
+    "comes from OCR and can have wrong or missing headers and cells, so when "
+    "it differs from the table's image, trust the image. Cite the blocks you "
     "used inline, like [1] or [2][3]. If the context does not contain the "
     "answer, say so plainly instead of guessing."
 )
@@ -62,7 +64,7 @@ def _prompt_parts(question: str, chunks: list[RetrievedChunk], blocks: list[Cont
         if chunk.section_title:
             where += f", {chunk.section_title}"
         parts.append(("text", f"[{i}] ({block.modality} | {where})\n{block.text}"))
-        if block.modality == "figure" and block.image_bytes:
+        if block.image_bytes:
             media_type = mimetypes.guess_type(block.image_uri or "")[0] or "image/jpeg"
             parts.append(("image", block.image_bytes, media_type))
     parts.append(("text", f"Question: {question}"))

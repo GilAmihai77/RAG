@@ -59,9 +59,9 @@ class Chunk(Base):
     # (rag.retrieval.context.build_context).
     text_for_embedding: Mapped[str] = mapped_column(Text, nullable=False)
 
-    # modality-specific payloads, only one populated depending on `modality`
+    # modality-specific payloads: table_json for tables, image_uri for figures and tables
     table_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
-    image_uri: Mapped[str | None] = mapped_column(String, nullable=True)  # ObjectStore URI
+    image_uri: Mapped[str | None] = mapped_column(String, nullable=True)  # ObjectStore URI; figures and tables
     caption: Mapped[str | None] = mapped_column(Text, nullable=True)  # figure/table only
 
     embedding_model: Mapped[str] = mapped_column(String, nullable=False)

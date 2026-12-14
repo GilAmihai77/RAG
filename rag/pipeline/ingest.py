@@ -16,7 +16,7 @@ from rag.config import get_settings
 from rag.embeddings import get_embedder
 from rag.parsing.figures import load_figure_image
 from rag.parsing.pdf_parser import parse_pdf
-from rag.parsing.tables import table_embedding_text, table_to_json
+from rag.parsing.tables import is_contents_list, table_embedding_text, table_to_json
 from rag.pipeline.chunking import chunk_text_elements
 from rag.sources.arxiv import ArxivPaper, arxiv_request
 from rag.sources.huggingface import HFModelCard
@@ -85,6 +85,8 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
 
         for el in table_elements:
             table_json = table_to_json(el)
+            if is_contents_list(el.caption, table_json):
+                continue  # the sections it lists are already chunked as text
             # Embed only the table's semantic text (caption/headers/row
             # labels) -- numeric cells dilute a mean-pooled embedding and
             # match no natural-language query. The full grid still reaches
@@ -108,11 +110,22 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
                 # caption call fails).
                 log.warning("Skipping table on page %s of %s: no semantic text to embed", el.page_number, paper.arxiv_id)
                 continue
+            # Keep the crop: OCR often garbles headers and cells, so the LLM gets
+            # the original next to the markdown (rag.retrieval.context).
+            image_uri = None
+            if el.image_path:
+                table_image = load_figure_image(el.image_path)
+                image_uri = object_store.put(
+                    f"arxiv/{paper.arxiv_id}/tables/{Path(el.image_path).name}",
+                    table_image.image_bytes,
+                    content_type=table_image.content_type,
+                )
             pending.append(
                 (
                     text_for_embedding,
                     dict(
                         modality="table",
+                        image_uri=image_uri,
                         page_number=el.page_number,
                         table_json=table_json,
                         caption=caption,
