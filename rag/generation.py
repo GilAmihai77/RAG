@@ -13,8 +13,8 @@ Settings.llm_provider:
 - "azure" (default): GPT-5.x on Azure OpenAI, via the stock `openai` client
   pointed at the resource's v1 endpoint. Swaps Qwen2.5-VL for a hosted
   multimodal model, so figures still enter the prompt as images.
-- "hf": HF Inference API via InferenceClient -- the same mechanism as
-  figure/table captioning, no local download (32B doesn't fit a dev machine).
+- "hf": Hugging Face Inference Providers, via the stock `openai` client
+  pointed at HF's OpenAI-compatible router (uses prepaid HF credits).
 - "bedrock" (AWS option): the Bedrock converse API, so the deployed service
   authenticates with its IAM role instead of shipping an HF token.
 
@@ -83,14 +83,21 @@ def _openai_content(parts: list[_Part]) -> list[dict]:
 
 
 def _generate_hf(parts: list[_Part]) -> str:
-    from huggingface_hub import InferenceClient
+    from openai import OpenAI
 
     settings = get_settings()
-    client = InferenceClient(model=settings.llm_model, provider=settings.llm_hf_provider, token=settings.hf_token)
+    if not settings.hf_token:
+        raise RuntimeError("LLM_PROVIDER=hf requires HF_TOKEN")
+
+    # The router rather than InferenceClient: huggingface_hub hardcodes its
+    # provider list and URLs per release, so a pinned version can't reach
+    # newer providers. "model:provider" pins the provider.
+    client = OpenAI(api_key=settings.hf_token, base_url="https://router.huggingface.co/v1")
 
     content = _openai_content(parts)
 
-    response = client.chat_completion(
+    response = client.chat.completions.create(
+        model=f"{settings.llm_model}:{settings.llm_hf_provider}",
         messages=[
             {"role": "system", "content": _SYSTEM_PROMPT},
             {"role": "user", "content": content},

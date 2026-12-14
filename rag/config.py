@@ -44,11 +44,11 @@ class Settings(BaseSettings):
     # (probe: prompt_tokens must jump when an image is attached, and a
     # solid-color image must be named correctly). Verified 2026-07:
     # featherless-ai silently DROPS images for Qwen2.5-VL-32B-Instruct (its
-    # only provider) but processes them for the 72B -- hence 72B here; the
+    # only provider) but processed them for the 72B -- hence 72B here; the
     # 32B is left as the Bedrock default, where AWS runs the model itself.
     llm_provider: Literal["hf", "bedrock", "azure"] = "azure"
     llm_model: str = "Qwen/Qwen2.5-VL-72B-Instruct"
-    llm_hf_provider: str = "featherless-ai"
+    llm_hf_provider: str = "parasail"  # 2026-12: the 72B's only live provider
     # Verify the id/availability in your region; if Qwen2.5-VL is only offered
     # through Bedrock Marketplace there, set this to the endpoint ARN instead
     # (converse() accepts either).
