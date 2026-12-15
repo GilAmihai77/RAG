@@ -17,7 +17,7 @@ from rag.embeddings import get_embedder
 from rag.parsing.figures import load_figure_image
 from rag.parsing.pdf_parser import parse_pdf
 from rag.parsing.tables import AUTO_DESCRIPTION_PREFIX, is_contents_list, table_embedding_text, table_to_json
-from rag.pipeline.chunking import chunk_text_elements
+from rag.pipeline.chunking import TextChunk, chunk_text_elements, coverage
 from rag.sources.arxiv import ArxivPaper, arxiv_request
 from rag.sources.huggingface import HFModelCard
 from rag.storage.db import get_session
@@ -79,7 +79,15 @@ def _table_text(caption: str | None, table_json: dict, image_path: str | None, w
     return table_embedding_text(summary, table_json), f"{AUTO_DESCRIPTION_PREFIX} {summary}"
 
 
-def ingest_arxiv_paper(paper: ArxivPaper) -> None:
+# Below this share of the abstract found in the parsed text, the abstract from
+# the arXiv metadata is added as its own chunk (the parse can lose it, e.g. as
+# front matter when the paper has no "Abstract" heading).
+_MIN_ABSTRACT_COVERAGE = 0.5
+
+
+def ingest_arxiv_paper(paper: ArxivPaper, pdf_bytes: bytes | None = None) -> None:
+    """Parse, embed and store one paper, replacing any earlier version of its
+    chunks. `pdf_bytes` skips the download (re-ingesting a stored PDF)."""
     settings = get_settings()
     embedder = get_embedder()
     object_store = get_object_store()
@@ -89,7 +97,8 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
     # rest on arxiv and HF never minting the same id string.
     doc_id = f"arxiv:{paper.arxiv_id}"
 
-    pdf_bytes = _download_pdf(paper.pdf_url)
+    if pdf_bytes is None:
+        pdf_bytes = _download_pdf(paper.pdf_url)
     raw_uri = object_store.put(f"arxiv/{paper.arxiv_id}.pdf", pdf_bytes, content_type="application/pdf")
 
     tmp_dir = Path(tempfile.mkdtemp(prefix=f"rag_{paper.arxiv_id}_"))
@@ -100,6 +109,8 @@ def ingest_arxiv_paper(paper: ArxivPaper) -> None:
         elements = parse_pdf(pdf_path, strategy=settings.parsing_strategy, image_output_dir=tmp_dir / "images")
 
         text_chunks = chunk_text_elements(elements)
+        if paper.abstract and coverage(paper.abstract, text_chunks) < _MIN_ABSTRACT_COVERAGE:
+            text_chunks.insert(0, TextChunk(text=" ".join(paper.abstract.split()), page_number=1, section_title="Abstract"))
         table_elements = [e for e in elements if e.modality == "table"]
         figure_elements = [e for e in elements if e.modality == "figure"]
 

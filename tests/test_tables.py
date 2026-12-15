@@ -55,7 +55,7 @@ def test_contents_list_is_recognized_only_without_caption_and_headers():
 
 
 def test_table_image_reaches_the_prompt(monkeypatch):
-    from rag.generation import _prompt_parts
+    from rag.generation import prompt_parts
     from rag.retrieval import context
     from rag.retrieval.retriever import RetrievedChunk
 
@@ -67,5 +67,5 @@ def test_table_image_reaches_the_prompt(monkeypatch):
     chunk = RetrievedChunk(
         "id", "arxiv:1", "table", 1, None, "t", {"columns": ["M"], "rows": [["A"]]}, "t.jpg", "Table 1", 0.0, 0.0, 0.0
     )
-    parts = _prompt_parts("q", [chunk], context.build_context([chunk]))
+    parts = prompt_parts("q", [chunk], context.build_context([chunk]))
     assert parts[1] == ("image", b"img", "image/jpeg")

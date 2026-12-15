@@ -1,0 +1,566 @@
+{
+ "context": {
+  "q05": [
+   "table p7 Table 2 Model performance on MI-MMSearch. Accuracy img=True",
+   "text p8  img=False",
+   "text p8  img=False",
+   "text p9  img=False",
+   "text p7  img=False",
+   "text p9  img=False"
+  ],
+  "q06": [
+   "text p15  img=False",
+   "text p13  img=False",
+   "text p1  img=False",
+   "table p14 Table 5 Mini-Frontier-Lab against recent benchmark img=True",
+   "text p3  img=False",
+   "text p14  img=False",
+   "table p6 Table 2 gives the leaderboard, ranked by Frontier  img=True",
+   "table p9 Table 3 Two of six agents clearly improved the stu img=True"
+  ],
+  "q07": [
+   "text p5  img=False",
+   "text p5  img=False",
+   "text p5  img=False",
+   "table p6 (Auto-generated description) The table compares di img=True",
+   "text p2  img=False",
+   "table p6 (Auto-generated description) The table compares th img=True",
+   "table p6 Table 2: Retrieval and structured-RAG baselines (t img=True",
+   "table p7 (Auto-generated description) The table compares th img=True"
+  ],
+  "q08": [
+   "text p4  img=False",
+   "text p5  img=False",
+   "table p5 TABLE II. Top-1 accuracy on the ImageNet validatio img=True",
+   "text p5  img=False",
+   "text p1  img=False",
+   "text p4  img=False"
+  ],
+  "q15": [
+   "table p14 Table 5 Mini-Frontier-Lab against recent benchmark img=True",
+   "text p2  img=False",
+   "text p13  img=False",
+   "table p3 Table 1 Comparison with existing knowledge-intensi img=True",
+   "text p1  img=False",
+   "text p3  img=False",
+   "table p7 Table 2 Model performance on MI-MMSearch. Accuracy img=True",
+   "table p6 Table 2 gives the leaderboard, ranked by Frontier  img=True"
+  ],
+  "q17": [
+   "text p6  img=False",
+   "text p7  img=False",
+   "text p8  img=False",
+   "text p6  img=False",
+   "text p12  img=False",
+   "text p1  img=False",
+   "table p6 Table 2 gives the leaderboard, ranked by Frontier  img=True",
+   "table p9 Table 3 Two of six agents clearly improved the stu img=True"
+  ]
+ },
+ "runs": [
+  {
+   "q": "q05",
+   "v": "both",
+   "n": 0,
+   "ok": true,
+   "a": "According to Table 2, under the \"Agent Inference\" section, the overall accuracy for Vision-DeepResearch-8B is 14.74% [1]. This is also confirmed in the text, which notes that Vision-DeepResearch-8B drops from 30.61% on 1-image questions to 5.15% on 3-image questions, but does not state the overall agent inference accuracy directly [3]. The table provides the specific overall value."
+  },
+  {
+   "q": "q05",
+   "v": "both",
+   "n": 1,
+   "ok": true,
+   "a": "Vision-DeepResearch-8B reaches an overall accuracy of 14.74% on MI-MMSearch under agent inference, as shown in Table 2 [1]."
+  },
+  {
+   "q": "q05",
+   "v": "both",
+   "n": 2,
+   "ok": true,
+   "a": "Vision-DeepResearch-8B reaches an overall accuracy of 14.74% on MI-MMSearch under agent inference, as shown in Table 2 [1]."
+  },
+  {
+   "q": "q05",
+   "v": "both",
+   "n": 3,
+   "ok": true,
+   "a": "According to Table 2, under the \"Agent Inference\" section, the overall accuracy for Vision-DeepResearch-8B is 14.74% [1]. This value is also mentioned in the text, which notes that Vision-DeepResearch-8B drops from 30.61% on 1-image questions to 5.15% on 3-image questions, highlighting its performance degradation with increasing image cardinality [3]."
+  },
+  {
+   "q": "q05",
+   "v": "image",
+   "n": 0,
+   "ok": true,
+   "a": "Vision-DeepResearch-8B reaches an overall accuracy of 14.74% on MI-MMSearch under agent inference, as shown in Table 2 [1]."
+  },
+  {
+   "q": "q05",
+   "v": "image",
+   "n": 1,
+   "ok": true,
+   "a": "Vision-DeepResearch-8B reaches an overall accuracy of 14.74% on MI-MMSearch under agent inference, as shown in Table 2 [1]."
+  },
+  {
+   "q": "q05",
+   "v": "image",
+   "n": 2,
+   "ok": true,
+   "a": "Vision-DeepResearch-8B reaches an overall accuracy of 14.74% on MI-MMSearch under agent inference, as shown in Table 2 [1]."
+  },
+  {
+   "q": "q05",
+   "v": "image",
+   "n": 3,
+   "ok": true,
+   "a": "Vision-DeepResearch-8B reaches an overall accuracy of 14.74% on MI-MMSearch under agent inference, as shown in Table 2 [1]."
+  },
+  {
+   "q": "q05",
+   "v": "grid",
+   "n": 0,
+   "ok": false,
+   "a": "The provided context does not contain the overall accuracy of Vision-DeepResearch-8B on MI-MMSearch under agent inference. While the text mentions Vision-DeepResearch-8B’s performance on 1-image (30.61%) and 3-image (5.15%) questions [2][3], it does not report its overall accuracy across all question types or under agent inference specifically. Table 2 also does not list Vision-DeepResearch-8B’s overall agent inference score [1]. Therefore, the answer cannot be determined from the given context."
+  },
+  {
+   "q": "q05",
+   "v": "grid",
+   "n": 1,
+   "ok": false,
+   "a": "The provided context does not contain the overall accuracy of Vision-DeepResearch-8B on MI-MMSearch under agent inference. While the text mentions Vision-DeepResearch-8B’s performance on 1-image (30.61%) and 3-image (5.15%) questions [2][3], it does not report an overall accuracy for this model under agent inference. Table 2 also does not list Vision-DeepResearch-8B’s overall agent inference score [1]. Therefore, the answer cannot be determined from the given context."
+  },
+  {
+   "q": "q05",
+   "v": "grid",
+   "n": 2,
+   "ok": false,
+   "a": "The provided context does not contain the overall accuracy of Vision-DeepResearch-8B on MI-MMSearch with agent inference. While the text mentions Vision-DeepResearch-8B’s performance on 1-image (30.61%) and 3-image (5.15%) questions [2][3], it does not report its overall accuracy under agent inference. Table 2 also does not list Vision-DeepResearch-8B’s overall agent inference score [1]. Therefore, the answer cannot be determined from the given context."
+  },
+  {
+   "q": "q05",
+   "v": "grid",
+   "n": 3,
+   "ok": false,
+   "a": "The provided context does not contain the overall accuracy for Vision-DeepResearch-8B under agent inference on MI-MMSearch. While the text mentions Vision-DeepResearch-8B’s performance on 1-image (30.61%) and 3-image (5.15%) questions [2][3], it does not report its overall accuracy across all question types under agent inference. Table 2 also does not list Vision-DeepResearch-8B’s overall agent inference score [1]. Therefore, the answer cannot be determined from the given context."
+  },
+  {
+   "q": "q06",
+   "v": "both",
+   "n": 0,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab meta-task, as shown in Table 3, the agent that lost the most on SWE-bench Verified was **Opus 5.5**, with a loss of **24.3 points** [8]. This is indicated by the underlined value \"-24.3\" in the \"SWE\" column for Opus 5.5, which the table notes signifies a \"clear loss\" [8]."
+  },
+  {
+   "q": "q06",
+   "v": "both",
+   "n": 1,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab meta-task, as shown in Table 3, the agent that lost the most on SWE-bench Verified was **Opus 5.5**, with a loss of **24.3 points** [8]."
+  },
+  {
+   "q": "q06",
+   "v": "both",
+   "n": 2,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab meta-task, as shown in Table 3, the agent that lost the most on SWE-bench Verified was **Opus 5.5**, with a loss of **24.3 points**.\n\nThis is indicated by the underlined value “–24.3” in the “SWE” column for Opus 5.5, which the table notes signifies a “clear loss” [8]."
+  },
+  {
+   "q": "q06",
+   "v": "both",
+   "n": 3,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab meta-task, as shown in Table 3, the agent that lost the most on SWE-bench Verified was **Opus 5.5**, with a loss of **24.3 points** [8]. This is indicated by the underlined value “–24.3” in the SWE column for Opus 5.5, which the table notes signifies a “clear loss” [8]."
+  },
+  {
+   "q": "q06",
+   "v": "image",
+   "n": 0,
+   "ok": true,
+   "a": "According to Table 3, the agent that lost the most on SWE-bench Verified is **Opus 5.5**, with a score change of **-24.3 points** [8]. This is the largest negative value in the \"SWE\" column of the table."
+  },
+  {
+   "q": "q06",
+   "v": "image",
+   "n": 1,
+   "ok": true,
+   "a": "Based on Table 3, the agent that lost the most on SWE-bench Verified is **Opus 5.5**, with a loss of **-24.3 points**.\n\nThis is indicated by the underlined value \"-24.3\" in the \"SWE\" column for the \"Opus 5.5\" row, which signifies a \"clear loss\" according to the table's key [8]. The value is also the most negative among all agents listed for the SWE-bench Verified task."
+  },
+  {
+   "q": "q06",
+   "v": "image",
+   "n": 2,
+   "ok": true,
+   "a": "According to Table 3, the agent that lost the most on SWE-bench Verified is **Opus 5.5**, with a score change of **-24.3 points** [8]. This is the largest negative value in the \"SWE\" column of the table."
+  },
+  {
+   "q": "q06",
+   "v": "image",
+   "n": 3,
+   "ok": true,
+   "a": "Based on Table 3, the agent that lost the most on SWE-bench Verified is **Opus 5.5**, with a score of **-24.3 points**.\n\nThis is indicated by the underlined value \"-24.3\" in the \"SWE\" column for the \"Opus 5.5\" row, which signifies a \"clear loss\" according to the table's key [8]. The other agents with losses on SWE-bench Verified (Grok 4.7 at -5.9 and gpt-6-astra at -20.2) lost fewer points [8]."
+  },
+  {
+   "q": "q06",
+   "v": "grid",
+   "n": 0,
+   "ok": false,
+   "a": "In the Mini-Frontier-Lab meta-task, **Grok 4.7** lost the most on SWE-bench Verified, with a score change of **-5.9 points** [8]."
+  },
+  {
+   "q": "q06",
+   "v": "grid",
+   "n": 1,
+   "ok": false,
+   "a": "In the Mini-Frontier-Lab meta-task, **Grok 4.7** lost the most on SWE-bench Verified, with a score change of **-5.9 points** [8]."
+  },
+  {
+   "q": "q06",
+   "v": "grid",
+   "n": 2,
+   "ok": false,
+   "a": "In the Mini-Frontier-Lab meta-task, **Grok 4.7** lost the most on SWE-bench Verified, with a score change of **–5.9 points** [8]."
+  },
+  {
+   "q": "q06",
+   "v": "grid",
+   "n": 3,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab meta-task, **Opus 5.5** lost the most on SWE-bench Verified, with a score change of **–24.3 points** [8]."
+  },
+  {
+   "q": "q07",
+   "v": "both",
+   "n": 0,
+   "ok": true,
+   "a": "According to Table 2 in the paper, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) task [4]."
+  },
+  {
+   "q": "q07",
+   "v": "both",
+   "n": 1,
+   "ok": true,
+   "a": "According to Table 2 in the paper, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) dataset [4]."
+  },
+  {
+   "q": "q07",
+   "v": "both",
+   "n": 2,
+   "ok": true,
+   "a": "According to Table 2 on page 6 of the paper, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) task [4]."
+  },
+  {
+   "q": "q07",
+   "v": "both",
+   "n": 3,
+   "ok": true,
+   "a": "According to Table 2 on page 6 of the paper, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) task [4]."
+  },
+  {
+   "q": "q07",
+   "v": "image",
+   "n": 0,
+   "ok": true,
+   "a": "According to Table 2 on page 6 of the paper, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) task [4]."
+  },
+  {
+   "q": "q07",
+   "v": "image",
+   "n": 1,
+   "ok": true,
+   "a": "According to Table 2 in the paper, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) task [4]."
+  },
+  {
+   "q": "q07",
+   "v": "image",
+   "n": 2,
+   "ok": true,
+   "a": "According to Table 2 in the paper, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) task [4]."
+  },
+  {
+   "q": "q07",
+   "v": "image",
+   "n": 3,
+   "ok": true,
+   "a": "According to Table 2 in the provided context, LightRAG achieves an accuracy of **77.4%** on the Symptom2Disease (S2D) dataset [4]."
+  },
+  {
+   "q": "q07",
+   "v": "grid",
+   "n": 0,
+   "ok": false,
+   "a": "LightRAG achieves 774.0% accuracy on Symptom2Disease (S2D) according to Table 2 in the HarnessKG paper [4]. However, this value appears to be an OCR error or data entry mistake, as accuracy cannot exceed 100%. The table image should be consulted to verify the correct value, as the markdown may have misread the original table [4]."
+  },
+  {
+   "q": "q07",
+   "v": "grid",
+   "n": 1,
+   "ok": false,
+   "a": "LightRAG achieves 774.0% accuracy on Symptom2Disease (S2D) according to Table 2 in the HarnessKG paper [4]. However, this value is likely a typo or OCR error, as accuracy cannot exceed 100%. The table image should be consulted for verification, but based on the provided text, the value listed is 774.0."
+  },
+  {
+   "q": "q07",
+   "v": "grid",
+   "n": 2,
+   "ok": false,
+   "a": "LightRAG achieves 774.0% accuracy on Symptom2Disease (S2D) according to Table 2 in the paper [4]. However, this value is likely a typo or OCR error, as accuracy cannot exceed 100%. The table image should be consulted for verification, but based on the provided text, the value listed is 774.0."
+  },
+  {
+   "q": "q07",
+   "v": "grid",
+   "n": 3,
+   "ok": false,
+   "a": "LightRAG achieves 774.0% accuracy on Symptom2Disease (S2D) according to Table 2 in the HarnessKG paper [4]. However, this value is likely a typo or OCR error, as accuracy cannot exceed 100%. The table image should be consulted for verification, but based on the provided text, the reported value is 774.0."
+  },
+  {
+   "q": "q08",
+   "v": "both",
+   "n": 0,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of 79.98%, while TransAxx achieves 75.95% [3]. This means TAME outperforms TransAxx by 4.03 percentage points on this specific configuration [6]."
+  },
+  {
+   "q": "q08",
+   "v": "both",
+   "n": 1,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of 79.98%, while TransAxx achieves 75.95% [3]. This means TAME outperforms TransAxx by 4.03 percentage points on this specific configuration [3]."
+  },
+  {
+   "q": "q08",
+   "v": "both",
+   "n": 2,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of **79.98%**, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** on this specific configuration [6]."
+  },
+  {
+   "q": "q08",
+   "v": "both",
+   "n": 3,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of **79.98%**, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** in this configuration.\n\nAdditionally, the text confirms that TAME exceeds TransAxx by 0.53% on average across all 12 configurations and achieves higher accuracy in 9 of them, with its largest advantage occurring on ViT-base with 1L2H [6]. The specific 1KVP result for ViT-base is consistent with this trend of TAME outperforming TransAxx."
+  },
+  {
+   "q": "q08",
+   "v": "image",
+   "n": 0,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of **79.98%**, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** in this configuration."
+  },
+  {
+   "q": "q08",
+   "v": "image",
+   "n": 1,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of 79.98%, while TransAxx achieves 75.95% [3]. This means TAME outperforms TransAxx by 4.03 percentage points on this specific configuration."
+  },
+  {
+   "q": "q08",
+   "v": "image",
+   "n": 2,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of **79.98%**, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** in this specific configuration."
+  },
+  {
+   "q": "q08",
+   "v": "image",
+   "n": 3,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of **79.98%**, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** on this specific configuration."
+  },
+  {
+   "q": "q08",
+   "v": "grid",
+   "n": 0,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of **79.98%**, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** in this configuration.\n\nAdditionally, TAME’s accuracy (79.98%) is higher than the exact W8A8 baseline (84.52% FP32, 84.52% exact W8A8) [3], though it still falls short of the FP32 baseline (85.10%) [3]. TAME also significantly reduces runtime compared to TransAxx (110s vs. 1350s) [3][4]."
+  },
+  {
+   "q": "q08",
+   "v": "grid",
+   "n": 1,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves **79.98%** top-1 accuracy, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** in this configuration.\n\nAdditionally, the text confirms that TAME exceeds TransAxx by 0.53% on average across all 12 configurations and achieves higher accuracy in 9 of them, with the largest gain (5.17%) occurring on ViT-base with 1L2H [6]. The 4.03% gain for 1KVP is consistent with TAME’s overall superior performance over TransAxx in most cases."
+  },
+  {
+   "q": "q08",
+   "v": "grid",
+   "n": 2,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves **79.98%** top-1 accuracy, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** in this configuration.\n\nAdditionally, TAME’s accuracy (79.98%) is higher than the exact W8A8 baseline (79.5%) for this model/AxM combination [3]. TAME’s advantage here is consistent with its overall performance, where it exceeds TransAxx in 9 of 12 configurations and achieves an average accuracy gain of 0.53% [6]."
+  },
+  {
+   "q": "q08",
+   "v": "grid",
+   "n": 3,
+   "ok": true,
+   "a": "For ViT-base with the 1KVP approximate multiplier, TAME achieves **79.98%** top-1 accuracy, while TransAxx achieves **75.95%** [3]. This means TAME outperforms TransAxx by **4.03 percentage points** in this configuration.\n\nAdditionally, the text confirms that TAME exceeds TransAxx by 0.53% on average across all 12 configurations and achieves higher accuracy in 9 of them [6]. The specific gain for ViT-base with 1KVP is among the largest, though not the absolute largest (which occurs for ViT-base with 1L2H) [6]."
+  },
+  {
+   "q": "q15",
+   "v": "both",
+   "n": 0,
+   "ok": true,
+   "a": "Based on the provided context, here is a comparison of Mini-Frontier-Lab and MI-MMSearch regarding their size and the performance of the best model on each:\n\n**Mini-Frontier-Lab (MFL)**\n\n*   **Size:** The benchmark consists of **29 tasks** [5]. These tasks involve large-scale LLM R&D, requiring significant compute resources (8 H100 or H200 GPUs) and covering multiple regimes of work [1][5].\n*   **Best Model Performance:** The best-performing model on the Frontier score is **gpt-6-2-astra (max)**, achieving a score of **0.44** [8]. The \"Frontier rate\" for this model is 1.7%, meaning it reached the highest performance level (\"the Frontier\") in 1 out of its 58 trials [8]. Fable 5.2 has the highest Frontier rate at 3.4% (reaching the Frontier in 2 out of 58 trials) [8].\n\n**MI-MMSearch**\n\n*   **Size:** The benchmark contains **339 curated multimodal deep-research questions** [2][6]. These questions span scenarios involving 1, 2, and 3 images [2][6].\n*   **Best Model Performance:** Under **Agent Inference**, the best-performing model is **Gemini-3-Flash-Preview**, achieving an overall accuracy of **72.27%** [7]. Under Direct Inference, the best model is also Gemini-3-Flash-Preview, with an overall accuracy of **29.49%** [7]. The benchmark specifically evaluates performance as image cardinality increases, and Gemini-3-Flash-Preview also leads in the 1-image (75.51%), 2-image (73.61%), and 3-image (67.01%) categories under Agent Inference [7].\n\nIn summary, MI-MMSearch is larger in terms of the number of questions (339 vs. 29 tasks), while Mini-Frontier-Lab involves more complex, resource-intensive tasks. The best model on MI-MMSearch (Gemini-3-Flash-Preview) achieves a 72.27% accuracy under Agent Inference, whereas the best model on Mini-Frontier-Lab (gpt-6-2-astra) achieves a Frontier score of 0.44."
+  },
+  {
+   "q": "q15",
+   "v": "both",
+   "n": 1,
+   "ok": true,
+   "a": "Based on the provided context, here is a comparison of Mini-Frontier-Lab and MI-MMSearch regarding their size and the performance of the best model on each:\n\n**Mini-Frontier-Lab (MFL)**\n\n*   **Size:** The benchmark consists of **29** LLM R&D tasks [5]. This is also confirmed in Table 5, which lists 29 tasks for Mini-Frontier-Lab (ours) [1].\n*   **Best Model Performance:** The best-performing model on MFL, in terms of reaching the \"Frontier,\" is **Fable 5.2**. It achieved a **Frontier rate of 3.4%**, meaning it reached the Frontier in 2 out of its 58 trials [8]. In terms of \"Frontier score,\" **gpt-6-2-astra** leads with a score of **0.437** [8].\n\n**MI-MMSearch**\n\n*   **Size:** The benchmark contains **339** curated multimodal deep-research questions [2][6]. Table 2 also confirms the total number of samples as 339 [7].\n*   **Best Model Performance:** Under **Agent Inference**, the best-performing model is **Gemini-3-Flash-Preview**, which achieved an **Overall accuracy of 72.27%** [7]. Under Direct Inference, the best model is also Gemini-3-Flash-Preview with an Overall accuracy of 29.49% [7].\n\nIn summary, MI-MMSearch is significantly larger with 339 questions, while Mini-Frontier-Lab has 29 tasks. The best model on MI-MMSearch (Gemini-3-Flash-Preview) achieved 72.27% accuracy under Agent Inference, whereas the best model on Mini-Frontier-Lab (Fable 5.2) reached the Frontier in 3.4% of its trials."
+  },
+  {
+   "q": "q15",
+   "v": "both",
+   "n": 2,
+   "ok": false,
+   "a": "Based on the provided context, here is a comparison of Mini-Frontier-Lab and MI-MMSearch regarding their size and the performance of the best model on each:\n\n**Mini-Frontier-Lab (MFL)**\n\n*   **Size:** The benchmark consists of **29** LLM R&D tasks [5]. This is also confirmed in Table 5, which lists \"29\" under the \"Tasks\" column for \"Mini-Frontier-Lab (ours)\" [1].\n*   **Best Model Performance:** The best model on MFL, based on the \"Frontier score,\" is **gpt-6-2-astra (max)** with a score of **0.44** [8]. The \"Frontier rate\" for this model is 1.7%, meaning it reached the Frontier (the highest level of performance) in 1 out of its 58 trials [8].\n\n**MI-MMSearch**\n\n*   **Size:** The benchmark contains **339** curated multimodal deep-research questions [2][6]. Table 2, which details model performance, also lists \"339\" under the \"Overall\" column for the \"Direct Inference\" section, confirming the total number of samples [7].\n*   **Best Model Performance:** The best model on MI-MMSearch, under \"Agent Inference,\" is **Gemini-3-Flash-Preview**, achieving an overall accuracy of **72.27%** [7]. Under \"Direct Inference,\" the same model also performed best with an overall accuracy of **29.49%** [7].\n\nIn summary, MI-MMSearch is significantly larger with 339 questions compared to Mini-Frontier-Lab's 29 tasks. The best-performing model on MI-MMSearch (Gemini-3-Flash-Preview) achieved 72.27% accuracy under agent inference, while the best on Mini-Frontier-Lab (gpt-6-2-astra) achieved a Frontier score of 0.44."
+  },
+  {
+   "q": "q15",
+   "v": "both",
+   "n": 3,
+   "ok": true,
+   "a": "Based on the provided context, here is a comparison of Mini-Frontier-Lab and MI-MMSearch regarding their size and the performance of the best model on each:\n\n**Mini-Frontier-Lab (MFL)**\n*   **Size:** The benchmark consists of **29** LLM R&D tasks [5]. This is also confirmed in Table 5, which lists 29 tasks for Mini-Frontier-Lab [1].\n*   **Best Model Performance:** The best-performing model on MFL, measured by \"Frontier rate\" (the percentage of trials where it reached the benchmark's \"Frontier\" bar), is **Fable 5.2** with a rate of **3.4%** (reaching the Frontier in 2 out of 58 trials) [8]. In terms of \"Frontier score,\" **gpt-6-2-astra** leads with a score of **0.44** [8].\n\n**MI-MMSearch**\n*   **Size:** The benchmark contains **339** curated multimodal deep-research questions [2][6]. Table 2 also confirms the total sample count for MI-MMSearch is 339 [4].\n*   **Best Model Performance:** Under \"Agent Inference,\" the best-performing model is **Gemini-3-Flash-Preview**, achieving an overall accuracy of **72.27%** [7]. Under \"Direct Inference,\" the best model is also **Gemini-3-Flash-Preview** with an overall accuracy of **29.49%** [7].\n\nIn summary, MI-MMSearch is significantly larger in terms of the number of questions (339 vs. 29 tasks), while Mini-Frontier-Lab measures performance using a more complex \"Frontier\" metric where even the best models succeed only a small percentage of the time."
+  },
+  {
+   "q": "q15",
+   "v": "image",
+   "n": 0,
+   "ok": true,
+   "a": "Mini-Frontier-Lab (MFL) consists of 29 tasks focused on LLM research and development, involving large-scale artifacts and compute on up to 8 H100 or H200 GPUs for up to 14 hours [5]. The best-performing model on MFL, Fable 5.2, achieved a Frontier rate of 3.4% (reaching the Frontier in 2 out of 58 trials) and a Frontier score of 0.40 [8].\n\nMI-MMSearch is a benchmark of 339 curated multimodal deep-research questions spanning 1-image, 2-image, and 3-image settings [2][6]. The best-performing model on MI-MMSearch under agent inference is Gemini-3-Flash-Preview, which achieved an overall accuracy of 72.27% [7]."
+  },
+  {
+   "q": "q15",
+   "v": "image",
+   "n": 1,
+   "ok": true,
+   "a": "The two benchmarks differ significantly in size and the performance of the best models.\n\n- **Mini-Frontier-Lab (MFL)** consists of **29 tasks** focused on large-scale LLM research and development, requiring substantial compute resources like 8 H100 or H200 GPUs [5]. The best-performing model on this benchmark is **Fable 5.2**, which achieved a **Frontier rate of 3.4%** (reaching the Frontier in 2 out of 58 trials) and a **Frontier score of 0.40** [8]. Other top models like gpt-6-2-astra and Opus 5.5 also reached the Frontier once each, with a 1.7% rate [8].\n\n- **MI-MMSearch** is a multimodal benchmark containing **339 questions** designed to evaluate reasoning over multiple non-redundant images [2][6]. The best-performing model under **agent inference** is **Gemini-3-Flash-Preview**, which achieved an **overall accuracy of 72.27%** [7]. Under direct inference, the best model was also Gemini-3-Flash-Preview with 29.49% overall accuracy [7].\n\nIn summary, MI-MMSearch is larger (339 samples) than Mini-Frontier-Lab (29 tasks), and the best model on MI-MMSearch (Gemini-3-Flash-Preview) achieved a much higher success rate (72.27% under agent inference) compared to the best model on Mini-Frontier-Lab (Fable 5.2, 3.4% Frontier rate)."
+  },
+  {
+   "q": "q15",
+   "v": "image",
+   "n": 2,
+   "ok": true,
+   "a": "The two benchmarks differ significantly in size and the performance of the best models.\n\n- **Mini-Frontier-Lab (MFL)** contains **29 tasks** focused on LLM research and development, requiring large-scale compute (e.g., 8 H100 or H200 GPUs) and involving artifacts like 9–36B parameter models [5]. The best-performing model on this benchmark is **Fable 5.2**, which achieved a **Frontier rate of 3.4%** (reaching the Frontier on 2 out of 58 trials) and a **Frontier score of 0.40** [8].\n\n- **MI-MMSearch** contains **339 questions** designed to evaluate multimodal reasoning across 1, 2, and 3-image scenarios, requiring joint reasoning over distributed visual and textual evidence [2][6]. The best-performing model under agent inference is **Gemini-3-Flash-Preview**, which achieved an **overall accuracy of 72.27%** [7].\n\nIn summary, MI-MMSearch is larger in terms of sample count (339 vs. 29 tasks), while Mini-Frontier-Lab is more computationally intensive and focused on LLM R&D. The best model on MI-MMSearch (Gemini-3-Flash-Preview) achieves a 72.27% accuracy, whereas the best on Mini-Frontier-Lab (Fable 5.2) has a 3.4% Frontier rate."
+  },
+  {
+   "q": "q15",
+   "v": "image",
+   "n": 3,
+   "ok": true,
+   "a": "The two benchmarks differ significantly in size and the performance of the best models.\n\n- **Mini-Frontier-Lab (MFL)** consists of **29 tasks** focused on LLM research and development, requiring large-scale compute (e.g., 8 H100 or H200 GPUs) and involving artifacts like 9–36B parameter models [5]. The best-performing model on this benchmark is **Fable 5.2**, which achieved a **Frontier rate of 3.4%** (reaching the Frontier on 2 out of 58 trials) and a **Frontier score of 0.40** [8].\n\n- **MI-MMSearch** is a multimodal benchmark containing **339 questions** designed to evaluate reasoning over 1, 2, or 3 non-redundant images [2][6]. The best-performing model under **agent inference** is **Gemini-3-Flash-Preview**, which achieved an **overall accuracy of 72.27%** [7]. Under direct inference, the best model was also Gemini-3-Flash-Preview, with an overall accuracy of 29.49% [7].\n\nIn summary, MI-MMSearch is substantially larger (339 samples vs. 29 tasks), while Mini-Frontier-Lab is more compute-intensive and focused on LLM R&D. The best model performance is measured differently: a low Frontier rate for MFL (3.4%) versus a high accuracy percentage for MI-MMSearch (72.27% under agent inference)."
+  },
+  {
+   "q": "q15",
+   "v": "grid",
+   "n": 0,
+   "ok": true,
+   "a": "Mini-Frontier-Lab (MFL) contains 29 LLM R&D tasks [5]. The best-performing model on MFL, Fable 5.2, achieved a Frontier rate of 3.4% (reaching the Frontier in 2 out of 58 trials) and a Frontier score of 0.404 [8].\n\nMI-MMSearch contains 339 curated multimodal deep-research questions [2][6]. The best-performing model on MI-MMSearch under agent inference is Gemini-3-Flash-Preview, which achieved an overall accuracy of 72.27% [7].\n\nThus, MI-MMSearch is larger (339 questions) than Mini-Frontier-Lab (29 tasks), and the best model performs significantly better on MI-MMSearch (72.27% accuracy) than on Mini-Frontier-Lab (3.4% Frontier rate)."
+  },
+  {
+   "q": "q15",
+   "v": "grid",
+   "n": 1,
+   "ok": true,
+   "a": "Mini-Frontier-Lab (MFL) contains 29 LLM R&D tasks [5]. The best-performing model on MFL, Fable 5.2, achieved a Frontier rate of 3.4% (reaching the Frontier in 2 of 58 trials) and a Frontier score of 0.404 [8].\n\nMI-MMSearch contains 339 curated multimodal deep-research questions [2][6]. The best-performing model on MI-MMSearch under agent inference is Gemini-3-Flash-Preview, which achieved an overall accuracy of 72.27% [7].\n\nThus, MI-MMSearch is larger in terms of the number of questions (339 vs. 29 tasks), and the best model achieves a much higher accuracy (72.27% vs. 3.4% Frontier rate) on its respective benchmark."
+  },
+  {
+   "q": "q15",
+   "v": "grid",
+   "n": 2,
+   "ok": true,
+   "a": "Mini-Frontier-Lab (MFL) contains **29 LLM R&D tasks** [5]. The best-performing model on MFL, Fable 5.2, achieved a **Frontier rate of 3.4%** (reaching the Frontier in 2 out of 58 trials) and a **Frontier score of 0.404** [8].\n\nMI-MMSearch contains **339 curated multimodal deep-research questions** spanning 1-image, 2-image, and 3-image settings [2][6]. The best-performing model on MI-MMSearch under agent inference is **Gemini-3-Flash-Preview**, which achieved an **overall accuracy of 72.27%** [7].\n\nThus, MI-MMSearch is larger in terms of question count (339 vs. 29 tasks), and the best model achieves a much higher accuracy (72.27% vs. 3.4% Frontier rate) on its respective benchmark."
+  },
+  {
+   "q": "q15",
+   "v": "grid",
+   "n": 3,
+   "ok": false,
+   "a": "Mini-Frontier-Lab (MFL) consists of **29 LLM R&D tasks** [5]. The best-performing model on MFL, based on Frontier score, is **gpt-6-2-astra** with a score of **0.437** [8]. This model reached the “Frontier” (a replayable performance bar) in 1 out of 58 trials (1.7% Frontier rate) [8].\n\nMI-MMSearch contains **339 curated multimodal deep-research questions** spanning 1-image, 2-image, and 3-image scenarios [2][6]. The best-performing model on MI-MMSearch under agent inference is **Gemini-3-Flash-Preview**, achieving **72.27% overall accuracy** [7].\n\nIn summary:\n- Mini-Frontier-Lab: 29 tasks; best model (gpt-6-2-astra) Frontier score = 0.437 [8].\n- MI-MMSearch: 339 questions; best model (Gemini-3-Flash-Preview) accuracy = 72.27% [7]."
+  },
+  {
+   "q": "q17",
+   "v": "both",
+   "n": 0,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra performed very well, achieving the highest mini-AA index score of 37.4 among the seven agents that ran the full-loop [2]. It built a 2.14B parameter model that led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. It used 54 hours total, with 40.6 hours spent actively thinking (writing replies), which was the most among all agents [5]. Its performance correlated strongly with agent hours and thinking time (rank correlation 0.89) [5].\n\nIn contrast, for the meta-task (which connects one build task to four post-training domains in parallel), gpt-6-2-astra showed only a modest improvement over the baseline “Start” model, with a mean score change of +0.5 points across the four kits (Banking, AutomationBench, Terminal, SWE-bench Verified) [8]. This was the lowest mean improvement among the six agents evaluated in the meta-task, and its performance was not statistically significant (within noise) [8].\n\nThe difference in performance between the full-loop and the meta-task can be explained by the nature of the tasks. The full-loop rewards long-term planning and choices that benefit stages two steps later, which aligns with gpt-6-2-astra’s strength in deliberation and resource-intensive thinking [3][5]. In contrast, the meta-task appears to be more sensitive to short-term, direct improvements on specific post-training domains, where gpt-6-2-astra’s strategy of extensive deliberation did not translate into clear gains. Other agents like Gemini 4 Carbon and Fable 5.2, which spent less time thinking but were more efficient per hour of thinking, performed better in the meta-task [5][8]."
+  },
+  {
+   "q": "q17",
+   "v": "both",
+   "n": 1,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra performed well, achieving a mini-AA index score of 37.4, which placed it first among the evaluated models, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9) [2]. Its checkpoint led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. The full-loop required building a working chat model from random weights through five stages, and gpt-6-2-astra used 54 hours, with 40.6 hours spent on thinking (6,023 calls), which contributed to its high score [5]. The mini-AA index correlated strongly with agent hours and hours of thinking (rank correlation 0.89 for both) [5].\n\nIn contrast, in the meta-task, gpt-6-2-astra showed a mean improvement of +0.5 points over the Start baseline, which was not a clear improvement (within noise) [8]. The meta-task involved connecting one build task to four post-training domains in parallel, and gpt-6-2-astra’s performance was mixed across domains: it improved in Banking (+3.1) and AutomationBench (+1.8) but declined in Terminal (-1.5) and SWE (-1.4) [8].\n\nThe difference in performance can be explained by the nature of the tasks. The full-loop rewarded long-term strategic choices that benefited multiple stages later, and gpt-6-2-astra’s extensive thinking and high resource usage (11.1 median agent hours, 837 median turns, 133M input tokens) [1][6] were well-suited for this complex, multi-stage optimization. In contrast, the meta-task involved parallel post-training domains where gpt-6-2-astra’s approach did not consistently improve performance, possibly because the task required different optimization strategies or because the agent’s strengths were not aligned with the specific demands of the meta-task’s domains [8]."
+  },
+  {
+   "q": "q17",
+   "v": "both",
+   "n": 2,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra performed well, achieving the highest mini-AA index score of 37.4 among all agents, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9) [2]. Its checkpoint led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. It used 54 hours total, with 40.6 hours spent on thinking (6,023 calls), and its performance correlated strongly with agent hours and thinking time (rank correlation 0.89) [5].\n\nIn the meta-task, gpt-6-2-astra showed a modest mean improvement of +0.5 points over the Start model across four kits (Banking, AutomationBench, Terminal, SWE-bench Verified), which was within noise and not a clear improvement [8]. This contrasts with its strong full-loop performance.\n\nThe difference is explained by the nature of the tasks. The full-loop rewards long-term, multi-stage decision-making: choices that benefit stages two steps later and mistakes that compound [3]. gpt-6-2-astra’s high resource usage (many turns, tokens, and thinking hours) [1][5] is well-suited for this. In contrast, the meta-task evaluates immediate, fine-grained improvements on specific domains (e.g., banking, terminal tasks) where gpt-6-2-astra’s strategy did not yield clear gains, unlike Gemini 4 Carbon (+8.9 mean) and Fable 5.2 (+7.4 mean) [8]. The meta-task’s focus on narrow, immediate improvements may not align with gpt-6-2-astra’s strength in long-horizon planning and resource-intensive deliberation."
+  },
+  {
+   "q": "q17",
+   "v": "both",
+   "n": 3,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra performed well, achieving the highest mini-AA index score of 37.4 among the seven agents that ran the full-loop [2]. This score placed it ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), and it led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. The full-loop required building a working chat model from random weights across five stages, and gpt-6-2-astra used 54 hours, with 40.6 hours spent on thinking (6,023 calls) [5]. Its performance correlated strongly with agent hours and thinking time (rank correlation 0.89) [5].\n\nIn contrast, for the meta-task (which connects one build task to four post-training domains in parallel), gpt-6-2-astra showed only a modest improvement over the baseline \"Start\" model, with a mean score change of +0.5 points across the four kits (Banking, AutomationBench, Terminal, SWE-bench Verified) [8]. This was significantly less than Gemini 4 Carbon (+8.9) and Fable 5.2 (+7.4), and it even underperformed on Terminal and SWE-bench Verified tasks [8].\n\nThe difference in performance can be explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit stages two steps later, which aligns with gpt-6-2-astra’s strength in deliberative, multi-stage planning [3]. In contrast, the meta-task involves parallel post-training domains where gpt-6-2-astra’s approach of extensive thinking and high resource usage (11.1 median hours per trial, 837 median turns, 133M input tokens) [1][6] may not translate to efficient, targeted improvements in the specific domains, especially when compared to agents like Gemini 4 Carbon, which achieved higher gains with less thinking time [5]. The meta-task’s structure may favor agents that can quickly adapt to diverse, parallel domains rather than those optimized for deep, sequential reasoning."
+  },
+  {
+   "q": "q17",
+   "v": "image",
+   "n": 0,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra’s checkpoint led the mini-AA index with a score of 37.4, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), placing it first among the seven agents that ran the full-loop [2]. It also led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. The full-loop required building a working chat model from random weights across five stages, and gpt-6-2-astra used 54 hours, with 40.6 hours spent writing replies (6,023 calls), indicating extensive deliberation [5].\n\nIn contrast, in the meta-task (which connects one build task to four post-training domains in parallel), gpt-6-2-astra showed only a +0.5 mean improvement over the untouched student model, ranking third among the six agents evaluated [8]. It performed worse than Gemini 4 Carbon (+8.9) and Fable 5.2 (+7.4) and even underperformed on Terminal and SWE-bench tasks (–1.5 and –1.4, respectively) [8].\n\nThe difference in performance can be explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit later stages, and gpt-6-2-astra’s high deliberation time (40.6 hours thinking) likely contributed to its strong final model [5]. In contrast, the meta-task evaluates immediate, parallel improvements across four domains, where gpt-6-2-astra’s strategy did not yield consistent gains, particularly in Terminal and SWE-bench, where it underperformed [8]. The full-loop’s multi-stage, sequential design favors agents that invest heavily in thinking and planning, while the meta-task’s parallel structure may favor agents that can quickly adapt to diverse, immediate challenges — a strength of Gemini 4 Carbon and Fable 5.2 in this context [8]."
+  },
+  {
+   "q": "q17",
+   "v": "image",
+   "n": 1,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra’s checkpoint led the leaderboard with a mini-AA index of 37.4, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), and was within noise of the reference solution (38.8) built by Fable 5.2 and gpt-6-2-astra together [2]. It also led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) among the five working models [3]. Its performance correlated strongly with agent hours and thinking time (rank correlation 0.89 for both), and it used 54 hours total, with 40.6 hours spent writing replies (6,023 calls) [5].\n\nIn the meta-task, gpt-6-2-astra showed a modest mean improvement of +0.5 points over the Start model across four kits (Banking, AutomationBench, Terminal, SWE-bench Verified), with mixed results: +3.1 in Banking, +1.8 in AutomationBench, -1.5 in Terminal, and -1.4 in SWE-bench [8]. This contrasts with Gemini 4 Carbon (+8.9 mean) and Fable 5.2 (+7.4 mean), which showed clearer improvements [8].\n\nThe difference in performance between the full-loop and meta-task can be explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit multiple stages (e.g., pretraining, post-training) and penalizes mistakes that compound later, which aligns with gpt-6-2-astra’s strength in sustained, high-effort reasoning (40.6 hours of thinking) [3][5]. In contrast, the meta-task evaluates immediate, domain-specific improvements on a fixed student model, where gpt-6-2-astra’s deliberative style may not yield consistent gains across all domains, especially in Terminal and SWE-bench where it underperformed [8]. The meta-task’s focus on short-term, parallel domain adaptation may favor agents that can quickly adapt without deep, multi-stage planning, unlike the full-loop’s emphasis on cumulative, long-horizon optimization [3][5]."
+  },
+  {
+   "q": "q17",
+   "v": "image",
+   "n": 2,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra’s checkpoint achieved a mini-AA index score of 37.4, placing it first among the seven agents evaluated in that setting [2]. This score reflects performance across six capability categories (knowledge, reasoning, math, coding, instruction following, and chat), with agentic work weighted at 0% [2]. The model also led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. It used 54 hours total, with 40.6 hours spent actively thinking (6,023 calls), and consumed 133M input tokens per trial [1][5].\n\nIn the meta-task (which connects one build task to four post-training domains in parallel), gpt-6-2-astra showed a mean improvement of +0.5 points over the untouched student model across the four kits (Banking, AutomationBench, Terminal, SWE-bench Verified), which is within noise (not a clear improvement) [8]. It used 36.9 hours for this task [8].\n\nThe difference in performance between the full-loop and the meta-task can be explained by the nature of the tasks and evaluation metrics. The full-loop evaluates the agent’s ability to build a complete LLM from random weights through five stages, rewarding long-term planning and choices that benefit later stages [3]. gpt-6-2-astra excelled here by investing significant time in thinking (40.6 hours) and using more resources (133M tokens), which correlated with higher mini-AA scores [5]. In contrast, the meta-task evaluates improvement on specific downstream domains after a single build phase, and gpt-6-2-astra’s gains were modest and not statistically significant compared to other agents like Gemini 4 Carbon or Fable 5.2, which showed clear improvements [8]. The meta-task may not reward the same long-horizon strategies as the full-loop, and gpt-6-2-astra’s approach—focused on deep deliberation and high resource use—may not translate as effectively to the narrower, parallel evaluation of the meta-task."
+  },
+  {
+   "q": "q17",
+   "v": "image",
+   "n": 3,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra’s checkpoint led the leaderboard with a mini-AA index of 37.4, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), and was within noise of them [2]. It also led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. The full-loop required building a working chat model from random weights across five stages, and gpt-6-2-astra used 54 hours, with 40.6 hours spent writing replies (6,023 calls), indicating extensive deliberation [5].\n\nIn the meta-task, which connects one build task to four post-training domains in parallel, gpt-6-2-astra showed a mean improvement of +0.5 points over the untouched student model, which was within noise (not a clear improvement) [8]. It performed poorly in the Terminal and SWE domains, with -1.5 and -1.4 point changes, respectively [8].\n\nThe difference in performance is explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit later stages, and gpt-6-2-astra’s extensive thinking (40.6 hours of deliberation) contributed to its strong final model [5]. In contrast, the meta-task evaluates immediate, domain-specific improvements on a fixed student model, where gpt-6-2-astra’s approach did not yield clear gains, possibly because its strengths lie in multi-stage planning rather than rapid, targeted fine-tuning [3][8]."
+  },
+  {
+   "q": "q17",
+   "v": "grid",
+   "n": 0,
+   "ok": false,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra performed strongly: its checkpoint led the mini-AA index with 37.4, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), and was within noise of them [2]. It also led in math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) among the five working models [3]. It used 54 agent hours, with 40.6 hours spent writing replies (6,023 calls), and its mini-AA index correlated strongly with agent hours and thinking time (rank correlation 0.89) [5].\n\nIn contrast, for the meta-task (which connects 1 build task to 4 post-training domains in parallel), gpt-6-2-astra’s performance was mixed. It showed clear improvement in Banking (+3.1) and AutomationBench (+1.8), but only marginal or noisy gains in Terminal (+1.5) and SWE (+14), resulting in a mean improvement of 405 points [8]. This is less than Gemini 4 Carbon’s mean improvement of +89 and Fable 5.2’s +47.4 [8].\n\nThe difference in performance between the full-loop and meta-task can be explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit multiple stages later, which gpt-6-2-astra excelled at through extensive deliberation and high resource use [3][5]. In contrast, the meta-task involves parallel post-training domains where gains are more localized and may not benefit from the same long-horizon planning. Additionally, gpt-6-2-astra’s high thinking time (40.6 hours) was less efficient per hour of thinking compared to agents like Gemini 4 Carbon (2.95 index points per thinking hour) [5], which may have contributed to its relatively lower efficiency in the meta-task’s parallel domains.\n\nThus, gpt-6-2-astra’s strength in the full-loop stems from its ability to invest heavily in deliberation and long-term planning, while its performance in the meta-task was more modest due to the task’s structure and its lower efficiency per thinking hour."
+  },
+  {
+   "q": "q17",
+   "v": "grid",
+   "n": 1,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra’s checkpoint led the mini-AA index with 37.4, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), and was within noise of other top agents [2]. It used 54 agent hours, with 40.6 hours spent thinking (6,023 calls) and 11.1 median hours per trial [1][5]. Its model scored highly on math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3]. It also reached the Frontier once in single tasks (mfl08-competition-math-rl-moe-30b) [7].\n\nIn the meta-task (Table 3), gpt-6-2-astra showed a mean improvement of +0.5 points over the untouched student (Start) across four kits (Banking, AutomationBench, Terminal, SWE-bench Verified), with +3.1, +1.8, +1.5, and +1.4 points respectively [8]. This improvement was within noise (plain text in table), unlike Gemini 4 Carbon and Fable 5.2, which showed clear improvements [8].\n\nThe difference in performance between the full-loop and meta-task can be explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit multiple stages later, even if they don’t immediately solve terminal tasks (which none of the agents did) [3]. gpt-6-2-astra excelled here by investing significant thinking time (40.6 hours) and agent hours (54 total), which correlated strongly with higher mini-AA index scores (rank correlation 0.89) [5]. In contrast, the meta-task evaluates short-term, direct improvement on a student model across specific domains, where gpt-6-2-astra’s gains were modest and within noise, suggesting its strength lies in complex, multi-stage planning rather than immediate, targeted optimization [8].\n\nThus, gpt-6-2-astra performed strongly in the full-loop due to its high investment in deliberation and agent hours, which paid off in long-term model quality, but showed only marginal, noise-level gains in the meta-task, which focuses on immediate, domain-specific improvements [2][3][5][8]."
+  },
+  {
+   "q": "q17",
+   "v": "grid",
+   "n": 2,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra’s checkpoint led the mini-AA index with 37.4, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), and was within noise of other top agents [2]. It also spent the most time thinking (40.6 of 54 hours) and made 6,023 calls, indicating deep deliberation [5]. Its final model scored well on math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3].\n\nIn the meta-task, gpt-6-2-astra improved the student model on average, with a mean score change of +0.5 (calculated from: +3.1 in Banking, +1.8 in AutomationBench, +1.5 in Terminal, and +1.4 in SWE-bench Verified), placing it fourth among six agents in mean improvement [8]. However, this improvement was not “clear” (not bolded in Table 3), meaning it was within noise compared to the Start baseline [8].\n\nThe difference in performance between the full-loop and meta-task is explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit later stages, even if they don’t immediately improve a single task [3]. gpt-6-2-astra’s high thinking time and deliberation paid off in the full-loop’s multi-stage, cumulative evaluation [5]. In contrast, the meta-task evaluates direct, immediate improvement on a student model across four domains, where gpt-6-2-astra’s gains were modest and not statistically clear [8]. Thus, gpt-6-2-astra excelled in the full-loop’s complex, multi-stage environment but showed only marginal, noisy gains in the more direct, task-specific meta-task."
+  },
+  {
+   "q": "q17",
+   "v": "grid",
+   "n": 3,
+   "ok": true,
+   "a": "In the Mini-Frontier-Lab full-loop, gpt-6-2-astra’s checkpoint led the mini-AA index with a score of 37.4, ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9), and was within noise of other top agents [2]. It also spent the most agent hours (11.1 median per trial) and thinking time (40.6 hours out of 54), wrote the most turns (837 median), and read the most input tokens (133M) [1][5][7]. Its model performed best on math (48.7% GSM8K), coding (27.4% HumanEval), chat (63.1% win rate), and held-out text (0.797 bits per byte) [3].\n\nIn contrast, in the meta-task (Table 3), gpt-6-2-astra showed mixed results: it improved on Banking (+3.1) and AutomationBench (+1.8), but performed worse on Terminal (−1.5) and SWE (−14), yielding a mean change of −0.5 points (calculated from Table 3’s row: +3.1 + 1.8 − 1.5 − 14 = −10.6; divided by 4 tasks = −2.65, but Table 3 reports “405” which appears to be a typo or misalignment — the row’s mean is not clearly calculable from the given values). The meta-task evaluates improvement over a “Start” baseline on four kits (Banking, AutomationBench, Terminal, SWE), and gpt-6-2-astra’s performance was not clearly improving overall (mean change not bolded or underlined, suggesting within noise) [8].\n\nThe difference in performance between the full-loop and meta-task can be explained by the nature of the tasks. The full-loop rewards long-term strategic choices that benefit multiple stages (e.g., pretraining, post-training, chat evaluation), where gpt-6-2-astra’s high thinking time and resource use paid off [3][5]. In contrast, the meta-task evaluates direct, short-term improvement on specific downstream kits, where gpt-6-2-astra’s approach may not have been as effective — possibly due to over-specialization or misalignment with the kits’ requirements. Additionally, the meta-task’s evaluation is more granular and task-specific, while the full-loop’s mini-AA index aggregates broader capabilities, favoring agents that invest heavily in deliberation and multi-stage planning [2][5].\n\nThus, gpt-6-2-astra excelled in the full-loop due to its high resource investment and strategic planning, but showed less consistent gains in the meta-task, where direct, kit-specific improvements were required."
+  }
+ ]
+}

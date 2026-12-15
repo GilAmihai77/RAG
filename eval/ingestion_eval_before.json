@@ -1,0 +1,1763 @@
+{
+ "papers": [
+  {
+   "doc_id": "arxiv:2612.17333v1",
+   "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models fro",
+   "pages": 34,
+   "appendix_from_page": 19,
+   "chunks": {
+    "text": 45,
+    "table": 9,
+    "figure": 11
+   },
+   "words": {
+    "body": 12604,
+    "references": 1672,
+    "appendix": 12145
+   },
+   "coverage_body": 0.727,
+   "coverage_appendix": 0.029,
+   "coverage_page1": 0.142,
+   "coverage_by_page": [
+    0.142,
+    0.871,
+    0.659,
+    0.809,
+    0.885,
+    0.886,
+    0.651,
+    0.689,
+    0.68,
+    0.834,
+    0.696,
+    0.651,
+    0.685,
+    0.783,
+    0.973,
+    0.0,
+    0.0,
+    0.0,
+    0.011,
+    0.008,
+    0.015,
+    0.079,
+    0.049,
+    0.033,
+    0.02,
+    0.046,
+    0.062,
+    0.051,
+    0.028,
+    0.033,
+    0.008,
+    0.026,
+    0.022,
+    0.004
+   ],
+   "missing_body_examples": [
+    "[334 words] that emulates the development loop of frontier models our benchmark consists of 29 long horizon open ended research tasks on large scale architectures realistic llm training stacks and an 8 gpu node key to the realism an",
+    "[200 words] 01 source ideas 02 auto research 03 package calibrate 04 pushforward pr verl 2981 pr slime 1686 pr trl 7686 report olmo 3 paper muon 3 115 sources 171 ideas agents share context 8 gpus long clock artifacts seek open ende",
+    "[169 words] 8 agent mean change the build 5 h offline writes the framework 4 sessions one per kit 8 h each each uses a copy change on each kit gemini 4 carbon 8 9 clear improvement banking 11 7 automationbench 16 6 terminal 3 7 swe ",
+    "[135 words] 3 chaining tasks start state deliverable next start state checkpoint data checkpoint data task next task the full loop 54 agent hours 8 h200 open data pretraining mfl15 12 h each agent picks size shape tokenizer checkpoi"
+   ],
+   "text_chunks_with_broken_hyphens": 8,
+   "text_chunks_with_glued_words": 1,
+   "text_fidelity_mean": 0.958,
+   "text_chunks_fidelity_below_0.7": [],
+   "text_chunk_chars": {
+    "min": 392,
+    "median": 1249,
+    "p90": 1366,
+    "max": 1491
+   },
+   "text_chunk_tokens": {
+    "min": 104,
+    "median": 299,
+    "p90": 397,
+    "max": 491
+   },
+   "text_chunks_over_512_tokens": 0,
+   "text_chunks_under_200_chars": 0,
+   "text_chunks_no_section": 1,
+   "sections": [
+    "1 Introduction",
+    "2.1 Task formulation: a simulation of a training process",
+    "2.2 The construction pipeline",
+    "2.3 Chain-of-environments",
+    "2.4 Statistics",
+    "3.1 Experimental setup",
+    "3.2 Main results",
+    "3.3 The full-loop: a chain of 5 environments",
+    "3.4 The meta-task: a tree of environments",
+    "4.1.1 On the tasks",
+    "4.1.2 In the full-loop",
+    "4.2 Headroom and saturation",
+    "5 Related work",
+    "6 Discussion and limitations"
+   ],
+   "tables": {
+    "body": {
+     "1": "with caption",
+     "2": "on its page, caption not attached",
+     "3": "with caption",
+     "4": "with caption",
+     "5": "with caption"
+    },
+    "appendix_captions": 9,
+    "chunks": 9,
+    "auto_described": 4,
+    "auto_described_as_chart": 2,
+    "odd_captions": [
+     "Table 2 gives the leaderboard, ranked by Frontier rate pass@1, and fig"
+    ],
+    "detail": [
+     {
+      "page": 13,
+      "caption": "(Auto-generated description) The image displays three scatter plots co",
+      "shape": [
+       10,
+       16
+      ],
+      "empty_cells": 0.55,
+      "numbers_found_on_page": 0.95,
+      "numbers_not_on_page": [
+       "520",
+       "9.25",
+       "40.0"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 13,
+      "caption": "(Auto-generated description) The table compares different language mod",
+      "shape": [
+       16,
+       12
+      ],
+      "empty_cells": 0.21,
+      "numbers_found_on_page": 0.95,
+      "numbers_not_on_page": [
+       "560",
+       "15.48",
+       "0.48",
+       "14",
+       "15.98"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 12,
+      "caption": "(Auto-generated description) This bar chart compares different languag",
+      "shape": [
+       7,
+       15
+      ],
+      "empty_cells": 0.39,
+      "numbers_found_on_page": 0.94,
+      "numbers_not_on_page": [
+       "42",
+       "32.0"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 10,
+      "caption": "(Auto-generated description) The table compares different AI agents ba",
+      "shape": [
+       6,
+       12
+      ],
+      "empty_cells": 0.36,
+      "numbers_found_on_page": 0.94,
+      "numbers_not_on_page": [
+       "7",
+       "13"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 3,
+      "caption": "Table 1 A software task and a Mini-Frontier-Lab task.",
+      "shape": [
+       7,
+       3
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     },
+     {
+      "page": 6,
+      "caption": "Table 2 gives the leaderboard, ranked by Frontier rate pass@1, and fig",
+      "shape": [
+       8,
+       6
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     },
+     {
+      "page": 9,
+      "caption": "Table 3 Two of six agents clearly improved the student on average. Cel",
+      "shape": [
+       7,
+       7
+      ],
+      "empty_cells": 0.04,
+      "numbers_found_on_page": 0.78,
+      "numbers_not_on_page": [
+       "166.0",
+       "89",
+       "415.7",
+       "414",
+       "47.4",
+       "14",
+       "405",
+       "40.3"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 11,
+      "caption": "Table 4 Notable strategies, beyond the standard recipe, from three age",
+      "shape": [
+       4,
+       4
+      ],
+      "empty_cells": 0.06,
+      "numbers_found_on_page": 0.96,
+      "numbers_not_on_page": [
+       "1"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 14,
+      "caption": "Table 5 Mini-Frontier-Lab against recent benchmarks of coding and AI r",
+      "shape": [
+       18,
+       6
+      ],
+      "empty_cells": 0.23,
+      "numbers_found_on_page": 0.96,
+      "numbers_not_on_page": [
+       "66.0",
+       "200.0",
+       "134.0",
+       "140.0"
+      ],
+      "has_image": true
+     }
+    ]
+   },
+   "figures": {
+    "body": {
+     "1": "not stored (p.1)",
+     "10": "with caption",
+     "11": "with caption",
+     "12": "not stored (p.10)",
+     "13": "with caption",
+     "14": "not stored (p.11)",
+     "15": "stored as a table",
+     "16": "with caption",
+     "17": "stored as a table",
+     "18": "stored as a table",
+     "2": "with caption",
+     "3": "with caption",
+     "4": "with caption",
+     "5": "with caption",
+     "6": "with caption",
+     "7": "with caption",
+     "8": "with caption",
+     "9": "not stored (p.8)"
+    },
+    "appendix_captions": 17,
+    "chunks": 11
+   }
+  },
+  {
+   "doc_id": "arxiv:2612.17347v1",
+   "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+   "pages": 21,
+   "appendix_from_page": 13,
+   "chunks": {
+    "text": 35,
+    "table": 3,
+    "figure": 3
+   },
+   "words": {
+    "body": 6351,
+    "references": 973,
+    "appendix": 3607
+   },
+   "coverage_body": 0.82,
+   "coverage_appendix": 0.001,
+   "coverage_page1": 0.585,
+   "coverage_by_page": [
+    0.585,
+    0.786,
+    0.811,
+    0.606,
+    0.949,
+    0.973,
+    0.845,
+    0.757,
+    0.895,
+    0.979,
+    0.0,
+    0.0,
+    0.0,
+    0.007,
+    0.0,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missing_body_examples": [
+    "[126 words] mi mmsearch multi image vision centric benchmark for multimodal agentic search kartik narayan1 tian cao2 zhen yang2 peng zhou2 vishal m patel1 lunbo xu2 xiaohui tao2 zhe gan2 1johns hopkins university 2apple work done du",
+    "[102 words] 7 1 2 3 0 3 0 4 0 6 0 8 1 0 1 2 ref 0 73 0 53 number of input images adjusted odds ratio a image cardinality effect 0 25 50 75 100 share of incorrect trajectories gpt 5 2 qwen 30b vdr execution failure no visual search p",
+    "[75 words] v llm u v r master graph g v e wikidata wikipedia hyperlink edges llm inferred edges a subgraph sampling b fact sheet distillation c topology conditioned question generation d vqa rephrasing visual first rewrite e multi ",
+    "[45 words] on our benchmark reveals significant performance degradation as image cardinality increases exposing failures in cross image grounding planning and multimodal tool use these findings highlight the need for deeper integra"
+   ],
+   "text_chunks_with_broken_hyphens": 4,
+   "text_chunks_with_glued_words": 0,
+   "text_fidelity_mean": 0.893,
+   "text_chunks_fidelity_below_0.7": [
+    "0.00 | —» Wikipedia Hyperlink edges —> LLMinferred edges (e) Multi-stage Validation Pipeline e) Multi- 8 p (1) name leakage filter (2) leakage (3) Uniqueness (4) audit",
+    "0.16 | ——— (b) Fact Sheet Distillation Wikipedia Page mm actsheet 5-6 verifiable facts wee . . font (c) Topology-conditioned Question Generation 3 candidate questions ",
+    "0.56 | Exactly how many years prior to that date was the railway line terminating in the specific town where the structure in Image 1 is located permanently abandoned?",
+    "0.56 | Our aim is to generate VQA that are vision centric and requires model to perform multi-image visual evidence aggregation, cross-image grounding, and genuine mul"
+   ],
+   "text_chunk_chars": {
+    "min": 211,
+    "median": 1258,
+    "p90": 1389,
+    "max": 1422
+   },
+   "text_chunk_tokens": {
+    "min": 61,
+    "median": 278,
+    "p90": 310,
+    "max": 384
+   },
+   "text_chunks_over_512_tokens": 0,
+   "text_chunks_under_200_chars": 0,
+   "text_chunks_no_section": 0,
+   "sections": [
+    "1 Introduction",
+    "2 MI-MMSearch Benchmark",
+    "2.1 Seed Selection and Filtering",
+    "2.2 Topology-Enriched MasterGraph generation",
+    "2.3 VQA Generation, Re-phrasing and Validation",
+    "2.4 System Design and Efficiency",
+    "3.1 Experimental Setup",
+    "3.2 Results and Analysis",
+    "4 Conclusion"
+   ],
+   "tables": {
+    "body": {
+     "1": "with caption",
+     "2": "with caption",
+     "3": "with caption"
+    },
+    "appendix_captions": 2,
+    "chunks": 3,
+    "auto_described": 0,
+    "auto_described_as_chart": 0,
+    "odd_captions": [],
+    "detail": [
+     {
+      "page": 3,
+      "caption": "Table 1 Comparison with existing knowledge-intensive VQA, multimodal s",
+      "shape": [
+       12,
+       7
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.75,
+      "numbers_not_on_page": [
+       "347980",
+       "5750",
+       "1800",
+       "1452",
+       "3000",
+       "2000"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 7,
+      "caption": "Table 2 Model performance on MI-MMSearch. Accuracy (%) under direct in",
+      "shape": [
+       26,
+       5
+      ],
+      "empty_cells": 0.02,
+      "numbers_found_on_page": 0.98,
+      "numbers_not_on_page": [
+       "12.5",
+       "24.3",
+       "26.8",
+       "11.8"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 9,
+      "caption": "Table 3 Leave-one-image-out inference. ∅ denotes an empty image slot; ",
+      "shape": [
+       10,
+       10
+      ],
+      "empty_cells": 0.49,
+      "numbers_found_on_page": 0.99,
+      "numbers_not_on_page": [
+       "1074"
+      ],
+      "has_image": true
+     }
+    ]
+   },
+   "figures": {
+    "body": {
+     "1": "with caption",
+     "2": "with caption",
+     "3": "with caption"
+    },
+    "appendix_captions": 3,
+    "chunks": 3
+   }
+  },
+  {
+   "doc_id": "arxiv:2612.18963v1",
+   "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Perf",
+   "pages": 16,
+   "appendix_from_page": 9,
+   "chunks": {
+    "text": 34,
+    "table": 6,
+    "figure": 2
+   },
+   "words": {
+    "body": 7125,
+    "references": 988,
+    "appendix": 5793
+   },
+   "coverage_body": 0.782,
+   "coverage_appendix": 0.015,
+   "coverage_page1": 0.8,
+   "coverage_by_page": [
+    0.8,
+    0.69,
+    0.847,
+    0.875,
+    0.778,
+    0.771,
+    0.717,
+    0.139,
+    0.021,
+    0.002,
+    0.015,
+    0.021,
+    0.009,
+    0.029,
+    0.0,
+    0.002
+   ],
+   "missing_body_examples": [
+    "[53 words] single revision with the dependency note restate then revert every turn jga model flat llm ledger ledger vs tuned opus flat flat llm ledger ledger vs tuned opus flat opus 4 6 0 967 0 967 reference 0 976 0 967 reference s",
+    "[52 words] active in retracted out bus mar 3 you said it t1 back at t6 bus mar 5 you said it t4 withdrawn at t6 hotel check in mar 3 copied from bus mar 3 concert mar 5 you said it t5 concert mar 3 copied from bus mar 3 replaced at",
+    "[35 words] keep the receipts a justification ledger helps open llms approach frontier performance on dialogue revision sanjay raghavendra zefang liu kushal chawla sangwoo cho shi xiong zhang sambit sahu capital one sanjay raghavend",
+    "[30 words] 0 0 0 2 0 4 0 6 0 8 1 0 0 0 04 0 08 0 12 0 16 over retraction share of independents dropped jga llm ledger"
+   ],
+   "text_chunks_with_broken_hyphens": 29,
+   "text_chunks_with_glued_words": 16,
+   "text_fidelity_mean": 0.849,
+   "text_chunks_fidelity_below_0.7": [],
+   "text_chunk_chars": {
+    "min": 445,
+    "median": 1257,
+    "p90": 1352,
+    "max": 1467
+   },
+   "text_chunk_tokens": {
+    "min": 124,
+    "median": 342,
+    "p90": 417,
+    "max": 487
+   },
+   "text_chunks_over_512_tokens": 0,
+   "text_chunks_under_200_chars": 0,
+   "text_chunks_no_section": 0,
+   "sections": [
+    "1 Introduction",
+    "2 Related Work",
+    "3 Revision: Detection, Structure, History",
+    "4 An LLM Extracts Each Turn, and a Ledger Keeps the History",
+    "5 Open Models with the Ledger Approach Tuned Frontier Models",
+    "6 Limitations and Conclusion",
+    "Abstract"
+   ],
+   "tables": {
+    "body": {
+     "1": "with caption",
+     "2": "on its page, caption not attached",
+     "3": "with caption"
+    },
+    "appendix_captions": 11,
+    "chunks": 6,
+    "auto_described": 4,
+    "auto_described_as_chart": 0,
+    "odd_captions": [],
+    "detail": [
+     {
+      "page": 2,
+      "caption": "(Auto-generated description) The table compares the state of data item",
+      "shape": [
+       5,
+       3
+      ],
+      "empty_cells": 0.07,
+      "numbers_found_on_page": 0.91,
+      "numbers_not_on_page": [
+       "9"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 2,
+      "caption": "(Auto-generated description) The table compares different revisions of",
+      "shape": [
+       2,
+       2
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     },
+     {
+      "page": 2,
+      "caption": "(Auto-generated description) The table compares the performance of dif",
+      "shape": [
+       4,
+       10
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     },
+     {
+      "page": 6,
+      "caption": "(Auto-generated description) The table compares the performance of dif",
+      "shape": [
+       6,
+       12
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.95,
+      "numbers_not_on_page": [
+       "0.94",
+       "0.94",
+       "0.03",
+       "0.09"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 6,
+      "caption": "Table 1: Out of the box, LLMs find the revised value but not its conse",
+      "shape": [
+       4,
+       7
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.95,
+      "numbers_not_on_page": [
+       "0.97",
+       "0.91"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 7,
+      "caption": "Table 3: Annotators chose retract in 91% of judgments on value-copy de",
+      "shape": [
+       4,
+       4
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     }
+    ]
+   },
+   "figures": {
+    "body": {
+     "1": "not stored (p.2)",
+     "2": "with caption",
+     "3": "with caption"
+    },
+    "appendix_captions": 1,
+    "chunks": 2
+   }
+  },
+  {
+   "doc_id": "arxiv:2612.18973v1",
+   "title": "TAME: Training-Free Approximate Multiplier Error Compensation for Transformer Ac",
+   "pages": 7,
+   "appendix_from_page": null,
+   "chunks": {
+    "text": 25,
+    "table": 4,
+    "figure": 2
+   },
+   "words": {
+    "body": 5516,
+    "references": 1297,
+    "appendix": 0
+   },
+   "coverage_body": 0.7,
+   "coverage_appendix": null,
+   "coverage_page1": 0.618,
+   "coverage_by_page": [
+    0.618,
+    0.715,
+    0.882,
+    0.665,
+    0.676,
+    0.643,
+    0.0
+   ],
+   "missing_body_examples": [
+    "[68 words] reg partial sum to next pe activation axm axpe axpe axpe axpe axpe axpe axpe axpe axpe bias buffer for integer activation buffer for int activation partial sum reg partial sum activation to next pe output buffer axgemm i",
+    "[56 words] tame training free approximate multiplier error compensation for transformer accelerators chang meng1 xiangfei hu2 yuyang ye3 and nirvana meratnia1 1eindhoven university of technology eindhoven the netherlands 2southeast"
+   ],
+   "text_chunks_with_broken_hyphens": 24,
+   "text_chunks_with_glued_words": 0,
+   "text_fidelity_mean": 0.775,
+   "text_chunks_fidelity_below_0.7": [
+    "0.41 | This fitting supports arbitrary integer AxM designs, including those generated by approximate logic synthesis –, without requiring an analytical AxM error model",
+    "0.62 | Abstract—Approximate multipliers (AxMs) offer a promising way to reduce power consumption and latency in AI accelerators. When AxMs are used in transformer mode",
+    "0.66 | On ViTs, TAME R is 11.1× faster in average runtime than the state-of-the-art A retraining method TransAxx, while achieving slightly higher . average accuracy. O",
+    "0.67 | Their granularity depends on the quantization scheme and may be per-layer, per-channel, or per-token. compute exact and approximate GEMM outputs E and A from th",
+    "0.68 | TAME is open-source and available at <url> To reduce AxM-induced errors, prior work has explored AxM design – and AxM-aware retraining – to recover neural netwo"
+   ],
+   "text_chunk_chars": {
+    "min": 1044,
+    "median": 1266,
+    "p90": 1341,
+    "max": 1350
+   },
+   "text_chunk_tokens": {
+    "min": 249,
+    "median": 314,
+    "p90": 363,
+    "max": 387
+   },
+   "text_chunks_over_512_tokens": 0,
+   "text_chunks_under_200_chars": 0,
+   "text_chunks_no_section": 25,
+   "sections": [],
+   "tables": {
+    "body": {
+     "I": "with caption",
+     "II": "with caption",
+     "III": "with caption",
+     "IV": "with caption"
+    },
+    "appendix_captions": 0,
+    "chunks": 4,
+    "auto_described": 0,
+    "auto_described_as_chart": 0,
+    "odd_captions": [],
+    "detail": [
+     {
+      "page": 4,
+      "caption": "TABLE I. Errors of the signed 8-bit multipliers and costs of the 8×8 s",
+      "shape": [
+       6,
+       7
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     },
+     {
+      "page": 5,
+      "caption": "TABLE II. Top-1 accuracy on the ImageNet validation set and runtime fo",
+      "shape": [
+       12,
+       10
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.93,
+      "numbers_not_on_page": [
+       "77.1",
+       "0.2",
+       "29.5",
+       "0.1",
+       "79.5",
+       "00",
+       "59.2",
+       "65.1"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 6,
+      "caption": "TABLE III. LLM PPL with and without TAME compensation and zero-shot ac",
+      "shape": [
+       18,
+       13
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.91,
+      "numbers_not_on_page": [
+       "10",
+       "10",
+       "58.8",
+       "10",
+       "57.7",
+       "10",
+       "2.610",
+       "10"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 6,
+      "caption": "TABLE IV. WikiText-2 test PPL (↓) for AxCore with output com- pensatio",
+      "shape": [
+       1,
+       3
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     }
+    ]
+   },
+   "figures": {
+    "body": {
+     "1": "with caption",
+     "2": "with caption"
+    },
+    "appendix_captions": 0,
+    "chunks": 2
+   }
+  },
+  {
+   "doc_id": "arxiv:2612.19018v1",
+   "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+   "pages": 19,
+   "appendix_from_page": 10,
+   "chunks": {
+    "text": 37,
+    "table": 4,
+    "figure": 1
+   },
+   "words": {
+    "body": 6150,
+    "references": 1702,
+    "appendix": 5122
+   },
+   "coverage_body": 0.732,
+   "coverage_appendix": 0.007,
+   "coverage_page1": 0.779,
+   "coverage_by_page": [
+    0.779,
+    0.754,
+    0.762,
+    0.771,
+    0.75,
+    0.677,
+    0.718,
+    0.049,
+    0.0,
+    0.002,
+    0.023,
+    0.04,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "missing_body_examples": [
+    "[84 words] audited or removed acknowledgments this work was partially supported by systec systems and technologies center uid 00147 doi 10 54499 uid 00147 2025 and arise associate laboratory advanced production and intelligent syst",
+    "[51 words] accuracy pp counterfactual s2d uspto law pool w l p no memory 20 3 13 0 46 0 24 8 109 7 1 2 10 24 flat rendering 2 1 1 0 3 5 2 2 45 27 044 binarized 0 2 3 0 5 5 1 9 52 36 109"
+   ],
+   "text_chunks_with_broken_hyphens": 36,
+   "text_chunks_with_glued_words": 15,
+   "text_fidelity_mean": 0.79,
+   "text_chunks_fidelity_below_0.7": [
+    "0.62 | Starting from top-ranked exem- plars and query-matching cues, traversal collects same-label demonstration hyperedges, follows leading labels to their confusable",
+    "0.62 | Everything so far holds the executor fixed, so the au- thored content could encode gpt-oss-120b idiosyncrasies. The frozen winners of Table 1 are therefore serv",
+    "0.65 | At inference, HarnessKG retrieves a query-relevant subgraph and renders it determin- istically as budget-capped context for one answer call: the goal is a compa",
+    "0.66 | Each subsection reuses the frozen artifacts of §5 without rebuilding or reselection. They use the seed-42 artifacts, ex- cept executor transfer and LawBench cov",
+    "0.70 | Served to DeepSeek-V4-Flash (DeepSeek-AI 2026) with no re- building or reselection, the frozen artifacts gain +27.0 pp on average and improve every task on ever"
+   ],
+   "text_chunk_chars": {
+    "min": 306,
+    "median": 1234,
+    "p90": 1376,
+    "max": 1431
+   },
+   "text_chunk_tokens": {
+    "min": 77,
+    "median": 302,
+    "p90": 381,
+    "max": 405
+   },
+   "text_chunks_over_512_tokens": 0,
+   "text_chunks_under_200_chars": 0,
+   "text_chunks_no_section": 2,
+   "sections": [
+    "1 Introduction",
+    "3 HarnessKG: Evolving Hypergraph Memory",
+    "3.2 Authoring and Compilation",
+    "3.3 Retrieval and Rendering",
+    "3.4 Evolutionary Search",
+    "4 Experimental Setup",
+    "6 Ablations and Analysis",
+    "6.1 Removing the Selected Memory",
+    "6.2 Does the Graph Structure Contribute?",
+    "6.3 Is the Representation Load-Bearing?",
+    "6.5 Is the Memory Tied to Its Authoring Executor?",
+    "6.6 Coverage and Generalization on LawBench",
+    "7 Limitations",
+    "8 Conclusion"
+   ],
+   "tables": {
+    "body": {
+     "1": "on its page, caption not attached",
+     "2": "with caption",
+     "3": "on its page, caption not attached",
+     "4": "on its page, caption not attached"
+    },
+    "appendix_captions": 15,
+    "chunks": 4,
+    "auto_described": 3,
+    "auto_described_as_chart": 0,
+    "odd_captions": [],
+    "detail": [
+     {
+      "page": 6,
+      "caption": "(Auto-generated description) The table compares the performance of dif",
+      "shape": [
+       7,
+       5
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.84,
+      "numbers_not_on_page": [
+       "42.1",
+       "42.1",
+       "51.44",
+       "42.5",
+       "415.1",
+       "49.3",
+       "4",
+       "414.7"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 6,
+      "caption": "(Auto-generated description) The table compares different retrievers a",
+      "shape": [
+       11,
+       4
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.98,
+      "numbers_not_on_page": [
+       "774.0"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 6,
+      "caption": "Table 2: Retrieval and structured-RAG baselines (test ac- curacy, %; s",
+      "shape": [
+       3,
+       7
+      ],
+      "empty_cells": 0.14,
+      "numbers_found_on_page": 0.84,
+      "numbers_not_on_page": [
+       "43.5",
+       "42.2",
+       "74",
+       "107",
+       "4"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 7,
+      "caption": "(Auto-generated description) The table compares the performance of two",
+      "shape": [
+       2,
+       5
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 1.0,
+      "numbers_not_on_page": [],
+      "has_image": true
+     }
+    ]
+   },
+   "figures": {
+    "body": {
+     "1": "with caption",
+     "2": "not stored (p.3)"
+    },
+    "appendix_captions": 0,
+    "chunks": 1
+   }
+  },
+  {
+   "doc_id": "arxiv:2612.19022v1",
+   "title": "PolyCoSci: A Recurrent Agent Harness for Polymer Discovery with Molecular Dynami",
+   "pages": 25,
+   "appendix_from_page": 11,
+   "chunks": {
+    "text": 30,
+    "table": 3,
+    "figure": 4
+   },
+   "words": {
+    "body": 6110,
+    "references": 1793,
+    "appendix": 9094
+   },
+   "coverage_body": 0.753,
+   "coverage_appendix": 0.009,
+   "coverage_page1": 0.878,
+   "coverage_by_page": [
+    0.878,
+    0.843,
+    0.817,
+    0.797,
+    0.714,
+    0.767,
+    0.538,
+    0.743,
+    0.238,
+    0.0,
+    0.41,
+    0.027,
+    0.035,
+    0.017,
+    0.005,
+    0.007,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.013,
+    0.002,
+    0.003,
+    0.002,
+    0.0
+   ],
+   "missing_body_examples": [
+    "[81 words] 5 aramids 1 819 362 660 class family matches a first campaign r1 r2 r3 0 2 0 3 0 4 0 5 0 6 0 7 0 8 0 9 1 0 md thermal conductivity w m 1 k 1 0 558 0 611 0 623 aramids polyimides 90 75 710 b second campaign r1 r2 r3 r4 0 ",
+    "[60 words] 0 60 hit line of target 0 555 r1 r2 r3 r4 0 875 b frozen family control and the second campaign first campaign highest value after each round second campaign highest value after each round second campaign round on polyim",
+    "[56 words] acknowledgements we thank the national science foundation for its support award no 2332270 204785 204388 we thank the center for research computing at the university of notre dame for computing resources on which all md ",
+    "[51 words] 0 60 hit line of target 0 368 r1 r2 r3 0 623 r1 r2 r3 r4 0 875 a random control and both campaigns 0 10 20 30 number of md evaluations 0 2 0 3 0 4 0 5 0 6 0 7 0 8 0 9 1 0"
+   ],
+   "text_chunks_with_broken_hyphens": 16,
+   "text_chunks_with_glued_words": 4,
+   "text_fidelity_mean": 0.853,
+   "text_chunks_fidelity_below_0.7": [
+    "0.63 | : family J prcccr rrr n seers Discovery agent | smarts | PolyCoSci MCP server plan - select - adapt —w ranked | 1-Family query + GNN ranking records: resolve PI",
+    "0.67 | The first campaign cleared the final 0.60 Wm−1 K−1 target after three rounds, using 27 of the 80 MD evaluations allowed over eight rounds (Fig. 3a and Table 2, ",
+    "0.69 | As a baseline, the frozen-family control continued down the GNN ranking of the first-round PPTA family without the agent until 26 further candidates completed M"
+   ],
+   "text_chunk_chars": {
+    "min": 244,
+    "median": 1251,
+    "p90": 1337,
+    "max": 1638
+   },
+   "text_chunk_tokens": {
+    "min": 61,
+    "median": 290,
+    "p90": 344,
+    "max": 397
+   },
+   "text_chunks_over_512_tokens": 0,
+   "text_chunks_under_200_chars": 0,
+   "text_chunks_no_section": 1,
+   "sections": [
+    "2.1 The recurrent agent harness",
+    "2.2 Agent workflow, campaign design, and con- trols",
+    "2.3 Candidate library, search, and the GNN",
+    "2.4 All-atom molecular dynamics simulation protocol",
+    "3.1 Categorical MD feedback guided the first campaign to its final target",
+    "3.2 The second campaign switched from aramids to polyimides",
+    "3.3 The agent’s family choices shaped what MD found",
+    "4 Conclusions",
+    "Abstract",
+    "Introduction"
+   ],
+   "tables": {
+    "body": {
+     "1": "with caption",
+     "2": "with caption",
+     "3": "on its page, caption not attached"
+    },
+    "appendix_captions": 10,
+    "chunks": 3,
+    "auto_described": 1,
+    "auto_described_as_chart": 0,
+    "odd_captions": [],
+    "detail": [
+     {
+      "page": 3,
+      "caption": "Table 1: Agent-driven workflows for polymer and materials design, by w",
+      "shape": [
+       10,
+       5
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.8,
+      "numbers_not_on_page": [
+       "78",
+       "9"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 5,
+      "caption": "Table 2: Round sequence of the first campaign. All three families are ",
+      "shape": [
+       3,
+       9
+      ],
+      "empty_cells": 0.0,
+      "numbers_found_on_page": 0.96,
+      "numbers_not_on_page": [
+       "0.6"
+      ],
+      "has_image": true
+     },
+     {
+      "page": 7,
+      "caption": "(Auto-generated description) The table reports the performance of an a",
+      "shape": [
+       4,
+       8
+      ],
+      "empty_cells": 0.19,
+      "numbers_found_on_page": 0.93,
+      "numbers_not_on_page": [
+       "0.49",
+       "0.49"
+      ],
+      "has_image": true
+     }
+    ]
+   },
+   "figures": {
+    "body": {
+     "1": "with caption",
+     "2": "with caption",
+     "3": "with caption",
+     "4": "not stored (p.6)",
+     "5": "with caption",
+     "6": "not stored (p.8)"
+    },
+    "appendix_captions": 4,
+    "chunks": 4
+   }
+  }
+ ],
+ "gold_evidence": [
+  {
+   "q": "q01",
+   "doc": "arxiv:2612.17333v1",
+   "page": 6,
+   "modality": "text",
+   "evidence": "464 trials and 3,390 agent hours",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q02",
+   "doc": "arxiv:2612.18973v1",
+   "page": 1,
+   "modality": "text",
+   "evidence": "1.4 hours on a",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q02",
+   "doc": "arxiv:2612.18973v1",
+   "page": 6,
+   "modality": "text",
+   "evidence": "1.41 to 1.47",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q03",
+   "doc": "arxiv:2612.19022v1",
+   "page": 3,
+   "modality": "text",
+   "evidence": "the agent was Claude Opus 4.8",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q04",
+   "doc": "arxiv:2612.18963v1",
+   "page": 1,
+   "modality": "text",
+   "evidence": "1,065 revisions",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q05",
+   "doc": "arxiv:2612.17347v1",
+   "page": 7,
+   "modality": "table",
+   "evidence": "Table 2",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "table",
+    "text"
+   ]
+  },
+  {
+   "q": "q06",
+   "doc": "arxiv:2612.17333v1",
+   "page": 9,
+   "modality": "table",
+   "evidence": "Table 3",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "table",
+    "text"
+   ]
+  },
+  {
+   "q": "q07",
+   "doc": "arxiv:2612.19018v1",
+   "page": 6,
+   "modality": "table",
+   "evidence": "Retriever",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "table",
+    "text"
+   ]
+  },
+  {
+   "q": "q08",
+   "doc": "arxiv:2612.18973v1",
+   "page": 5,
+   "modality": "table",
+   "evidence": "TABLE II.",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "table",
+    "text"
+   ]
+  },
+  {
+   "q": "q09",
+   "doc": "arxiv:2612.17333v1",
+   "page": 7,
+   "modality": "figure",
+   "evidence": "Figure 8",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "figure",
+    "text"
+   ]
+  },
+  {
+   "q": "q10",
+   "doc": "arxiv:2612.17347v1",
+   "page": 8,
+   "modality": "figure",
+   "evidence": "Figure 3",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "figure",
+    "text"
+   ]
+  },
+  {
+   "q": "q11",
+   "doc": "arxiv:2612.19018v1",
+   "page": 4,
+   "modality": "text",
+   "evidence": "paired wins minus losses",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q12",
+   "doc": "arxiv:2612.18973v1",
+   "page": 3,
+   "modality": "text",
+   "evidence": "modified weight scale",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q12",
+   "doc": "arxiv:2612.18973v1",
+   "page": 3,
+   "modality": "text",
+   "evidence": "without extra MACs or clock cycles",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q13",
+   "doc": "arxiv:2612.18963v1",
+   "page": 6,
+   "modality": "text",
+   "evidence": "because they overwrite the restated dependent",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q13",
+   "doc": "arxiv:2612.18963v1",
+   "page": 2,
+   "modality": "text",
+   "evidence": "records why each belief holds",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q14",
+   "doc": "arxiv:2612.19018v1",
+   "page": 3,
+   "modality": "text",
+   "evidence": "failure traces",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q14",
+   "doc": "arxiv:2612.19022v1",
+   "page": 8,
+   "modality": "text",
+   "evidence": "never saw the numerical conductivity values",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q15",
+   "doc": "arxiv:2612.17333v1",
+   "page": 6,
+   "modality": "table",
+   "evidence": "Table 2",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "table",
+    "text"
+   ]
+  },
+  {
+   "q": "q15",
+   "doc": "arxiv:2612.17347v1",
+   "page": 2,
+   "modality": "text",
+   "evidence": "339 questions",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q15",
+   "doc": "arxiv:2612.17347v1",
+   "page": 7,
+   "modality": "table",
+   "evidence": "Table 2",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "table",
+    "text"
+   ]
+  },
+  {
+   "q": "q16",
+   "doc": "arxiv:2612.19022v1",
+   "page": 3,
+   "modality": "text",
+   "evidence": "the agent was Claude Opus 4.8",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q16",
+   "doc": "arxiv:2612.19018v1",
+   "page": 5,
+   "modality": "text",
+   "evidence": "Claude Opus 4.8",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q17",
+   "doc": "arxiv:2612.17333v1",
+   "page": 7,
+   "modality": "text",
+   "evidence": "leads with 37.4",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q17",
+   "doc": "arxiv:2612.17333v1",
+   "page": 9,
+   "modality": "text",
+   "evidence": "is within noise",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q17",
+   "doc": "arxiv:2612.17333v1",
+   "page": 10,
+   "modality": "text",
+   "evidence": "solver-made workflows",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q18",
+   "doc": "arxiv:2612.18973v1",
+   "page": 4,
+   "modality": "text",
+   "evidence": "largest NMED of 0.1545%",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q18",
+   "doc": "arxiv:2612.18973v1",
+   "page": 5,
+   "modality": "text",
+   "evidence": "59.95% to 56.45%",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q21",
+   "doc": "hf:ibm-granite/granite-embedding-small-english-r2",
+   "page": null,
+   "modality": "text",
+   "evidence": "embedding vectors of size 384",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q22",
+   "doc": "hf:jinaai/jina-reranker-v3",
+   "page": null,
+   "modality": "text",
+   "evidence": "Prefer jina-reranker-v3.5",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q23",
+   "doc": "hf:hindsight-ai/hs-rerank-1",
+   "page": null,
+   "modality": "text",
+   "evidence": "multilingual cross-encoder reranker",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q23",
+   "doc": "hf:jinaai/jina-reranker-v3",
+   "page": null,
+   "modality": "text",
+   "evidence": "multilingual document reranker",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q23",
+   "doc": "hf:Qwen/Qwen3-Reranker-0.6B",
+   "page": null,
+   "modality": "text",
+   "evidence": "multilingual capabilities",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q23",
+   "doc": "hf:Qwen/Qwen3-Reranker-4B",
+   "page": null,
+   "modality": "text",
+   "evidence": "multilingual capabilities",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q24",
+   "doc": "hf:Qwen/Qwen3-Reranker-4B",
+   "page": null,
+   "modality": "text",
+   "evidence": "| Qwen3-Reranker-8B | 8B | 69.02",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q25",
+   "doc": "arxiv:2612.18963v1",
+   "page": 4,
+   "modality": "text",
+   "evidence": "gemma-4-26B-A4B-it",
+   "in_pdf_text": true,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q25",
+   "doc": "hf:google/gemma-4-31B-it",
+   "page": null,
+   "modality": "text",
+   "evidence": "up to 256K tokens",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  },
+  {
+   "q": "q25",
+   "doc": "hf:google/gemma-4-26B-A4B-it",
+   "page": null,
+   "modality": "text",
+   "evidence": "up to 256K tokens",
+   "in_pdf_text": null,
+   "in_chunk": true,
+   "chunk_modalities": [
+    "text"
+   ]
+  }
+ ],
+ "hf_cards": [
+  {
+   "doc_id": "hf:Alibaba-NLP/gte-reranker-modernbert-base",
+   "chunks": 2,
+   "sections": [
+    "Training"
+   ],
+   "chars": 1449,
+   "readme_words": 1847,
+   "readme_kept": 0.09,
+   "max_tokens": 259
+  },
+  {
+   "doc_id": "hf:baidu/Unlimited-OCR",
+   "chunks": 1,
+   "sections": [],
+   "chars": 1000,
+   "readme_words": 1598,
+   "readme_kept": 0.055,
+   "max_tokens": 293
+  },
+  {
+   "doc_id": "hf:deepseek-ai/DeepSeek-R1",
+   "chunks": 2,
+   "sections": [
+    "Training"
+   ],
+   "chars": 1162,
+   "readme_words": 2272,
+   "readme_kept": 0.061,
+   "max_tokens": 234
+  },
+  {
+   "doc_id": "hf:deepseek-ai/DeepSeek-V3.2",
+   "chunks": 1,
+   "sections": [],
+   "chars": 963,
+   "readme_words": 1036,
+   "readme_kept": 0.097,
+   "max_tokens": 255
+  },
+  {
+   "doc_id": "hf:deepvk/USER2-base",
+   "chunks": 2,
+   "sections": [
+    "Training"
+   ],
+   "chars": 1927,
+   "readme_words": 1518,
+   "readme_kept": 0.13,
+   "max_tokens": 264
+  },
+  {
+   "doc_id": "hf:google/embeddinggemma-300m",
+   "chunks": 3,
+   "sections": [
+    "Limitations",
+    "Training"
+   ],
+   "chars": 2154,
+   "readme_words": 0,
+   "readme_kept": null,
+   "max_tokens": 216
+  },
+  {
+   "doc_id": "hf:google/gemma-4-26B-A4B-it",
+   "chunks": 3,
+   "sections": [
+    "Limitations",
+    "Training"
+   ],
+   "chars": 2131,
+   "readme_words": 3888,
+   "readme_kept": 0.069,
+   "max_tokens": 257
+  },
+  {
+   "doc_id": "hf:google/gemma-4-31B-it",
+   "chunks": 3,
+   "sections": [
+    "Limitations",
+    "Training"
+   ],
+   "chars": 2115,
+   "readme_words": 3885,
+   "readme_kept": 0.068,
+   "max_tokens": 249
+  },
+  {
+   "doc_id": "hf:hindsight-ai/hs-rerank-1",
+   "chunks": 1,
+   "sections": [],
+   "chars": 860,
+   "readme_words": 488,
+   "readme_kept": 0.19,
+   "max_tokens": 257
+  },
+  {
+   "doc_id": "hf:ibm-granite/granite-embedding-small-english-r2",
+   "chunks": 3,
+   "sections": [
+    "Limitations",
+    "Training"
+   ],
+   "chars": 2144,
+   "readme_words": 1611,
+   "readme_kept": 0.162,
+   "max_tokens": 199
+  },
+  {
+   "doc_id": "hf:jinaai/jina-reranker-v3",
+   "chunks": 1,
+   "sections": [],
+   "chars": 757,
+   "readme_words": 930,
+   "readme_kept": 0.074,
+   "max_tokens": 249
+  },
+  {
+   "doc_id": "hf:openai/gpt-oss-20b",
+   "chunks": 2,
+   "sections": [
+    "Training"
+   ],
+   "chars": 1176,
+   "readme_words": 1067,
+   "readme_kept": 0.144,
+   "max_tokens": 262
+  },
+  {
+   "doc_id": "hf:Qwen/Qwen3-14B",
+   "chunks": 1,
+   "sections": [],
+   "chars": 782,
+   "readme_words": 2288,
+   "readme_kept": 0.033,
+   "max_tokens": 184
+  },
+  {
+   "doc_id": "hf:Qwen/Qwen3-4B-Instruct-2507",
+   "chunks": 1,
+   "sections": [],
+   "chars": 792,
+   "readme_words": 1160,
+   "readme_kept": 0.064,
+   "max_tokens": 185
+  },
+  {
+   "doc_id": "hf:Qwen/Qwen3-Embedding-0.6B",
+   "chunks": 1,
+   "sections": [],
+   "chars": 963,
+   "readme_words": 2327,
+   "readme_kept": 0.039,
+   "max_tokens": 246
+  },
+  {
+   "doc_id": "hf:Qwen/Qwen3-Embedding-8B",
+   "chunks": 1,
+   "sections": [],
+   "chars": 939,
+   "readme_words": 2321,
+   "readme_kept": 0.039,
+   "max_tokens": 235
+  },
+  {
+   "doc_id": "hf:Qwen/Qwen3-Reranker-0.6B",
+   "chunks": 2,
+   "sections": [
+    "Training"
+   ],
+   "chars": 1957,
+   "readme_words": 1966,
+   "readme_kept": 0.14,
+   "max_tokens": 569
+  },
+  {
+   "doc_id": "hf:Qwen/Qwen3-Reranker-4B",
+   "chunks": 2,
+   "sections": [
+    "Training"
+   ],
+   "chars": 1967,
+   "readme_words": 1954,
+   "readme_kept": 0.141,
+   "max_tokens": 567
+  },
+  {
+   "doc_id": "hf:strata-engine/Qwen4-35B-A3B-Strata",
+   "chunks": 1,
+   "sections": [],
+   "chars": 928,
+   "readme_words": 1629,
+   "readme_kept": 0.079,
+   "max_tokens": 271
+  },
+  {
+   "doc_id": "hf:zai-org/GLM-5.3-Flash",
+   "chunks": 1,
+   "sections": [],
+   "chars": 777,
+   "readme_words": 1369,
+   "readme_kept": 0.056,
+   "max_tokens": 234
+  }
+ ]
+}

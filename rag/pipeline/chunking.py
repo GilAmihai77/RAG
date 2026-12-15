@@ -23,6 +23,25 @@ class TextChunk:
     section_title: str | None
 
 
+_WORD_RE = re.compile(r"[a-z0-9]+")
+_NGRAM = 6
+
+
+def _ngrams(text: str) -> set[tuple[str, ...]]:
+    words = _WORD_RE.findall(text.lower())
+    return {tuple(words[i : i + _NGRAM]) for i in range(len(words) - _NGRAM + 1)}
+
+
+def coverage(text: str, chunks: list[TextChunk]) -> float:
+    """Share of `text`'s word 6-grams that appear in some chunk (1.0 for text too
+    short to judge)."""
+    wanted = _ngrams(text)
+    if not wanted:
+        return 1.0
+    have = set().union(*(_ngrams(c.text) for c in chunks)) if chunks else set()
+    return len(wanted & have) / len(wanted)
+
+
 def _split_sentences(text: str) -> list[str]:
     return [s for s in _SENTENCE_RE.split(text.strip()) if s]
 

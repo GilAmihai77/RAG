@@ -22,8 +22,9 @@ _UNNUMBERED_HEADINGS = (
     r"introduction|related work|background|methodology|methods?|results|discussion|conclusions?"
 )
 HEADING_RE = re.compile(
-    rf"^(abstract|\d+(\.\d+)*\s+\S|({_UNNUMBERED_HEADINGS})\s*:?\s*$)", re.IGNORECASE
+    rf"^(abstract|\d+(\.\d+)*\s+\S|({_UNNUMBERED_HEADINGS})\s*:?\s*$|[IVX]+\.\s+[A-Z])", re.IGNORECASE
 )
+# The last alternative is IEEE style: "I. INTRODUCTION", "IV. RESULTS".
 
 
 @dataclass
@@ -54,5 +55,8 @@ class ParsedElement:
     html: str | None = None  # raw HTML table, only for modality == "table"
     caption: str | None = None  # PDF-native "Table N: ..." caption, only for modality == "table"
     # (figure captions live in `text`, see above)
-    image_path: str | None = None  # local path to cropped image, only for modality == "figure"
+    image_path: str | None = None  # local path to the cropped image (figures and tables)
     category: str | None = None  # raw unstructured category (e.g. "Title", "NarrativeText"); text elements only
+    # table cells read from the PDF's text layer, first row = header; None when the
+    # page has no text layer there (tables only). Preferred over `html`, which is OCR.
+    cells: list[list[str | None]] | None = None

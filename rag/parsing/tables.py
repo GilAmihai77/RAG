@@ -63,12 +63,39 @@ def is_contents_list(caption: str | None, table_json: dict[str, Any]) -> bool:
     return sum(bool(_CONTENTS_ENTRY_RE.match(cell)) for cell in cells) >= 2
 
 
-def table_to_json(element: ParsedElement) -> dict[str, Any]:
-    """Best-effort structured parse of a table element's HTML into rows/columns.
+# A text-layer grid with fewer filled cells than this (after dropping empty rows
+# and columns) is a misread layout, not a table; the OCR grid is used instead.
+_MIN_GRID_FILL = 0.5
 
-    Falls back to a single-column {"raw_text": ...} payload if the HTML can't
-    be parsed as a table (e.g. malformed HTML from OCR-based extraction).
+
+def grid_to_json(cells: list[list[str | None]]) -> dict[str, Any] | None:
+    """Table JSON from a text-layer grid (first row = header), or None if the
+    grid doesn't look like a table."""
+    grid = [[" ".join((cell or "").split()).replace("−", "-") for cell in row] for row in cells]
+    grid = [row for row in grid if any(row)]
+    if not grid:
+        return None
+    width = max(len(row) for row in grid)
+    grid = [row + [""] * (width - len(row)) for row in grid]
+    keep = [j for j in range(width) if any(row[j] for row in grid)]
+    grid = [[row[j] for j in keep] for row in grid]
+    if len(grid) < 2 or len(keep) < 2:
+        return None
+    filled = sum(bool(cell) for row in grid for cell in row) / (len(grid) * len(keep))
+    if filled < _MIN_GRID_FILL:
+        return None
+    return {"columns": grid[0], "rows": grid[1:]}
+
+
+def table_to_json(element: ParsedElement) -> dict[str, Any]:
+    """Structured rows/columns for a table element.
+
+    Prefers the grid read from the PDF's text layer (exact numbers); otherwise
+    parses the OCR-based HTML; otherwise falls back to a single-column
+    {"raw_text": ...} payload.
     """
+    if element.cells and (grid := grid_to_json(element.cells)):
+        return grid
     if element.html:
         try:
             (df,) = pd.read_html(StringIO(element.html))

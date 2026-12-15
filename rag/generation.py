@@ -25,7 +25,7 @@ import base64
 import logging
 import mimetypes
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import zip_longest
 from typing import Literal
 
@@ -59,9 +59,10 @@ class Answer:
     answer: str
     chunks: list[RetrievedChunk]  # provenance; rank order == block numbering
     blocks: list[ContextBlock]  # the exact context the LLM saw
+    searches: list[str] = field(default_factory=list)  # extra searches, by rag.agent only
 
 
-def _prompt_parts(question: str, chunks: list[RetrievedChunk], blocks: list[ContextBlock]) -> list[_Part]:
+def prompt_parts(question: str, chunks: list[RetrievedChunk], blocks: list[ContextBlock]) -> list[_Part]:
     parts: list[_Part] = []
     for i, (chunk, block) in enumerate(zip(chunks, blocks), start=1):
         where = chunk.doc_id + (f", p.{chunk.page_number}" if chunk.page_number else "")
@@ -88,13 +89,13 @@ def _openai_content(parts: list[_Part]) -> list[dict]:
     return content
 
 
-def _generate_hf(parts: list[_Part]) -> str:
+def _generate_hf(parts: list[_Part], system: str = _SYSTEM_PROMPT) -> str:
     settings = get_settings()
     return hf_chat(
         settings.llm_model,
         settings.llm_hf_provider,
         messages=[
-            {"role": "system", "content": _SYSTEM_PROMPT},
+            {"role": "system", "content": system},
             {"role": "user", "content": _openai_content(parts)},
         ],
         max_tokens=settings.llm_max_tokens,
@@ -102,7 +103,7 @@ def _generate_hf(parts: list[_Part]) -> str:
     )
 
 
-def _generate_bedrock(parts: list[_Part]) -> str:
+def _generate_bedrock(parts: list[_Part], system: str = _SYSTEM_PROMPT) -> str:
     import boto3
 
     settings = get_settings()
@@ -120,14 +121,14 @@ def _generate_bedrock(parts: list[_Part]) -> str:
 
     response = client.converse(
         modelId=settings.bedrock_llm_model_id,
-        system=[{"text": _SYSTEM_PROMPT}],
+        system=[{"text": system}],
         messages=[{"role": "user", "content": content}],
         inferenceConfig={"maxTokens": settings.llm_max_tokens, "temperature": settings.llm_temperature},
     )
     return response["output"]["message"]["content"][0]["text"]
 
 
-def _generate_azure(parts: list[_Part]) -> str:
+def _generate_azure(parts: list[_Part], system: str = _SYSTEM_PROMPT) -> str:
     from openai import OpenAI
 
     settings = get_settings()
@@ -154,7 +155,7 @@ def _generate_azure(parts: list[_Part]) -> str:
     response = client.chat.completions.create(
         model=settings.azure_openai_deployment,
         messages=[
-            {"role": "system", "content": _SYSTEM_PROMPT},
+            {"role": "system", "content": system},
             {"role": "user", "content": _openai_content(parts)},
         ],
         # No temperature/max_tokens: GPT-5.x reasoning models reject both (see
@@ -172,6 +173,16 @@ def _generate_azure(parts: list[_Part]) -> str:
             "raise AZURE_MAX_COMPLETION_TOKENS or lower AZURE_REASONING_EFFORT"
         )
     return choice.message.content
+
+
+def generate(parts: list[_Part], system: str = _SYSTEM_PROMPT) -> str:
+    """Send the prompt to the configured LLM backend."""
+    provider = get_settings().llm_provider
+    if provider == "bedrock":
+        return _generate_bedrock(parts, system)
+    if provider == "azure":
+        return _generate_azure(parts, system)
+    return _generate_hf(parts, system)
 
 
 # Charts that the layout model took for tables: the table VLM says so in its
@@ -193,7 +204,7 @@ def _is_chart(table: RetrievedChunk) -> bool:
     return caption.startswith(AUTO_DESCRIPTION_PREFIX) and bool(_CHART_RE.search(caption))
 
 
-def _retrieve_context(
+def retrieve_context(
     question: str, k: int, modality: Literal["text", "table", "figure"] | None
 ) -> list[RetrievedChunk]:
     """Top k chunks, plus the best-matching other tables from the same documents.
@@ -230,19 +241,16 @@ def answer(
     modality: Literal["text", "table", "figure"] | None = None,
 ) -> Answer:
     """Full RAG turn: hybrid retrieval -> multimodal context -> LLM answer."""
-    chunks = _retrieve_context(question, k, modality)
+    return answer_from_chunks(question, retrieve_context(question, k, modality))
+
+
+def answer_from_chunks(question: str, chunks: list[RetrievedChunk]) -> Answer:
+    """Answer from chunks that are already retrieved."""
     if not chunks:
         return Answer(question=question, answer="No relevant documents found for this question.", chunks=[], blocks=[])
 
     # include_images=True: figure bytes are fetched from the object store and
     # attached to the prompt -- the answering model is a VLM
     blocks = build_context(chunks, include_images=True)
-    parts = _prompt_parts(question, chunks, blocks)
-    provider = get_settings().llm_provider
-    if provider == "bedrock":
-        text = _generate_bedrock(parts)
-    elif provider == "azure":
-        text = _generate_azure(parts)
-    else:
-        text = _generate_hf(parts)
+    text = generate(prompt_parts(question, chunks, blocks))
     return Answer(question=question, answer=text, chunks=chunks, blocks=blocks)

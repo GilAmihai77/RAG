@@ -1,0 +1,146 @@
+RESEARCH NOTES: IDEAS FOR THE MISSING-PASSAGE AND MADE-UP-REASON PROBLEMS
+Date: 2026-12-15
+
+1. THE PROBLEMS
+---------------
+Two issues remain after the simple vs agentic comparison (see the eval/*_results*.json files):
+
+a) The right passage doesn't reach the LLM.
+   - q17: the passage with the real reason ("solver-made workflows", p.10) ranks
+     11th for the full question. The LLM only sees the top 6.
+   - q11: the key HarnessKG passage ranks 27th for the question, and 9th at best
+     for any query tried.
+
+b) The LLM makes up reasons, or holds back too much.
+   - Original prompt: on q17 it makes up a reason in 6 of 6 runs.
+   - Adding "give a reason only if a block states it; otherwise say the sources
+     don't explain it":
+       - q16 fell from 6/6 to 0/6. The LLM read "use in experiments" too strictly
+         and dropped the paper that uses Opus 4.8 only for its baselines.
+       - q17: it either gave a guess anyway or refused, and then also left out
+         the meta-task scores that were in block [8].
+   - The prompt was reverted to the original.
+
+2. WHAT THE RESEARCH SAYS
+------------------------
+- Sufficient Context (Joren et al., ICLR 2025, arXiv:2411.06037)
+  - Models given context answer wrongly more often than they hold back,
+    especially on multi-part questions.
+  - Adding retrieved context makes models hold back less than with no context.
+  - Recommended fix: a separate check decides whether the context is enough,
+    combined with the model's confidence ("selective generation"). This works
+    better than relying on the answering prompt.
+
+- RINSE, "Relevance Is Not Sufficient Evidence" (arXiv:2609.37469, 2026 preprint)
+  - 12 models told to reply "unanswerable" still answered 40-99% of questions
+    whose evidence was insufficient, and refused up to 30% of questions whose
+    evidence was enough.
+  - Blocking answers when evidence looked insufficient cut answers on
+    insufficient evidence from 64% to 51%.
+  - It also cut answers on sufficient evidence from 86% to 78%. Holding back
+    always costs some correct answers; this matches our q16/q17 trade-off.
+
+- "When the Knowledge Runs Out" (arXiv:2611.33428, Nov 2026, 30-case pilot)
+  - Scores each part of a multi-part question separately.
+  - One added sentence ("answer only from the material; say which part is not
+    covered") stopped almost all gap-filling.
+  - What remained were answers that make the material stronger or narrower than
+    it is. That is our q16 failure.
+  - The smaller model tested held back facts the material did cover on 7% of
+    those parts.
+  - Evaluation lessons:
+      - Grade each part separately.
+      - Check that grades hold up when a different judge does the grading.
+      - Standard faithfulness metrics such as RAGAS penalise correctly
+        withholding an answer.
+
+- Prompt-Based Abstention Fails Under Misleading Context (arXiv:2608.22228)
+  - Telling a model to hold back works when evidence is missing, but not when
+    the evidence is misleading.
+
+- BridgeRAG (arXiv:2604.03384, 2026)
+  - Pattern: expand the queries, pool about 20 candidates, have an LLM score
+    them, then cut to the top k.
+  - Passages that rank low for the original question can still get through.
+  - Costs about 3 LLM calls per question.
+
+- RT-RAG (arXiv:2601.11255) and IndexRAG (arXiv:2603.16415)
+  - RT-RAG: split the question into sub-questions and retrieve for each.
+  - IndexRAG: precompute "bridging" facts when building the index.
+
+- Chunking studies (arXiv:2504.19754, freeCodeCamp guide)
+  - Contextual retrieval: add a short summary of the paper and section to each
+    chunk before embedding.
+      - Keeps meaning better than late chunking.
+      - Costs one LLM call per chunk at index time.
+  - Parent-document / sentence-window retrieval: match on small chunks but hand
+    the LLM the larger surrounding text.
+
+- Daily Dose of Data Science (blog.dailydoseofds.com)
+  - "8 RAG Architectures": HyDE, Self-RAG, Corrective RAG, Adaptive RAG,
+    Agentic RAG.
+  - "5 Chunking Strategies".
+  - RAG course part 8: LLM reranking beat an 8B cross-encoder (60.8% vs 48.0%
+    on Natural Questions).
+  - Part 16, agentic retrieval: the free part covers what --agentic already
+    does. The article is partly paywalled, so the rest was not read.
+
+3. IDEAS FOR THIS PROJECT (cheapest first)
+------------------------------------------
+1. Split the question into sub-questions in simple mode.
+   - One LLM call splits a multi-part question; retrieve for each part and merge.
+   - Supporting evidence: the q17 reason passage ranks 3rd for the sub-query
+     "why gpt-6-2-astra did not improve the student in the meta-task".
+   - Costs one call instead of the agent's loop.
+
+2. Use the agent's check to warn the answer step about one specific gap.
+   - If the check still reports a missing part after searching, add a line such
+     as "The sources do not cover: <part>" to the answer prompt.
+   - Only that question gets the warning, so q16 is not affected.
+   - This follows the "decide sufficiency separately" advice.
+
+3. Show the LLM more passages, or the passages next to the top hits.
+   - The q17 reason is at rank 11, so 12 passages would include it, at some
+     cost in speed.
+   - Also check whether it sits next to block [8], the meta-task results, in
+     the paper. This can be checked without LLM calls.
+
+4. Widen the candidate pool and rerank with an LLM (the BridgeRAG pattern).
+   - Most likely to help q11.
+   - Replaces the MiniLM reranker, which we earlier decided to keep.
+   - Adds about 3 LLM calls per question.
+
+5. Contextual retrieval.
+   - Needs a full re-index with one LLM call per chunk.
+   - Try only if ideas 1-4 don't fix q11.
+
+Evaluation: grade multi-part questions part by part, and if possible get a
+second judge. All current grades come from one judge.
+
+Suggested next step: check ideas 1 and 3 against the rankings first (no answer
+calls needed). If the q17 or q11 passage moves into the context, rerun the 26
+questions. Then try idea 2 in --agentic.
+
+4. CAVEATS
+----------
+- Most 2026 sources are arXiv preprints that have not been peer-reviewed.
+- "When the Knowledge Runs Out" is a 30-case pilot study.
+- Our own results come from few runs and one judge.
+- The agent's check prompt was tuned while looking at q17 and q11.
+
+5. SOURCES
+----------
+https://arxiv.org/pdf/2411.06037
+https://arxiv.org/html/2609.37469
+https://arxiv.org/pdf/2611.33428
+https://arxiv.org/html/2608.22228
+https://arxiv.org/html/2604.03384
+https://arxiv.org/abs/2601.11255
+https://arxiv.org/pdf/2603.16415v1
+https://arxiv.org/abs/2504.19754
+https://freecodecamp.org/news/how-contextual-embeddings-and-hybrid-search-fix-retrieval-failures
+https://blog.dailydoseofds.com/p/8-rag-architectures-for-ai-engineers
+https://blog.dailydoseofds.com/p/5-chunking-strategies-for-rag
+https://blog.dailydoseofds.com/p/a-crash-course-on-rag-systemspart-176
+https://www.dailydoseofds.com/building-rag-systems-course-part-16-with-implementation/
+https://tianpan.co/blog/2026-04-10-rag-context-sufficiency-problem

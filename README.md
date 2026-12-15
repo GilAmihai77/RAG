@@ -18,6 +18,16 @@ embedded is the text that describes each chunk:
   cells. A vision model summarizes tables that have no caption.
 - **Figures**: the authors' caption.
 
+The layout model (`unstructured` hi_res) finds where the text blocks, tables
+and figures are. The words themselves come from the PDF's own text layer
+whenever it agrees with what the layout model read. The text layer keeps the
+spaces and exact numbers that OCR loses, and the parser joins words split
+across lines by a hyphen. Table grids are read from the text layer too, falling
+back to OCR when the grid can't be recovered. Captions are matched to tables
+and figures by position on the page, so a chart the layout model took for a
+table is stored as a figure. If the parsed text misses most of the abstract,
+the abstract from arXiv is added as its own chunk.
+
 Two things are not indexed: figures with no detected caption, and everything
 from a paper's acknowledgements or references onward, including any appendices
 that follow them.
@@ -44,6 +54,7 @@ generation are exposed over HTTP by `rag/api.py` (`/query` for retrieval only,
 - `rag/pipeline/` -- ingestion orchestration (fetch -> parse -> caption -> embed -> upsert)
 - `rag/retrieval/` -- hybrid RRF query + cross-encoder reranking
 - `rag/generation.py` -- final RAG stage: retrieved context + question -> LLM answer
+- `rag/agent.py` -- optional agentic mode: searches again for missing information before answering
 - `rag/api.py` -- FastAPI service (`/query`, `/ask`, `/figures/{chunk_id}`, `/health`)
 - `notebooks/` -- original exploratory notebooks; not used by the pipeline
 
@@ -73,6 +84,7 @@ rag ingest --source arxiv --limit 10
 rag ingest --source huggingface --limit 10
 rag query "how do models handle long context windows?"   # retrieval only
 rag ask "how do models handle long context windows?"      # retrieval + LLM answer
+rag ask --agentic "how do models handle long context windows?"  # can search again
 rag serve                                                  # FastAPI at :8000
 
 pytest
@@ -82,6 +94,16 @@ pytest
 the earliest date to include (default `2025-01-01`), and `--workers N` parses
 arXiv PDFs in parallel; each worker loads its own copy of the models, so choose
 N by available RAM.
+
+`rag reingest` parses, embeds and stores the stored arXiv papers again from
+their saved PDFs, for example after a change to parsing or chunking.
+`--doc-id arxiv:...` limits it to particular papers. A paper that fails keeps
+its earlier chunks. `python eval/ingestion_eval.py` compares the stored chunks
+with each PDF's own text and reports what was lost or damaged.
+
+`rag ask --agentic` first asks the LLM whether the retrieved context is enough.
+If something is missing, the LLM writes new searches, at most two per round for
+two rounds, and then answers. It takes about twice as long as plain `rag ask`.
 
 For Hugging Face, `--limit` is split between LLMs (half), embedding models and
 rerankers (a quarter each). Models are taken in order of downloads, with at least

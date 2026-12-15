@@ -122,6 +122,56 @@ def ingest(
 
 
 @app.command()
+def reingest(
+    doc_id: list[str] = typer.Option(None, "--doc-id", help="Only these papers, e.g. arxiv:2612.17333v1 (repeatable)"),
+):
+    """Parse, embed and store the stored arXiv papers again from their saved PDFs,
+    after a change to parsing or chunking. Model cards are not re-fetched."""
+    from sqlalchemy import select
+
+    from rag.storage.db import get_session
+    from rag.storage.models import Document
+    from rag.storage.object_store import get_object_store
+
+    with get_session() as session:
+        query_ = select(Document).where(Document.source == "arxiv")
+        if doc_id:
+            query_ = query_.where(Document.doc_id.in_(doc_id))
+        docs = [(d.doc_id, d.title, d.raw_object_uri, dict(d.doc_metadata or {})) for d in session.scalars(query_)]
+    if not docs:
+        typer.echo("No stored arXiv papers matched.")
+        return
+
+    store = get_object_store()
+    failed = 0
+    for i, (stored_id, title, raw_uri, meta) in enumerate(docs, start=1):
+        arxiv_id = stored_id.removeprefix("arxiv:")
+        paper = ArxivPaper(
+            arxiv_id=arxiv_id,
+            title=title,
+            abstract=meta.get("abstract", ""),
+            categories=meta.get("categories", []),
+            published=meta.get("published", ""),
+            updated=meta.get("published", ""),
+            pdf_url=f"https://arxiv.org/pdf/{arxiv_id}",
+            authors=meta.get("authors", []),
+        )
+        typer.echo(f"[{i}/{len(docs)}] re-ingesting {stored_id} - {title[:60]}")
+        try:
+            pdf_bytes = store.get(raw_uri) if raw_uri else None
+        except OSError:
+            pdf_bytes = None  # saved PDF missing: download it again
+        try:
+            ingest_arxiv_paper(paper, pdf_bytes=pdf_bytes)
+        except Exception as e:
+            failed += 1
+            log.exception("Failed to re-ingest %s: %s", stored_id, e)
+    if failed:
+        typer.echo(f"{failed} of {len(docs)} papers failed; their earlier chunks are unchanged.", err=True)
+        raise typer.Exit(code=1)
+
+
+@app.command()
 def query(
     text: str,
     k: int = typer.Option(10, help="Number of results"),
@@ -152,12 +202,20 @@ def ask(
     question: str,
     k: int = typer.Option(6, help="Context chunks to retrieve"),
     modality: str = typer.Option(None, help="Restrict context to text | table | figure"),
+    agentic: bool = typer.Option(False, "--agentic", help="Let the LLM search again for missing information (slower)"),
 ):
     """Full RAG turn: retrieve -> multimodal context -> LLM answer (rag.generation)."""
-    from rag.generation import answer as generate_answer
+    if agentic:
+        from rag.agent import agentic_answer as generate_answer
+    else:
+        from rag.generation import answer as generate_answer
 
     result = generate_answer(question, k=k, modality=modality)
     typer.echo(result.answer)
+    if result.searches:
+        typer.echo("\nExtra searches:")
+        for search in result.searches:
+            typer.echo(f"  - {search}")
     if result.chunks:
         typer.echo("\nSources:")
         for i, c in enumerate(result.chunks, start=1):

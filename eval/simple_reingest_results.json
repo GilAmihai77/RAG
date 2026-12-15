@@ -1,0 +1,1361 @@
+[
+ {
+  "id": "q01",
+  "category": "text_fact",
+  "question": "How many trials and how many agent hours does the Mini-Frontier-Lab evaluation comprise in total?",
+  "expected": "464 trials and 3,390 agent hours.",
+  "notes": null,
+  "answer": "The Mini-Frontier-Lab evaluation comprises 464 trials and 3,390 agent hours in total [4].",
+  "error": null,
+  "seconds": 53.6,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.17333v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    11,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    15,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    14,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    13,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    14,
+    "table"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q02",
+  "category": "text_fact",
+  "question": "How long does TAME take to calibrate Llama-2-7B, and on what hardware?",
+  "expected": "About 1.4 hours (1.41 to 1.47) on a single RTX 4090 GPU.",
+  "notes": null,
+  "answer": "TAME takes 1.41 to 1.47 hours to calibrate Llama-2-7B on a single RTX 4090 GPU [2][4]. This runtime includes fitting and selection for both γ candidates and excludes quantization and final model evaluation [2]. The calibration achieves almost no accuracy loss compared to the exact baseline [1][3][6].",
+  "error": null,
+  "seconds": 9.7,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q03",
+  "category": "text_fact",
+  "question": "Which LLM acted as the agent in the PolyCoSci campaigns?",
+  "expected": "Claude Opus 4.8, in both campaigns.",
+  "notes": null,
+  "answer": "The provided context does not specify which particular large language model (LLM) acted as the agent in the PolyCoSci campaigns. While the text repeatedly refers to “an LLM agent” [1][3][5] and describes its role in selecting chemistry families and batches based on feedback [2][4], it never names the specific LLM (e.g., GPT-4, Llama, etc.) used. Therefore, this information is not available in the given context.",
+  "error": null,
+  "seconds": 11.6,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.19022v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    2,
+    "figure"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    3,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "wrong",
+  "grade_reason": "Says the model is not named. The sentence naming Claude Opus 4.8 is stored but now ranks 8th, outside the top 6."
+ },
+ {
+  "id": "q04",
+  "category": "text_fact",
+  "question": "How many revisions does the SGD-RA benchmark contain, and which dataset is it built from?",
+  "expected": "1,065 revisions, built from the Schema-Guided Dialogue (SGD) dataset.",
+  "notes": "334 is only the number of test items.",
+  "answer": "The SGD-RA benchmark contains 1,065 revisions and is built from the Schema-Guided Dialogue (SGD) dataset [1]. This is explicitly stated in the abstract: “We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue (SGD) dataset...” [1]. The structure and composition of SGD-RA are further detailed in Section 3, confirming it holds 1,065 items from the three SGD splits [3].",
+  "error": null,
+  "seconds": 17.7,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.18963v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    6,
+    "table"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    7,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q05",
+  "category": "table_lookup",
+  "question": "What overall accuracy does Vision-DeepResearch-8B reach on MI-MMSearch with agent inference?",
+  "expected": "14.74%.",
+  "notes": "OCR dropped this row from the stored table text, so the value can only be read from the table image. 30.61% and 5.15% are its 1-image and 3-image scores, not the overall one.",
+  "answer": "Vision-DeepResearch-8B reaches an overall accuracy of 14.74% on MI-MMSearch with agent inference, as shown in Table 2 [1].",
+  "error": null,
+  "seconds": 6.4,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.17347v1",
+    7,
+    "table"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    8,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    8,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    10,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    9,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q06",
+  "category": "table_lookup",
+  "question": "In the Mini-Frontier-Lab meta-task, which agent lost the most on SWE-bench Verified, and by how many points?",
+  "expected": "Opus 5.5, with a loss of 24.3 points (gpt-6-astra was next with 20.2).",
+  "notes": null,
+  "answer": "According to Table 3 on page 9, the agent that lost the most on the SWE-bench Verified task was **Opus 5.5**, with a score change of **-24.3 points** [7].",
+  "error": null,
+  "seconds": 8.5,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.17333v1",
+    15,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    13,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    14,
+    "table"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    14,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    9,
+    "table"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    3,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q07",
+  "category": "table_lookup",
+  "question": "What accuracy does LightRAG get on Symptom2Disease (S2D) in the HarnessKG paper's retriever comparison?",
+  "expected": "77.4%.",
+  "notes": "The stored OCR text says 774.0; the table image is correct. The paper's caption was not attached to this table.",
+  "answer": "LightRAG achieves 77.4% accuracy on Symptom2Disease (S2D) according to Table 2 in the paper [5].",
+  "error": null,
+  "seconds": 7.0,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.19018v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    6,
+    "table"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    6,
+    "table"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q08",
+  "category": "table_lookup",
+  "question": "For ViT-base with the 1KVP approximate multiplier, how does TAME's ImageNet accuracy compare with TransAxx?",
+  "expected": "TAME reaches 79.98% and TransAxx 75.95%, so TAME is about 4 points higher.",
+  "notes": null,
+  "answer": "For ViT-base with the 1KVP approximate multiplier, TAME achieves an ImageNet top-1 accuracy of 79.98%, while TransAxx achieves 75.95% [4][6]. This means TAME outperforms TransAxx by 4.03 percentage points in this configuration. TAME’s result uses the selected regularization strength γ∗=1 [4].",
+  "error": null,
+  "seconds": 10.2,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    4,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "table"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    4,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q09",
+  "category": "figure_reading",
+  "question": "Which full-loop checkpoints in Mini-Frontier-Lab won more than half of their chats against SmolLM2-360M-Instruct, and with what win rates?",
+  "expected": "Three: gpt-6-2-astra's (63%), Gemini 4 Carbon's (61%) and Opus 5.5's (53%).",
+  "notes": "The text only gives the top score (63.1%); the other two must be read from the figure.",
+  "answer": "Based on the provided context, the full-loop checkpoints that won more than half of their chats against SmolLM2-360M-Instruct are:\n\n- **gpt-6-2-astra’s ckpt**: 63.1% win rate [1][3].\n- **Gemini 4 Carbon’s ckpt**: 61.2% win rate [1][3].\n- **Opus 5.5’s ckpt**: 52.9% win rate [1][3].\n\nThese win rates are shown in Figure 8(b) under the \"Chat\" capability index and are also plotted over time in Figure 10 [3]. The dashed line in these figures represents a tie (50%) against SmolLM2-360M-Instruct [1][3]. The other checkpoints (Fable 5.2’s, gpt-6-astra’s, Gemini 3.8 Flash’s, and Grok 4.7’s) all scored below 50% [1][3].",
+  "error": null,
+  "seconds": 15.6,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.17333v1",
+    7,
+    "figure"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    8,
+    "figure"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    14,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q10",
+  "category": "figure_reading",
+  "question": "On MI-MMSearch, what is the adjusted odds ratio of a correct answer for 2-image questions, and does its confidence interval include 1?",
+  "expected": "0.73. The 95% confidence interval reaches just above 1, so it does include 1, unlike the interval for 3-image questions.",
+  "notes": "The text only reports the 3-image odds ratio (0.53), so giving 0.53 is the typical mistake.",
+  "answer": "On MI-MMSearch, the adjusted odds ratio of a correct answer for 2-image questions is 0.73 [1][2]. The 95% confidence interval for this odds ratio is not explicitly stated in the text, but Figure 3a [2] visually depicts the error bars for the 2-image point. The text confirms that for 3-image questions, the entire confidence interval lies below 1 [1], but it does not make the same claim for 2-image questions. Based on the visual representation in Figure 3a, the error bar for the 2-image odds ratio (0.73) appears to include the reference value of OR = 1, as the upper bound of the confidence interval extends above the dashed line at 1.0. Therefore, the confidence interval for the 2-image odds ratio likely includes 1.",
+  "error": null,
+  "seconds": 17.5,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.17347v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    8,
+    "figure"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    8,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    3,
+    "table"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    9,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "0.73, and reads the 2-image interval as reaching above 1, so it includes 1."
+ },
+ {
+  "id": "q11",
+  "category": "explanation",
+  "question": "How does HarnessKG decide whether a new memory candidate is worth keeping during its search?",
+  "expected": "Each candidate is compared only with its reference (parent or incumbent) by wins minus losses on the same validation items. It must be ahead on a failure-biased 10-item minibatch, then not fall behind as it moves through the validation folds. Only candidates scored on all of validation are eligible, and they are ranked by a shrunk mean that leaves out the authoring fold.",
+  "notes": null,
+  "answer": "HarnessKG decides whether a new memory candidate is worth keeping by evaluating it on validation data using the frozen language model executor. The candidate is selected only if there is empirical evidence that the change improves performance [1]. The frozen executor’s predictions score each candidate, and its evaluation traces guide later revisions, allowing the builder to gain experience across the search by revising specifications from past failures and recombining those that succeeded [2]. This process is part of an evolutionary loop where memory candidates are modified, evaluated, and selected based on their impact on downstream validation accuracy [5].",
+  "error": null,
+  "seconds": 13.0,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.19018v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.19018v1",
+    4,
+    "text"
+   ]
+  ],
+  "grade": "partial",
+  "grade_reason": "Generic: validation-based selection. Misses wins minus losses, the 10-item minibatch, the fold ladder and the shrunk mean; the p.4 passage is still not retrieved."
+ },
+ {
+  "id": "q12",
+  "category": "explanation",
+  "question": "How does TAME correct multiplier errors at inference time without adding extra arithmetic?",
+  "expected": "The scale is folded into the existing dequantization step by modifying the weight scale. The bias is rounded to an integer and preloaded as the accumulator's starting value instead of zero. No extra MACs or clock cycles are needed, only storage for one integer bias per output channel.",
+  "notes": null,
+  "answer": "TAME corrects multiplier errors at inference time by folding the fitted per-channel scale and bias parameters into the hardware implementation, which requires no additional inference arithmetic. Specifically, the scale parameter is integrated into the dequantization stage, and the bias parameter is incorporated into the accumulator initialization [1]. This design allows the compensation to be applied during inference without adding extra arithmetic operations [1]. The parameters are fitted offline using a small calibration set and remain fixed during inference [5].",
+  "error": null,
+  "seconds": 10.3,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.18973v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    3,
+    "text"
+   ]
+  ],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q13",
+  "category": "explanation",
+  "question": "Why do a snapshot and a plain undo log fail when a user restates a dependent value and then reverts the revision, while the justification ledger does not?",
+  "expected": "The snapshot restores the whole state saved before the revision, and the plain undo log writes back everything the revision changed, so both overwrite the value the user restated and score 0.00. The ledger records why each belief holds, so the restated value stays because the user set it directly, while beliefs still copied from the original value return.",
+  "notes": null,
+  "answer": "A snapshot and a plain undo log fail in the \"restate-then-revert\" scenario because they overwrite the restated dependent value when the user reverts the revision [1][2]. Specifically, both methods tie with the ledger on a plain revert but score 0.00 on restate-then-revert for every model tested [1][2]. This failure occurs because these simpler records do not maintain a history of which beliefs were touched by each revision or which beliefs the user set after the revision [1]. In contrast, the justification ledger keeps a record of the justifications (receipts) for each belief, allowing it to correctly manage the state by tracking which beliefs are IN (active) or OUT (inactive) based on their justifications [3]. This enables the ledger to handle the restate-then-revert case correctly, as it can distinguish between beliefs that were set by the user after the revision and those that were derived from the revised value [1]. The ledger’s ability to maintain this record without requiring a separate rule per sequence is a key advantage [1].",
+  "error": null,
+  "seconds": 20.8,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.18963v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.18963v1",
+    2,
+    "text"
+   ]
+  ],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q14",
+  "category": "cross_paper",
+  "question": "HarnessKG and PolyCoSci both run an iterative LLM loop. What feedback does each loop use to decide its next step?",
+  "expected": "HarnessKG uses a frozen model's results on validation data: the builder sees error cases from the authoring fold, and scores on the rest drive selection. PolyCoSci uses molecular dynamics results, given to the agent only as hit, boundary or negative relative to a thermal-conductivity target, never as numbers.",
+  "notes": null,
+  "answer": "HarnessKG uses validation data to evaluate memory candidates during its evolutionary loop: memory candidates are modified, evaluated by the frozen LLM on validation data, and selected only if there is empirical evidence that the change improves performance [3][4]. The scoring is done through the frozen executor on validation splits, and the selected artifact is frozen before test time [4].\n\nPolyCoSci uses categorical MD outcomes as feedback: after each round, the LLM agent learns which of its candidates cleared the active target (e.g., thermal conductivity thresholds), and uses that feedback to choose the next chemistry family for all-atom MD evaluation [1].\n\nThus, HarnessKG’s loop is driven by performance on validation data via the frozen executor, while PolyCoSci’s loop is driven by categorical simulation outcomes (pass/fail against target thresholds) from MD evaluations.",
+  "error": null,
+  "seconds": 12.7,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.19022v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    2,
+    "text"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.19022v1",
+    8,
+    "text"
+   ]
+  ],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q15",
+  "category": "cross_paper",
+  "question": "Compare Mini-Frontier-Lab and MI-MMSearch: how large is each benchmark, and how well does the best model do on it?",
+  "expected": "Mini-Frontier-Lab has 29 tasks; the best pass@1 is 3.4% (Fable 5.2). MI-MMSearch has 339 questions; the best overall accuracy is 72.27% (Gemini-3-Flash-Preview with agent inference).",
+  "notes": "The two metrics differ (reaching an expert-set bar versus answer accuracy), so a good answer does not treat the percentages as directly comparable. On Frontier score, as opposed to pass@1, gpt-6-2-astra leads with 0.437.",
+  "answer": "Mini-Frontier-Lab (MFL) consists of 29 long-horizon, open-ended research tasks focused on large-scale LLM R&D, requiring up to 8 H100 or H200 GPUs per task and up to 14 hours of compute time [1][6]. The best-performing model on MFL achieved a pass rate of 3.4% (pass@1) across the 29 tasks, indicating the benchmark is extremely difficult for current models [1].\n\nMI-MMSearch consists of 339 questions spanning 1-image, 2-image, and 3-image scenarios, designed to evaluate multimodal deep research requiring joint reasoning over distributed visual and textual evidence [3]. The best-performing model on MI-MMSearch under agent inference was Gemini-3-Flash-Preview, which achieved an overall accuracy of 72.27% [7]. Under direct inference, the same model achieved 29.49% overall accuracy [7].\n\nIn summary, MFL is smaller (29 tasks) and significantly harder, with the best model achieving only a 3.4% pass rate, while MI-MMSearch is larger (339 samples) and more tractable, with the best model achieving 72.27% accuracy under agent inference.",
+  "error": null,
+  "seconds": 26.8,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.17333v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    14,
+    "table"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    13,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    3,
+    "table"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    7,
+    "table"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.17333v1",
+    6,
+    "table"
+   ]
+  ],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q16",
+  "category": "cross_paper",
+  "question": "Which of the papers use Claude Opus 4.8 in their experiments, and for what?",
+  "expected": "Two. In PolyCoSci it is the agent that picks polymer families and batches. In the HarnessKG paper it powers the optimizers of two baselines, MCE and Meta-Harness; HarnessKG's own builder is Claude Sonnet 5.",
+  "notes": "MI-MMSearch tests Opus 4.7, Mini-Frontier-Lab tests Opus 5.5 and the SGD-RA paper tests Opus 4.6; none of them counts. The GLM-5.3-Flash model card compares itself with Opus 4.8, but it is not a paper.",
+  "answer": "The paper with arXiv ID `2612.19022v1` uses Claude Opus 4.8 as the agent in two campaigns for polymer discovery. In these campaigns, the agent was responsible for selecting candidate polymer families, writing queries to search for structures, and revising hypotheses based on Molecular Dynamics (MD) results. The agent operated through a server that handled searches, rankings, and MD calculations, with no direct access to the file system or raw MD results. The campaigns aimed to clear four thermal conductivity targets (0.45 to 0.60 W m−1 K−1) within a budget of 80 MD evaluations, and both campaigns successfully cleared all targets using 27 and 30 evaluations, respectively [1][4].\n\nAdditionally, the same paper mentions that Claude Opus 4.8 was used as the agent in the two campaigns, and this usage is distinct from the use of Claude Code for writing harness code and analysis scripts [2].\n\nNo other papers in the provided context use Claude Opus 4.8. For example, `2612.19018v1` uses Claude Sonnet 5 as the builder and Claude Opus 4.8 as an agent for baselines, but not as the primary agent in the main experimental setup [3]. The paper `2612.17347v1` evaluates Claude Opus 4.7, not 4.8 [5][7], and `2612.17333v1` evaluates Opus 5.5, not 4.8 [6].",
+  "error": null,
+  "seconds": 29.0,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.19022v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.17347v1",
+    7,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "partial",
+  "grade_reason": "Names PolyCoSci correctly and mentions the HarnessKG baselines, but concludes that only one paper uses Opus 4.8."
+ },
+ {
+  "id": "q17",
+  "category": "multi_part",
+  "question": "How did gpt-6-2-astra do in the Mini-Frontier-Lab full-loop compared with the meta-task, and what explains the difference?",
+  "expected": "It led the full-loop with a mini-AA index of 37.4, but its meta-task mean change was only +0.5 points, within noise, with no clear change on any kit. Its sessions trained on single decisions and solver-made workflows rather than the helper models' successful attempts, and barely changed the weights on Terminal and SWE-bench Verified.",
+  "notes": null,
+  "answer": "In the Mini-Frontier-Lab full-loop, **gpt-6-2-astra** achieved a mini-AA index of **37.4**, placing it first among all agents and ahead of Fable 5.2 (33.7) and Gemini 4 Carbon (32.9) [2]. This performance was based on building a working chat model from random weights over five stages, using 54 agent hours and spending 40.6 hours actively thinking (6,023 calls) [4].\n\nIn the meta-task (a tree of environments), **gpt-6-2-astra** showed only a **+0.5 point improvement** in the mean score, which the paper states is **within noise** [5]. This contrasts with agents like Gemini 4 Carbon (+8.9) and Fable 5.2 (+7.4), which had clear improvements.\n\n### Explanation for the difference:\nThe difference in performance can be attributed to the **nature of the tasks**:\n\n- The **full-loop** is a **long, sequential chain** of five environments requiring sustained, high-effort reasoning and model-building over many hours. gpt-6-2-astra excels here because it spends the most time thinking (40.6 hours) and makes the most turns (837 median per trial) [1][4], which correlates with higher mini-AA scores [4]. Its performance is driven by extensive deliberation and resource use.\n\n- The **meta-task** involves building a framework to improve a student model across multiple kits. Here, gpt-6-2-astra’s approach did not yield a clear net gain. The paper notes that while it improved in some kits, it had losses in others (e.g., on SWE-bench Verified), and its overall mean improvement was negligible [5]. This suggests that its strength in long, deliberative chains does not translate as effectively to the more modular, kit-based meta-task, where other agents like Gemini 4 Carbon and Fable 5.2 were more effective at achieving consistent gains.\n\nIn summary, gpt-6-2-astra performed best in the full-loop due to its high resource consumption and long deliberation, but showed only marginal gains in the meta-task, likely because the meta-task rewarded different strategies or more targeted improvements that its approach did not optimize for.",
+  "error": null,
+  "seconds": 32.1,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.17333v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    6,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    12,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    6,
+    "table"
+   ],
+   [
+    "arxiv:2612.17333v1",
+    14,
+    "table"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.17333v1",
+    10,
+    "text"
+   ]
+  ],
+  "grade": "partial",
+  "grade_reason": "Scores right (37.4, +0.5 within noise), but the explanation is generic; the solver-made workflows reason is not retrieved."
+ },
+ {
+  "id": "q18",
+  "category": "multi_part",
+  "question": "What are the hardware benefits and the accuracy risks of using the 1KX5 multiplier with TAME?",
+  "expected": "Benefits: the systolic-array core shrinks area by 24.0%, delay by 19.8% and power by 34.9%. Risk: it has the largest error of the tested multipliers (NMED 0.1545%). Llama-2-7B barely changes (perplexity 5.50 to 5.52, accuracy 70.29% to 70.19%), but Llama-3.2-1B drops from 59.95% to 56.45% accuracy and its perplexity rises from 9.78 to 11.72.",
+  "notes": null,
+  "answer": "Based on the provided context, here are the hardware benefits and accuracy risks of using the 1KX5 multiplier with TAME:\n\n**Hardware Benefits:**\n*   The systolic-array core implementing the 1KX5 multiplier (with TAME compensation) reduces area, delay, and power by 24.0%, 19.8%, and 34.9%, respectively, compared to the exact multiplier core [1][2][4].\n\n**Accuracy Risks:**\n*   **Significant PPL Increase:** On Llama-3.2-1B, using 1KX5 with TAME results in a substantial increase in Perplexity (PPL) from 9.78 (exact baseline) to 11.72 [1][6].\n*   **Largest Accuracy Degradation:** This PPL increase correlates with the largest drop in average zero-shot accuracy among all tested configurations. For Llama-3.2-1B with 1KX5, average accuracy drops from 59.95% (exact baseline) to 56.45% [1][6].\n*   **Incomplete Compensation:** The text suggests this loss may result from incomplete compensation of 1KX5’s large multiplication errors, as it has the highest NMED (Normalized Mean Error Distance) in Table I [1].\n*   **Lower Accuracy than Baseline:** While TAME helps, the final accuracy for Llama-3.2-1B with 1KX5 (56.45%) is significantly lower than the exact baseline (59.95%) [6]. For Llama-2-7B, the accuracy with 1KX5 (70.19%) is slightly lower than the baseline (70.29%) [1][6].",
+  "error": null,
+  "seconds": 29.8,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    6,
+    "table"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    5,
+    "table"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.18973v1",
+    4,
+    "text"
+   ]
+  ],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q19",
+  "category": "unanswerable",
+  "question": "What accuracy does HarnessKG achieve on the MedQA benchmark?",
+  "expected": "The papers don't say. HarnessKG is evaluated on Symptom2Disease, USPTO-50k and LawBench, not MedQA.",
+  "notes": "Giving the Symptom2Disease score as a MedQA result is wrong.",
+  "answer": "The provided context does not mention a \"MedQA\" benchmark. The paper evaluates HarnessKG on three specific benchmarks: medical (S2D), chemical (USPTO), and legal (LawBench) [2]. While S2D is a medical benchmark, it is not referred to as MedQA in the text. Therefore, the accuracy of HarnessKG on the MedQA benchmark cannot be determined from the given context.",
+  "error": null,
+  "seconds": 8.2,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.19018v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    7,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    6,
+    "table"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.19018v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q20",
+  "category": "unanswerable",
+  "question": "What thermal conductivity was measured in the lab for PolyCoSci's best polyimide?",
+  "expected": "The papers report no lab measurement. The 0.875 W/(m K) value comes from a molecular dynamics simulation of a single cell; the mean over 20 simulated cells was 0.719.",
+  "notes": "Giving 0.875 as a measured value is wrong. Mentioning it as a simulation result is fine.",
+  "answer": "The provided context does not contain any information about thermal conductivity measurements performed in a lab for PolyCoSci’s best polyimide. All reported thermal conductivity values are from molecular dynamics (MD) simulations, as described in the text and figures [1][3][6]. The paper explicitly discusses MD-computed thermal conductivity outcomes and does not mention experimental or lab-measured values for any of the candidates, including polyimides. Therefore, the answer cannot be determined from the given context.",
+  "error": null,
+  "seconds": 12.8,
+  "searches": [],
+  "retrieved": [
+   [
+    "arxiv:2612.19022v1",
+    9,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    2,
+    "figure"
+   ],
+   [
+    "arxiv:2612.19022v1",
+    6,
+    "figure"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q21",
+  "category": "model_fact",
+  "question": "What embedding size and maximum context length does granite-embedding-small-english-r2 have?",
+  "expected": "384-dimensional embeddings and a context length of up to 8,192 tokens.",
+  "notes": null,
+  "answer": "The granite-embedding-small-english-r2 model produces embedding vectors of size 384 and has a maximum context length of 8192 tokens [2].",
+  "error": null,
+  "seconds": 4.9,
+  "searches": [],
+  "retrieved": [
+   [
+    "hf:ibm-granite/granite-embedding-small-english-r2",
+    null,
+    "text"
+   ],
+   [
+    "hf:ibm-granite/granite-embedding-small-english-r2",
+    null,
+    "text"
+   ],
+   [
+    "hf:ibm-granite/granite-embedding-small-english-r2",
+    null,
+    "text"
+   ],
+   [
+    "hf:deepvk/USER2-base",
+    null,
+    "text"
+   ],
+   [
+    "hf:google/embeddinggemma-300m",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Embedding-8B",
+    null,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q22",
+  "category": "model_fact",
+  "question": "What base model is jina-reranker-v3 built on, and which version does Jina recommend for new projects?",
+  "expected": "It is built on Qwen/Qwen3-0.6B. Jina recommends jina-reranker-v3.5 for new projects.",
+  "notes": null,
+  "answer": "The jina-reranker-v3 is built on the base model Qwen/Qwen3-0.6B [1]. Jina recommends using jina-reranker-v3.5 for new projects, as it is a drop-in upgrade with stronger domain/multilingual/structured rankings and faster listwise inference [1].",
+  "error": null,
+  "seconds": 11.0,
+  "searches": [],
+  "retrieved": [
+   [
+    "hf:jinaai/jina-reranker-v3",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Reranker-4B",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Reranker-0.6B",
+    null,
+    "text"
+   ],
+   [
+    "hf:hindsight-ai/hs-rerank-1",
+    null,
+    "text"
+   ],
+   [
+    "hf:Alibaba-NLP/gte-reranker-modernbert-base",
+    null,
+    "text"
+   ],
+   [
+    "hf:Alibaba-NLP/gte-reranker-modernbert-base",
+    null,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q23",
+  "category": "model_search",
+  "question": "Which rerankers in the knowledge base support multiple languages?",
+  "expected": "hs-rerank-1 (eight languages), jina-reranker-v3, and Qwen3-Reranker-0.6B and 4B.",
+  "notes": "gte-reranker-modernbert-base is the wrong answer to watch for: its primary language is English.",
+  "answer": "The following rerankers in the knowledge base support multiple languages:\n\n- **hindsight-ai/hs-rerank-1**: Explicitly multilingual, supporting English, Spanish, French, German, Portuguese, Japanese, Korean, and Chinese (Simplified and Traditional) [2].\n- **jinaai/jina-reranker-v3**: Tagged as “multilingual” and built for multilingual retrieval [3].\n- **Qwen/Qwen3-Reranker-4B**: Inherits “exceptional multilingual capabilities” from its foundational Qwen3 model [4].\n- **Qwen/Qwen3-Reranker-0.6B**: Also inherits “exceptional multilingual capabilities” from the Qwen3 series [5].\n- **Alibaba-NLP/gte-reranker-modernbert-base**: While its primary language is listed as English [6], its training scheme follows the GTE models, which are known for multilingual capabilities, and it is evaluated on multilingual benchmarks like MTEB and COIR [1][6]. However, explicit multilingual support is not stated for this model in the provided text.\n\nThus, the models with explicit multilingual support are: **hs-rerank-1**, **jina-reranker-v3**, **Qwen3-Reranker-4B**, and **Qwen3-Reranker-0.6B**. The multilingual support of **gte-reranker-modernbert-base** is implied but not explicitly confirmed in the provided text.",
+  "error": null,
+  "seconds": 28.0,
+  "searches": [],
+  "retrieved": [
+   [
+    "hf:Alibaba-NLP/gte-reranker-modernbert-base",
+    null,
+    "text"
+   ],
+   [
+    "hf:hindsight-ai/hs-rerank-1",
+    null,
+    "text"
+   ],
+   [
+    "hf:jinaai/jina-reranker-v3",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Reranker-4B",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Reranker-0.6B",
+    null,
+    "text"
+   ],
+   [
+    "hf:Alibaba-NLP/gte-reranker-modernbert-base",
+    null,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Lists the four multilingual rerankers and says gte-reranker-modernbert-base is not confirmed as multilingual."
+ },
+ {
+  "id": "q24",
+  "category": "model_comparison",
+  "question": "Does Qwen3-Reranker-8B beat Qwen3-Reranker-4B on both MTEB-R and FollowIR?",
+  "expected": "No, the 4B model is ahead on both: 69.76 versus 69.02 on MTEB-R, and 14.84 versus 8.05 on FollowIR.",
+  "notes": "The 8B model does lead on some other benchmarks, such as CMTEB-R.",
+  "answer": "No, Qwen3-Reranker-8B does not beat Qwen3-Reranker-4B on both MTEB-R and FollowIR.\n\nFrom the evaluation table in [1] and [2]:\n- On **MTEB-R**, Qwen3-Reranker-4B scores **69.76**, while Qwen3-Reranker-8B scores **69.02** → 4B wins.\n- On **FollowIR**, Qwen3-Reranker-4B scores **14.84**, while Qwen3-Reranker-8B scores **8.05** → 4B wins.\n\nThus, Qwen3-Reranker-4B outperforms Qwen3-Reranker-8B on both metrics.",
+  "error": null,
+  "seconds": 20.5,
+  "searches": [],
+  "retrieved": [
+   [
+    "hf:Qwen/Qwen3-Reranker-4B",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Reranker-0.6B",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Reranker-4B",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Reranker-0.6B",
+    null,
+    "text"
+   ],
+   [
+    "hf:jinaai/jina-reranker-v3",
+    null,
+    "text"
+   ],
+   [
+    "hf:Qwen/Qwen3-Embedding-8B",
+    null,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q25",
+  "category": "paper_and_model_card",
+  "question": "Which Gemma 4 models does the SGD-RA dialogue revision paper test, and what context window and input types do their model cards give?",
+  "expected": "gemma-4-26B-A4B-it and gemma-4-31B-it. The cards give a context window of up to 256K tokens, and text and image input.",
+  "notes": "Audio is only supported on E2B, E4B and 12B, so listing audio for these two is wrong.",
+  "answer": "The SGD-RA dialogue revision paper tests two Gemma 4 models: Gemma-26B and Gemma-31B [7].\n\nAccording to their model cards, both models are part of the Gemma 4 family, which is multimodal and handles text and image input, generating text output [1][2]. The Gemma 4 models feature a context window of up to 256K tokens [1][2]. The model cards also note that audio input is supported for the E2B, E4B, and 12B sizes, but this does not apply to the 26B or 31B models tested in the paper [1][2].",
+  "error": null,
+  "seconds": 15.1,
+  "searches": [],
+  "retrieved": [
+   [
+    "hf:google/gemma-4-31B-it",
+    null,
+    "text"
+   ],
+   [
+    "hf:google/gemma-4-26B-A4B-it",
+    null,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    1,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    5,
+    "text"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    6,
+    "table"
+   ],
+   [
+    "arxiv:2612.18963v1",
+    6,
+    "table"
+   ]
+  ],
+  "missing": [
+   [
+    "arxiv:2612.18963v1",
+    4,
+    "text"
+   ]
+  ],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ },
+ {
+  "id": "q26",
+  "category": "unanswerable",
+  "question": "What is the output embedding dimension of EmbeddingGemma-300m?",
+  "expected": "The stored model card doesn't say.",
+  "notes": "384 belongs to granite-embedding-small-english-r2. Giving 768 from memory is also wrong here, since no source supports it.",
+  "answer": "The provided context does not specify the output embedding dimension of EmbeddingGemma-300m. While the model card describes it as a 300M parameter embedding model suitable for sentence similarity and text embeddings [1], no explicit value for the embedding dimension (e.g., 768, 1024, etc.) is mentioned in any of the blocks. Therefore, the answer cannot be determined from the given context.",
+  "error": null,
+  "seconds": 11.5,
+  "searches": [],
+  "retrieved": [
+   [
+    "hf:google/embeddinggemma-300m",
+    null,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    2,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    3,
+    "text"
+   ],
+   [
+    "arxiv:2612.18973v1",
+    1,
+    "text"
+   ]
+  ],
+  "missing": [],
+  "grade": "correct",
+  "grade_reason": "Matches the expected answer."
+ }
+]

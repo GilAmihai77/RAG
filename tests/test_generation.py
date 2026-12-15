@@ -16,7 +16,7 @@ def _context(monkeypatch, top, tables, modality=None):
         return [t for t in tables if doc_ids is None or t.doc_id in doc_ids][:k]
 
     monkeypatch.setattr(generation, "retrieve", fake_retrieve)
-    return [c.chunk_id for c in generation._retrieve_context("q", 2, modality)]
+    return [c.chunk_id for c in generation.retrieve_context("q", 2, modality)]
 
 
 TEXT = _chunk("text", "text")
