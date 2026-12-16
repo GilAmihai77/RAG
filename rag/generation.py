@@ -190,6 +190,8 @@ def generate(parts: list[_Part], system: str = _SYSTEM_PROMPT) -> str:
 # legend entries and states wrong numbers.
 _CHART_RE = re.compile(r"\b(charts?|plots?)\b", re.IGNORECASE)
 _MAX_EXTRA_TABLES = 2
+# Both thresholds are ms-marco-MiniLM-L-6-v2 logits (settings.reranker_model):
+# change the reranker and they need setting again.
 # Reranker score below which a table is clearly unrelated. Well under 0 because
 # captions say little: tables that held the answer scored as low as -4.2.
 _MIN_TABLE_SCORE = -5.0

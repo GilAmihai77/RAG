@@ -82,19 +82,24 @@ class Settings(BaseSettings):
 
     # --- retrieval ---
     # Stage 1 fusion: weighted Reciprocal Rank Fusion of the vector and
-    # full-text rankings. Rank-based, so the unbounded ts_rank_cd scale and
-    # the [0,1] cosine scale never mix.
+    # BM25 rankings. Rank-based, so the unbounded BM25 scale and the [0,1]
+    # cosine scale never mix.
     # 0.5 = canonical unweighted RRF. Fusion only gates which candidates reach
-    # the reranker, so this is a recall dial, not a precision one; raise it if
-    # the OR-matched text branch lets too much noise into the pool.
-    hybrid_alpha: float = 0.5  # weight on the vector RRF term vs. the full-text RRF term
+    # the reranker, so this is a recall dial, not a precision one.
+    hybrid_alpha: float = 0.5  # weight on the vector RRF term vs. the BM25 RRF term
     rrf_k: int = 60  # RRF damping constant: contribution_i = 1 / (rrf_k + rank_i)
     # Stage 2: cross-encoder reranks the fused pool down to the caller's k.
     # Scores (query, text_for_embedding) pairs in one batch; MiniLM-L-6 does
-    # 30 pairs in well under a second on CPU (~90 MB weights). Swap for
-    # BAAI/bge-reranker-v2-m3 if quality matters more than CPU latency.
+    # 30 pairs in ~3 s on a laptop CPU (~90 MB weights). BAAI/bge-reranker-base
+    # ranked answer passages slightly higher in eval/retrieval_recall.py but
+    # took ~8 s at 256 tokens and did no better on the answer set; switching
+    # means resetting the table thresholds in rag.generation.
     reranker_enabled: bool = True
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    # tokens of (query + chunk) the cross-encoder reads; cost grows faster than
+    # linearly with it. Text chunks are ~310 tokens (median), so 512 reads
+    # every chunk whole.
+    reranker_max_length: int = 512
     rerank_candidates: int = 30  # fused candidates fed to the cross-encoder
 
 

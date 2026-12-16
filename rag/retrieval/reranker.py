@@ -28,11 +28,16 @@ log = logging.getLogger(__name__)
 def get_reranker() -> "CrossEncoder":
     """Load the cross-encoder once per process (same pattern as get_embedder:
     without the cache every retrieve() call would reload the model)."""
+    import torch
     from sentence_transformers import CrossEncoder
 
-    model_name = get_settings().reranker_model
-    log.info("Loading reranker %s", model_name)
-    return CrossEncoder(model_name)
+    settings = get_settings()
+    log.info("Loading reranker %s", settings.reranker_model)
+    # raw logits for every model: some (bge) default to a sigmoid, which would
+    # put their scores on a different scale from the thresholds in rag.generation
+    return CrossEncoder(
+        settings.reranker_model, max_length=settings.reranker_max_length, activation_fn=torch.nn.Identity()
+    )
 
 
 def rerank_chunks(query: str, chunks: "list[RetrievedChunk]", k: int) -> "list[RetrievedChunk]":

@@ -64,9 +64,9 @@ class ChunkResult(BaseModel):
     # tables, caption for figures (see rag.retrieval.context).
     text: str
     image_url: str | None
-    combined_score: float  # weighted RRF of the vector and full-text rankings
+    combined_score: float  # weighted RRF of the vector and BM25 rankings
     vector_score: float
-    text_score: float
+    text_score: float  # BM25 score; 0 when no query word is in the chunk
     rerank_score: float | None  # cross-encoder score (results are ordered by this when enabled)
 
 

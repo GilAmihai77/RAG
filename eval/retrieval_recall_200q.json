@@ -1,0 +1,3658 @@
+[
+ {
+  "q": "r001",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21574v1",
+  "evidence": "8.14 tokens per Bangla word but 1.24 per English word",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r002",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21589v1",
+  "evidence": "required under 150 lines of glue",
+  "gold_chunks": [
+   "text p8",
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r003",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22549v1",
+  "evidence": "We release the LLM- GoAsm dataset",
+  "gold_chunks": [
+   "text p2",
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 2,
+  "vector": 4,
+  "fused": 2,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r004",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22549v1",
+  "evidence": "RQ1: Authorship Attribution. Can conventional machine learning and transformer-based classifiers reliably attribute LLM-generated Go source code and compiled binaries to their generating models? • RQ2: Fingerprint Persistence.",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 5,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r005",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22787v1",
+  "evidence": "second controller covers 500 updates",
+  "gold_chunks": [
+   "text p19",
+   "text p19"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r006",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22939v1",
+  "evidence": "γ falling below 0.3 for most",
+  "gold_chunks": [
+   "text p14",
+   "text p14"
+  ],
+  "grid_only": false,
+  "lexical": 10,
+  "bm25": 3,
+  "vector": 4,
+  "fused": 6,
+  "fused_bm25": 3,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r007",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21514v1",
+  "evidence": "a 0.5B-parameter black-box optimizer",
+  "gold_chunks": [
+   "text p11",
+   "text p11"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 8
+ },
+ {
+  "q": "r008",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22469v1",
+  "evidence": "The full QuERA configuration reaches 90.7%",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 5,
+  "bm25": 5,
+  "vector": 5,
+  "fused": 3,
+  "fused_bm25": 4,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 5
+ },
+ {
+  "q": "r009",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21567v1",
+  "evidence": "sweeping the decode instance’s power cap from 400W to 180W",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 6,
+  "bm25": 2,
+  "vector": 10,
+  "fused": 6,
+  "fused_bm25": 4,
+  "rerank_bm25": 4,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r010",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22527v1",
+  "evidence": "ESCI therefore explicitly model graded relevance",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r011",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21493v1",
+  "evidence": "presumes that the posterior can be sampled tractably",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 46,
+  "bm25": 3,
+  "vector": 39,
+  "fused": 21,
+  "fused_bm25": 13,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r012",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21562v1",
+  "evidence": "MultiJail ASR minimized at K=128 (0.84%)",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r013",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22468v1",
+  "evidence": "improves noise-detection F1 over the strongest prior LLM-based detector",
+  "gold_chunks": [
+   "text p1",
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 2,
+  "vector": 4,
+  "fused": 3,
+  "fused_bm25": 2,
+  "rerank_bm25": 8,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 24
+ },
+ {
+  "q": "r014",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22688v1",
+  "evidence": "utilization is below a threshold (95% by default)",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r015",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21516v1",
+  "evidence": "value of information of w (Howard, 1966).",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r016",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21487v1",
+  "evidence": "Rollout generation largely relies on two primitives.",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r017",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21402v1",
+  "evidence": "+0.1008 graph similarity",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r018",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22117v1",
+  "evidence": "mean token log-probability of the sentence",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r019",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22939v1",
+  "evidence": "assign yMC t = 1 (aligned) when a high judgment coincides with a positive criterion outcome",
+  "gold_chunks": [
+   "text p11"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r020",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21552v1",
+  "evidence": "identity-conditioned internal variation that is relevant",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 7,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r021",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22714v1",
+  "evidence": "16 Wikitext-2 training windows of 2,048 tokens",
+  "gold_chunks": [
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r022",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21589v1",
+  "evidence": "35×–58× (async completion) and 28×–44×",
+  "gold_chunks": [
+   "text p11",
+   "text p11"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r023",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21334v1",
+  "evidence": "Triplet comparisons provide a modern instance",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 6,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 3,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r024",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21875v1",
+  "evidence": "scale up to 256 GPUs on one GPU",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 13,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 5,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r025",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21479v1",
+  "evidence": "Write: inspect whether some slot holds",
+  "gold_chunks": [
+   "text p3",
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 33,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 6,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r026",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22939v1",
+  "evidence": "elicit eight types of metacognitive judgments",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 9,
+  "bm25": 6,
+  "vector": 11,
+  "fused": 5,
+  "fused_bm25": 3,
+  "rerank_bm25": 3,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r027",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22549v1",
+  "evidence": "correctly identified only 1 out of 500",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 5,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r028",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22409v1",
+  "evidence": "0% degeneracy (looping fully migrated)",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r029",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21321v1",
+  "evidence": "90.3% when models were required",
+  "gold_chunks": [
+   "text p17",
+   "text p17"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r030",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21585v1",
+  "evidence": "approval decisions that humans made in production",
+  "gold_chunks": [
+   "text p1",
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 19,
+  "bm25": 1,
+  "vector": 1202,
+  "fused": 54,
+  "fused_bm25": 20,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r031",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22896v1",
+  "evidence": "Zero coverage is 1 −oracle: the fraction no member answers.",
+  "gold_chunks": [
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 7,
+  "bm25": 3,
+  "vector": 3,
+  "fused": 2,
+  "fused_bm25": 4,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r032",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21493v1",
+  "evidence": "H ∈N is the horizon.",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 3,
+  "vector": 3,
+  "fused": 1,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r033",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21432v1",
+  "evidence": "Map-Reduce pipeline that first extracts local",
+  "gold_chunks": [
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 22,
+  "fused": 5,
+  "fused_bm25": 7,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r034",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22787v1",
+  "evidence": "SPSA, NES, CMA-ES, local random search, BOBYQA",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r035",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22794v1",
+  "evidence": "scoring function f over the applicable sub-plan Ps",
+  "gold_chunks": [
+   "text p7",
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r036",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22794v1",
+  "evidence": "conditional dependence in CP-nets",
+  "gold_chunks": [
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r037",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21574v1",
+  "evidence": "0.19–0.31 of answerable Bangla items",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r038",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22864v1",
+  "evidence": "Directive Function: Intentions have the function",
+  "gold_chunks": [
+   "text p3",
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r039",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21914v1",
+  "evidence": "it still retains the visually induced creaking sound",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r040",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21875v1",
+  "evidence": "executing kernels on a physical GPU",
+  "gold_chunks": [
+   "text p12",
+   "text p13"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 5,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r041",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21492v1",
+  "evidence": "a memory is deleted only when a discovered route",
+  "gold_chunks": [
+   "text p3",
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 16,
+  "bm25": 1,
+  "vector": 3,
+  "fused": 5,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r042",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22787v1",
+  "evidence": "BOBYQA and L-BFGS, with paired intervals that exclude zero",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r043",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21573v1",
+  "evidence": "Car falls from 0.006 to 0.003",
+  "gold_chunks": [
+   "text p18",
+   "text p18"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r044",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21772v1",
+  "evidence": "EXPLORA, a static exemplar subset selection method",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r045",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22939v1",
+  "evidence": "higher task accuracy does not necessarily lead",
+  "gold_chunks": [
+   "text p15",
+   "text p16"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r046",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21567v1",
+  "evidence": "CLASP orders by laxity, the remaining deadline budget minus projected remaining service time",
+  "gold_chunks": [
+   "text p4",
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r047",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22002v1",
+  "evidence": "GPT-5.4 required the fewest tokens",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 10,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 5,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r048",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22722v1",
+  "evidence": "gains 7 points from its own judgment",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 6,
+  "fused": 2,
+  "fused_bm25": 3,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r049",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22262v1",
+  "evidence": "Exact length normalization: ∑︁ 𝑦˜𝜋tok ref,𝜃(𝑦| 𝑥) = 1",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r050",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22270v1",
+  "evidence": "disconnected more often than not, ranging from around 20%",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r051",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21875v1",
+  "evidence": "warmup prepares synthetic payloads and a per-channel arrival schedule",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 8
+ },
+ {
+  "q": "r052",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22527v1",
+  "evidence": "Hadamard Fusion: Computes the element-wise product",
+  "gold_chunks": [
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r053",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21776v1",
+  "evidence": "we have experience in C++ and can thus spot risky patterns",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r054",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21875v1",
+  "evidence": "routes batches across RDMA to a relay GPU",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 27,
+  "bm25": 1,
+  "vector": 10,
+  "fused": 5,
+  "fused_bm25": 4,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r055",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22457v1",
+  "evidence": "The seven core LLMs rank the 108 languages",
+  "gold_chunks": [
+   "text p29",
+   "text p29"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r056",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21640v1",
+  "evidence": "12,900 NL variants across three styles",
+  "gold_chunks": [
+   "text p4",
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r057",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22475v1",
+  "evidence": "take paraphrase as the zero point",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 44,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r058",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21459v1",
+  "evidence": "OLMo 3.1 provides a second complete ladder at 32B",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r059",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21758v1",
+  "evidence": "from 9.80 for PFN-only to 15.90",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r060",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22806v1",
+  "evidence": "probabilistic encoder, which returns a distribution",
+  "gold_chunks": [
+   "text p16"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r061",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22311v1",
+  "evidence": "expressed in Disjunctive Normal Form (DNF)",
+  "gold_chunks": [
+   "text p3",
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 19,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 8,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r062",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22787v1",
+  "evidence": "31 updates raise the loss more than tenfold",
+  "gold_chunks": [
+   "text p13",
+   "text p14"
+  ],
+  "grid_only": false,
+  "lexical": 31,
+  "bm25": 3,
+  "vector": 10,
+  "fused": 16,
+  "fused_bm25": 5,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r063",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21574v1",
+  "evidence": "about 3–7 points per extra token per word",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r064",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22549v1",
+  "evidence": "With the selected 𝑤= 0.35",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r065",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21905v1",
+  "evidence": "use of socially persuasive information",
+  "gold_chunks": [
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 3,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r066",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22262v1",
+  "evidence": "93.3% 0.115 0.260 (0.115)",
+  "gold_chunks": [
+   "text p16",
+   "text p16"
+  ],
+  "grid_only": false,
+  "lexical": 9,
+  "bm25": 3,
+  "vector": 4,
+  "fused": 2,
+  "fused_bm25": 2,
+  "rerank_bm25": 6,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r067",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22423v1",
+  "evidence": "disrupt LLMs’ original inference paradigms",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r068",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22714v1",
+  "evidence": "delivers up to a 1.59× end-to-end speedup",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r069",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21487v1",
+  "evidence": "solve@8 increases monotonically with the amount",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r070",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21876v1",
+  "evidence": "controls the trade-off between cumulative probability and depth",
+  "gold_chunks": [
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 9,
+  "fused": 3,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r071",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22542v1",
+  "evidence": "Classical statistics such as the population stability index",
+  "gold_chunks": [
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r072",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22688v1",
+  "evidence": "7.0×–16.4× drop in token generation throughput",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 5,
+  "bm25": 2,
+  "vector": 7,
+  "fused": 2,
+  "fused_bm25": 3,
+  "rerank_bm25": 8,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r073",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21876v1",
+  "evidence": "accounting for 82.41% of the total latency",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 7,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r074",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22157v1",
+  "evidence": "lowers CHAIRi from 24.0 to 21.2",
+  "gold_chunks": [
+   "text p2",
+   "text p2",
+   "text p6",
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r075",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21514v1",
+  "evidence": "coordinate-level neural processing, such as dense",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 12,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r076",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21589v1",
+  "evidence": "Up to all 32 layers at B = 256",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 11,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r077",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21533v1",
+  "evidence": "0.18M scalars (under 0.4 MB in FP16)",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 4,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 3,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r078",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21514v1",
+  "evidence": "select 50K pairs from the qualified pool",
+  "gold_chunks": [
+   "text p5",
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r079",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22073v1",
+  "evidence": "AgentMerge operates in three stages.",
+  "gold_chunks": [
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 11,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 4,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r080",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21573v1",
+  "evidence": "Qwen-2.5-7B-Instruct as the backbone",
+  "gold_chunks": [
+   "text p13"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 9,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r081",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21785v1",
+  "evidence": "default λcal=0.3 configuration raises When accuracy",
+  "gold_chunks": [
+   "text p2",
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 39,
+  "bm25": 3,
+  "vector": 4,
+  "fused": 3,
+  "fused_bm25": 3,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r082",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21949v1",
+  "evidence": "texts covered 39% more of the vital source content",
+  "gold_chunks": [
+   "text p2",
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 3,
+  "vector": 1,
+  "fused": 5,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r083",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21574v1",
+  "evidence": "−11.5 points (English: −1.5)",
+  "gold_chunks": [
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r084",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22409v1",
+  "evidence": "repetition rate 0.114 →0.000",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r085",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21586v1",
+  "evidence": "the raw RAM network contains about 190k parameters",
+  "gold_chunks": [
+   "text p3",
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 11,
+  "fused": 4,
+  "fused_bm25": 6,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r086",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21797v1",
+  "evidence": "22.4% recall",
+  "gold_chunks": [
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r087",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21487v1",
+  "evidence": "six mathematics, coding, and instruction-following benchmarks and eight models",
+  "gold_chunks": [
+   "text p2",
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 110,
+  "bm25": 4,
+  "vector": 2,
+  "fused": 11,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r088",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22002v1",
+  "evidence": "subagent-as-tool design, in which the Executor",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 12,
+  "bm25": 12,
+  "vector": 6,
+  "fused": 3,
+  "fused_bm25": 7,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r089",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22262v1",
+  "evidence": "𝑂(|X|𝐾) work/step, 𝑂(log𝐾) depth",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 9,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r090",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21567v1",
+  "evidence": "⌈(1 −α)(n+1)⌉-th order statistic as the interval threshold",
+  "gold_chunks": [
+   "text p5",
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 3,
+  "vector": 2,
+  "fused": 2,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r091",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22270v1",
+  "evidence": "Gemma performs best on average",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 4,
+  "vector": 15,
+  "fused": 4,
+  "fused_bm25": 6,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r092",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21567v1",
+  "evidence": "higher energy savings (16.0–21.7%)",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 3,
+  "fused": 3,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r093",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21529v1",
+  "evidence": "74.73, improving over CoT by 10.98 percentage points",
+  "gold_chunks": [
+   "text p4"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r094",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22550v1",
+  "evidence": "ACTA reaches 0.197, against 0.215 for TPE",
+  "gold_chunks": [
+   "text p11",
+   "text p11"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r095",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21776v1",
+  "evidence": "118 ms to a full submit and cancel",
+  "gold_chunks": [
+   "text p8",
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r096",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21487v1",
+  "evidence": "improves solve@8 over independent sampling by 3.3pp",
+  "gold_chunks": [
+   "text p1",
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 3,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r097",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21402v1",
+  "evidence": "Claude (Anthropic), accessed via Claude Code, to assist with drafting, editing, and revising the manuscript’s prose",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r098",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21875v1",
+  "evidence": "factor distributed timing into two inputs",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 201,
+  "bm25": 4,
+  "vector": 15,
+  "fused": 48,
+  "fused_bm25": 8,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r099",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22469v1",
+  "evidence": "FB13 and WN11 (Bordes et al., 2013)",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 18,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 4,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r100",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22457v1",
+  "evidence": "mean exact-match accuracy at reported conﬁdence of at least 90% is 39.9%",
+  "gold_chunks": [
+   "text p14"
+  ],
+  "grid_only": false,
+  "lexical": 8,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r101",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21970v1",
+  "evidence": "to 40.2% on Terminal-Bench 2.1",
+  "gold_chunks": [
+   "text p1",
+   "text p1",
+   "text p1",
+   "text p2",
+   "text p12"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 6,
+  "vector": 3,
+  "fused": 2,
+  "fused_bm25": 4,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r102",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21787v1",
+  "evidence": "visual encoder is CLIP’s ViT-L",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 56,
+  "bm25": 6,
+  "vector": 7,
+  "fused": 7,
+  "fused_bm25": 6,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r103",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21308v1",
+  "evidence": "ρKV = 5120/576 = 8.89×",
+  "gold_chunks": [
+   "text p3",
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r104",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22583v1",
+  "evidence": "support vector machines (SVMs) with TF-IDF",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r105",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21875v1",
+  "evidence": "decouples the local execution of communication kernels",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 2,
+  "vector": 2,
+  "fused": 2,
+  "fused_bm25": 2,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r106",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21360v1",
+  "evidence": "incidence rate ratio of 0.67",
+  "gold_chunks": [
+   "text p6",
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r107",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21562v1",
+  "evidence": "covering 11 languages, extended from the original Multi- Jail",
+  "gold_chunks": [
+   "text p4",
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r108",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21492v1",
+  "evidence": "all-MiniLM-L6-v2, the embedder our Mem0",
+  "gold_chunks": [
+   "text p5",
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r109",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22023v1",
+  "evidence": "G = (Vgrp ∪ Vrun, Emem ∪ Ecmp ∪ Escn )",
+  "gold_chunks": [
+   "text p10"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r110",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22550v1",
+  "evidence": "ω is the training seed",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 5,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r111",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22939v1",
+  "evidence": "eight prospective, concurrent, and retrospective metacognitive judgments",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 9,
+  "bm25": 3,
+  "vector": 6,
+  "fused": 5,
+  "fused_bm25": 3,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r112",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21905v1",
+  "evidence": "In Finance, for example, approval authority",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r113",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22457v1",
+  "evidence": "The seven core LLMs rank the 108 languages",
+  "gold_chunks": [
+   "text p29",
+   "text p29"
+  ],
+  "grid_only": false,
+  "lexical": 15,
+  "bm25": 8,
+  "vector": 16,
+  "fused": 10,
+  "fused_bm25": 10,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 11
+ },
+ {
+  "q": "r114",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21573v1",
+  "evidence": "hybrid reward-based GRPO",
+  "gold_chunks": [
+   "text p10",
+   "text p12",
+   "text p13",
+   "text p13"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 4,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r115",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21497v1",
+  "evidence": "total CVT size is independent of page size",
+  "gold_chunks": [
+   "text p11"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r116",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22688v1",
+  "evidence": "organize the GPU KV cache pool into page-aligned KV segments",
+  "gold_chunks": [
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r117",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21859v1",
+  "evidence": "0.12 seconds for Micro Intent Recognition",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r118",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22688v1",
+  "evidence": "Claude Opus 5.5 and Claude Fable 5.2",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 35,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r119",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21573v1",
+  "evidence": "Ω requires 𝑏≥0 and 𝜂≥0",
+  "gold_chunks": [
+   "text p9"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 13,
+  "fused": 3,
+  "fused_bm25": 2,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r120",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22728v1",
+  "evidence": "CPU Lite retains four evidence sources without GPU execution, achieving synthetic MRR 0.334",
+  "gold_chunks": [
+   "text p9"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r121",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22787v1",
+  "evidence": "used about 9.2 billion tokens of LLM inference",
+  "gold_chunks": [
+   "text p20"
+  ],
+  "grid_only": false,
+  "lexical": 14,
+  "bm25": 1,
+  "vector": 4,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r122",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21771v1",
+  "evidence": "a change adapted from real platform behavior, which raises no error",
+  "gold_chunks": [
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 7,
+  "bm25": 1,
+  "vector": 15,
+  "fused": 8,
+  "fused_bm25": 7,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 7
+ },
+ {
+  "q": "r123",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21533v1",
+  "evidence": "Llama-3-8B (65.21)",
+  "gold_chunks": [
+   "text p7",
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r124",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22550v1",
+  "evidence": "Collision avoidance is treated as a performance criterion",
+  "gold_chunks": [
+   "text p17"
+  ],
+  "grid_only": false,
+  "lexical": 13,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 4,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r125",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22939v1",
+  "evidence": "Llama-3.1-8B-IT at all three token positions",
+  "gold_chunks": [
+   "text p22"
+  ],
+  "grid_only": false,
+  "lexical": 7,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r126",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22457v1",
+  "evidence": "family accounting for 54.9% of this explained variance",
+  "gold_chunks": [
+   "text p16"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r127",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21785v1",
+  "evidence": "collapsed same-embedding TopK-SAE (86.2 Acc)",
+  "gold_chunks": [
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 20,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r128",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22073v1",
+  "evidence": "drops sharply in both once only a single agent remains",
+  "gold_chunks": [
+   "text p2"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 13,
+  "vector": 3,
+  "fused": 2,
+  "fused_bm25": 5,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r129",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22583v1",
+  "evidence": "Llama 3.1 (µ=15%)",
+  "gold_chunks": [
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r130",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22475v1",
+  "evidence": "the bilinear form of GLAD",
+  "gold_chunks": [
+   "text p5"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r131",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22550v1",
+  "evidence": "final finish time of 30.8 s",
+  "gold_chunks": [
+   "text p14"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r132",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22364v1",
+  "evidence": "We use greedy decoding (temperature 0)",
+  "gold_chunks": [
+   "text p3"
+  ],
+  "grid_only": false,
+  "lexical": 5,
+  "bm25": 2,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r133",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21572v1",
+  "evidence": "DeepSeek-R1 and its variants",
+  "gold_chunks": [
+   "text p1"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r134",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22023v1",
+  "evidence": "three successful capture classes all retain",
+  "gold_chunks": [
+   "text p7",
+   "text p7"
+  ],
+  "grid_only": false,
+  "lexical": 4,
+  "bm25": 33,
+  "vector": 10,
+  "fused": 4,
+  "fused_bm25": 15,
+  "rerank_bm25": 9,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r135",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21547v1",
+  "evidence": "LoRA update time (lower is better)",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 428,
+  "bm25": 2,
+  "vector": 438,
+  "fused": null,
+  "fused_bm25": 35,
+  "rerank_bm25": null,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": null
+ },
+ {
+  "q": "r136",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22959v1",
+  "evidence": "the no-agent configuration solves 29.7%",
+  "gold_chunks": [
+   "text p7",
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r137",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22423v1",
+  "evidence": "AlpacaEval drops from 96.25% at σ=0.01",
+  "gold_chunks": [
+   "text p8"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r138",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.21360v1",
+  "evidence": "team fixed effect αi, one intercept per team",
+  "gold_chunks": [
+   "text p6"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 3,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r139",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22271v1",
+  "evidence": "15–37 ms moving its KV from DRAM to HBM",
+  "gold_chunks": [
+   "text p10",
+   "text p11"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r140",
+  "category": "text",
+  "grade": null,
+  "doc": "arxiv:2612.22550v1",
+  "evidence": "63 training runs",
+  "gold_chunks": [
+   "text p11",
+   "figure p11"
+  ],
+  "grid_only": false,
+  "lexical": 9,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r141",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21497v1",
+  "evidence": "Gemma2 10.555 66.0 | 27.3",
+  "gold_chunks": [
+   "table p6"
+  ],
+  "grid_only": true,
+  "lexical": 27,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r142",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22039v1",
+  "evidence": "QwenKeep 2165.1  204.4 92.56",
+  "gold_chunks": [
+   "table p10"
+  ],
+  "grid_only": true,
+  "lexical": 8,
+  "bm25": 1,
+  "vector": 4,
+  "fused": 3,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r143",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22271v1",
+  "evidence": "Avg   0.6%   0.2%",
+  "gold_chunks": [
+   "table p10"
+  ],
+  "grid_only": true,
+  "lexical": 58,
+  "bm25": 2,
+  "vector": 2,
+  "fused": 6,
+  "fused_bm25": 2,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r144",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22157v1",
+  "evidence": "InternVL3.5-8B 24.7 20.1 4.6 74.8",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": true,
+  "lexical": 46,
+  "bm25": 1,
+  "vector": 72,
+  "fused": 13,
+  "fused_bm25": 10,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 5
+ },
+ {
+  "q": "r145",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22073v1",
+  "evidence": "AgentMerge 407K 470K 108K 328K",
+  "gold_chunks": [
+   "table p6"
+  ],
+  "grid_only": true,
+  "lexical": 7,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 8
+ },
+ {
+  "q": "r146",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22758v1",
+  "evidence": "10 10–12 10–12",
+  "gold_chunks": [
+   "table p16"
+  ],
+  "grid_only": true,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 6,
+  "fused": 2,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r147",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21949v1",
+  "evidence": "Trust 5.3 4 +0.95 p=.003",
+  "gold_chunks": [
+   "table p5"
+  ],
+  "grid_only": true,
+  "lexical": 40,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r148",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21562v1",
+  "evidence": "stv (Ours) 0.95 1.27",
+  "gold_chunks": [
+   "table p6"
+  ],
+  "grid_only": false,
+  "lexical": 38,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r149",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22468v1",
+  "evidence": "Full CASCADE 0.954 0.073 0.901 0.069",
+  "gold_chunks": [
+   "table p10"
+  ],
+  "grid_only": true,
+  "lexical": 22,
+  "bm25": 2,
+  "vector": 2,
+  "fused": 8,
+  "fused_bm25": 1,
+  "rerank_bm25": 3,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 15
+ },
+ {
+  "q": "r150",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21533v1",
+  "evidence": "+ K & V (SinkRound) 7.90 12.50",
+  "gold_chunks": [
+   "table p8"
+  ],
+  "grid_only": true,
+  "lexical": 94,
+  "bm25": 2,
+  "vector": 11,
+  "fused": 15,
+  "fused_bm25": 5,
+  "rerank_bm25": 4,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 16
+ },
+ {
+  "q": "r151",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21604v1",
+  "evidence": "87.83±1.44",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": true,
+  "lexical": 25,
+  "bm25": 2,
+  "vector": 4,
+  "fused": 2,
+  "fused_bm25": 2,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r152",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22728v1",
+  "evidence": "VKIS 5 459.7  Excellent",
+  "gold_chunks": [
+   "table p9"
+  ],
+  "grid_only": true,
+  "lexical": 41,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r153",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21360v1",
+  "evidence": "With same-quarter log count —0.360",
+  "gold_chunks": [
+   "table p6"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r154",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21787v1",
+  "evidence": "Ours 0.08 0.051 0.041",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": true,
+  "lexical": 81,
+  "bm25": 8,
+  "vector": 8,
+  "fused": 8,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r155",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22068v1",
+  "evidence": "Base cases  126 87",
+  "gold_chunks": [
+   "table p3"
+  ],
+  "grid_only": true,
+  "lexical": 16,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 5,
+  "fused_bm25": 2,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r156",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22542v1",
+  "evidence": "Human review effort per model 1–2 days About",
+  "gold_chunks": [
+   "table p11"
+  ],
+  "grid_only": true,
+  "lexical": 5,
+  "bm25": 2,
+  "vector": 18,
+  "fused": 3,
+  "fused_bm25": 5,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r157",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21497v1",
+  "evidence": "Traffic, drain cycles, and row locality",
+  "gold_chunks": [
+   "table p15"
+  ],
+  "grid_only": true,
+  "lexical": 204,
+  "bm25": 3,
+  "vector": 192,
+  "fused": 301,
+  "fused_bm25": 28,
+  "rerank_bm25": 5,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 5
+ },
+ {
+  "q": "r158",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22583v1",
+  "evidence": "0.40 0.51 0.09",
+  "gold_chunks": [
+   "table p4"
+  ],
+  "grid_only": true,
+  "lexical": 11,
+  "bm25": 1,
+  "vector": 6,
+  "fused": 6,
+  "fused_bm25": 2,
+  "rerank_bm25": 3,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r159",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21493v1",
+  "evidence": "RAcER-GREEDY 37.0+0.0 36.741.2",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": true,
+  "lexical": 19,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r160",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21574v1",
+  "evidence": "H5 predicts negative R−F",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": false,
+  "lexical": 14,
+  "bm25": 1,
+  "vector": 4,
+  "fused": 4,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r161",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21859v1",
+  "evidence": "HY3-Preview 88.7 85.2",
+  "gold_chunks": [
+   "table p8"
+  ],
+  "grid_only": true,
+  "lexical": 6,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r162",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22469v1",
+  "evidence": "0.30 97.0 1.00",
+  "gold_chunks": [
+   "table p10"
+  ],
+  "grid_only": true,
+  "lexical": 97,
+  "bm25": 3,
+  "vector": 3,
+  "fused": 12,
+  "fused_bm25": 2,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r163",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22758v1",
+  "evidence": "-7.5 (3.2)",
+  "gold_chunks": [
+   "table p15"
+  ],
+  "grid_only": true,
+  "lexical": 4,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r164",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22864v1",
+  "evidence": "Weights & system, instructions, Prompts, Affordances, Context window",
+  "gold_chunks": [
+   "text p5",
+   "table p6"
+  ],
+  "grid_only": false,
+  "lexical": 44,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 5,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r165",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21552v1",
+  "evidence": "Ours (3 scores) 81.61 82.17 74.55 78.72",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": true,
+  "lexical": 17,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r166",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21567v1",
+  "evidence": "57,717.1 +21.7 98.8 431.1",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": true,
+  "lexical": 12,
+  "bm25": 1,
+  "vector": 4,
+  "fused": 7,
+  "fused_bm25": 3,
+  "rerank_bm25": 6,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r167",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21785v1",
+  "evidence": "the 4195 benchmark training points",
+  "gold_chunks": [
+   "table p3"
+  ],
+  "grid_only": false,
+  "lexical": 19,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r168",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22714v1",
+  "evidence": "RoPE pair Model 64/FP8 58.08",
+  "gold_chunks": [
+   "table p7"
+  ],
+  "grid_only": true,
+  "lexical": 113,
+  "bm25": 1,
+  "vector": 6,
+  "fused": 19,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r169",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.21573v1",
+  "evidence": "HabitSim (full) 1.7571 2.7135 0.6085 0.7599",
+  "gold_chunks": [
+   "table p17"
+  ],
+  "grid_only": true,
+  "lexical": 18,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 4,
+  "fused_bm25": 1,
+  "rerank_bm25": 4,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 5
+ },
+ {
+  "q": "r170",
+  "category": "table",
+  "grade": null,
+  "doc": "arxiv:2612.22364v1",
+  "evidence": "Swahili 8.83 1.45 1.92 7.38 6.91",
+  "gold_chunks": [
+   "table p4"
+  ],
+  "grid_only": true,
+  "lexical": 10,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r171",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22806v1",
+  "evidence": "as low as 10−16",
+  "gold_chunks": [
+   "figure p8"
+  ],
+  "grid_only": false,
+  "lexical": 1,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r172",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21374v1",
+  "evidence": "displaying responses with PubMed identifiers",
+  "gold_chunks": [
+   "figure p4"
+  ],
+  "grid_only": false,
+  "lexical": 16,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 7,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r173",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22475v1",
+  "evidence": "five operators that each violate one property",
+  "gold_chunks": [
+   "figure p3"
+  ],
+  "grid_only": false,
+  "lexical": 111,
+  "bm25": 2,
+  "vector": 6,
+  "fused": 11,
+  "fused_bm25": 3,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r174",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21308v1",
+  "evidence": "8.89× measured on DeepSeek-V2-Lite",
+  "gold_chunks": [
+   "figure p6"
+  ],
+  "grid_only": false,
+  "lexical": 35,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 6,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r175",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22670v1",
+  "evidence": "1.27M output tokens and 57.5% Pass@1",
+  "gold_chunks": [
+   "figure p4"
+  ],
+  "grid_only": false,
+  "lexical": 6,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 6,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 5
+ },
+ {
+  "q": "r176",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22939v1",
+  "evidence": "assessment (“easy”) does not reflect what actually happens",
+  "gold_chunks": [
+   "figure p3"
+  ],
+  "grid_only": false,
+  "lexical": 17,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 4,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r177",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21593v1",
+  "evidence": "a solved entry counts if all its live calls",
+  "gold_chunks": [
+   "figure p9"
+  ],
+  "grid_only": false,
+  "lexical": 2,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r178",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21552v1",
+  "evidence": "Llama-3-8B-Instruct (left) and Qwen2.5-7B-",
+  "gold_chunks": [
+   "figure p6"
+  ],
+  "grid_only": false,
+  "lexical": 379,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 13,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r179",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21970v1",
+  "evidence": "Terminal-Bench 2.1 avg@5",
+  "gold_chunks": [
+   "figure p1",
+   "figure p10"
+  ],
+  "grid_only": false,
+  "lexical": 425,
+  "bm25": 10,
+  "vector": 13,
+  "fused": 44,
+  "fused_bm25": 12,
+  "rerank_bm25": 8,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r180",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22002v1",
+  "evidence": "main workflow document (PROTOCOL.md) and important guiding code templates",
+  "gold_chunks": [
+   "figure p11"
+  ],
+  "grid_only": false,
+  "lexical": 67,
+  "bm25": 2,
+  "vector": 3,
+  "fused": 20,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 8
+ },
+ {
+  "q": "r181",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22271v1",
+  "evidence": "prefill caches reach decode nodes by RDMA transfer",
+  "gold_chunks": [
+   "figure p5"
+  ],
+  "grid_only": false,
+  "lexical": 47,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 8,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r182",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21787v1",
+  "evidence": "two key components: Personalized Visual Representation Learning",
+  "gold_chunks": [
+   "figure p4"
+  ],
+  "grid_only": false,
+  "lexical": 9,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 4,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r183",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21710v1",
+  "evidence": "SPAS steers only a sparse set of selected",
+  "gold_chunks": [
+   "figure p1"
+  ],
+  "grid_only": false,
+  "lexical": 8,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r184",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21432v1",
+  "evidence": "progressive knowledge base and the LangData data agent",
+  "gold_chunks": [
+   "figure p3"
+  ],
+  "grid_only": false,
+  "lexical": 29,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 3,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r185",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21589v1",
+  "evidence": "98 ms at 90 req/s (W3)",
+  "gold_chunks": [
+   "figure p9"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 2,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r186",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22117v1",
+  "evidence": "because it does not feed its young with milk",
+  "gold_chunks": [
+   "figure p1"
+  ],
+  "grid_only": false,
+  "lexical": 305,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 17,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r187",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21876v1",
+  "evidence": "Entropy-guided dynamic-width tree construction",
+  "gold_chunks": [
+   "text p3",
+   "text p4",
+   "figure p4"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r188",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21511v1",
+  "evidence": "misleads the user into believing that the agent ranked all the documents",
+  "gold_chunks": [
+   "figure p2"
+  ],
+  "grid_only": false,
+  "lexical": 145,
+  "bm25": 1,
+  "vector": 3,
+  "fused": 16,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r189",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21514v1",
+  "evidence": "BBOB, CEC2020, CEC2022, and CEC2026",
+  "gold_chunks": [
+   "figure p2",
+   "figure p10"
+  ],
+  "grid_only": false,
+  "lexical": 102,
+  "bm25": 1,
+  "vector": 5,
+  "fused": 20,
+  "fused_bm25": 2,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r190",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21402v1",
+  "evidence": "Solid boxes form the submitted single-pass pipeline",
+  "gold_chunks": [
+   "figure p3"
+  ],
+  "grid_only": false,
+  "lexical": 301,
+  "bm25": 4,
+  "vector": 5,
+  "fused": 37,
+  "fused_bm25": 4,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 4
+ },
+ {
+  "q": "r191",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21492v1",
+  "evidence": "Uproot deletes the four dashed records, one per route.",
+  "gold_chunks": [
+   "figure p2"
+  ],
+  "grid_only": false,
+  "lexical": 17,
+  "bm25": 3,
+  "vector": 3,
+  "fused": 8,
+  "fused_bm25": 4,
+  "rerank_bm25": 2,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 3
+ },
+ {
+  "q": "r192",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21776v1",
+  "evidence": "credential proxy and Slurm-",
+  "gold_chunks": [
+   "figure p9"
+  ],
+  "grid_only": false,
+  "lexical": 656,
+  "bm25": 57,
+  "vector": 5,
+  "fused": 42,
+  "fused_bm25": 21,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 6
+ },
+ {
+  "q": "r193",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22959v1",
+  "evidence": "the harness pushes the drawer closed",
+  "gold_chunks": [
+   "figure p8"
+  ],
+  "grid_only": false,
+  "lexical": 3,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 1,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r194",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21529v1",
+  "evidence": "Fixed versus adaptive four-outcome balancing",
+  "gold_chunks": [
+   "figure p5"
+  ],
+  "grid_only": false,
+  "lexical": 1782,
+  "bm25": 141,
+  "vector": 29,
+  "fused": 70,
+  "fused_bm25": 27,
+  "rerank_bm25": 19,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 22
+ },
+ {
+  "q": "r195",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21567v1",
+  "evidence": "Power-performance asymmetry in memory-",
+  "gold_chunks": [
+   "figure p1"
+  ],
+  "grid_only": false,
+  "lexical": 601,
+  "bm25": 31,
+  "vector": 700,
+  "fused": null,
+  "fused_bm25": 90,
+  "rerank_bm25": null,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": null
+ },
+ {
+  "q": "r196",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21593v1",
+  "evidence": "Off-policy repair was evaluated on ALFWorld only.",
+  "gold_chunks": [
+   "figure p9"
+  ],
+  "grid_only": false,
+  "lexical": 40,
+  "bm25": 1,
+  "vector": 1811,
+  "fused": 85,
+  "fused_bm25": 28,
+  "rerank_bm25": 3,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r197",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21593v1",
+  "evidence": "220 failed initial plans of Plan-and-Patch",
+  "gold_chunks": [
+   "figure p3"
+  ],
+  "grid_only": false,
+  "lexical": 77,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 10,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r198",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.22475v1",
+  "evidence": "4,875 items of the primary group",
+  "gold_chunks": [
+   "figure p7"
+  ],
+  "grid_only": false,
+  "lexical": 174,
+  "bm25": 1,
+  "vector": 1,
+  "fused": 17,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 2
+ },
+ {
+  "q": "r199",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21787v1",
+  "evidence": "PerVRA achieves the best results",
+  "gold_chunks": [
+   "figure p2"
+  ],
+  "grid_only": false,
+  "lexical": 388,
+  "bm25": 3,
+  "vector": 1,
+  "fused": 21,
+  "fused_bm25": 1,
+  "rerank_bm25": 4,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ },
+ {
+  "q": "r200",
+  "category": "figure",
+  "grade": null,
+  "doc": "arxiv:2612.21735v1",
+  "evidence": "raises hit rate to 92.4%",
+  "gold_chunks": [
+   "figure p8"
+  ],
+  "grid_only": false,
+  "lexical": 31,
+  "bm25": 1,
+  "vector": 2,
+  "fused": 5,
+  "fused_bm25": 1,
+  "rerank_bm25": 1,
+  "rerank_bm25[BAAI/bge-reranker-base@256]": 1
+ }
+]

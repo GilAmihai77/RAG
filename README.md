@@ -32,10 +32,15 @@ Two things are not indexed: figures with no detected caption, and everything
 from a paper's acknowledgements or references onward, including any appendices
 that follow them.
 
-Retrieval is two-stage: pgvector cosine similarity and Postgres full-text
-search are fused with weighted Reciprocal Rank Fusion (`rag/retrieval/retriever.py`),
-then the fused candidates are reranked by a cross-encoder
-(`rag/retrieval/reranker.py`) before the top k are returned. On top of that,
+Retrieval is two-stage: pgvector cosine similarity and BM25 keyword ranking
+(`rag/retrieval/bm25.py`, an in-memory index over Postgres's English word
+stems) are fused with weighted Reciprocal Rank Fusion (`rag/retrieval/retriever.py`),
+then the fused candidates are reranked by a cross-encoder, `cross-encoder/ms-marco-MiniLM-L-6-v2`
+(`rag/retrieval/reranker.py`), before the top k are returned. BM25 replaced
+Postgres's `ts_rank_cd`, which weighs every word the same: on a 106-paper store
+common words such as "model" pushed answer passages out of the candidates.
+`eval/retrieval_recall.py` reports where each eval question's answer passage
+ranks at every stage. On top of that,
 `rag/generation.py` assembles the retrieved chunks (text, full tables as
 markdown plus their images, figure images) into a multimodal prompt and calls a
 vision-capable LLM for a full question -> answer turn. It also adds up
@@ -52,7 +57,7 @@ generation are exposed over HTTP by `rag/api.py` (`/query` for retrieval only,
 - `rag/embeddings/` -- swappable embedder: local sentence-transformers (e5-base-v2) or Bedrock Titan Multimodal
 - `rag/storage/` -- object store (PDFs/images) + Postgres/pgvector chunk store
 - `rag/pipeline/` -- ingestion orchestration (fetch -> parse -> caption -> embed -> upsert)
-- `rag/retrieval/` -- hybrid RRF query + cross-encoder reranking
+- `rag/retrieval/` -- vector + BM25 fused by RRF, then cross-encoder reranking
 - `rag/generation.py` -- final RAG stage: retrieved context + question -> LLM answer
 - `rag/agent.py` -- optional agentic mode: searches again for missing information before answering
 - `rag/api.py` -- FastAPI service (`/query`, `/ask`, `/figures/{chunk_id}`, `/health`)

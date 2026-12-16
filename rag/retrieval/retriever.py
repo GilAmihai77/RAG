@@ -1,11 +1,10 @@
-"""Hybrid retrieval: pgvector cosine ranking + Postgres full-text ranking,
+"""Hybrid retrieval: pgvector cosine ranking + BM25 ranking (rag.retrieval.bm25),
 fused with weighted Reciprocal Rank Fusion, then reranked by a cross-encoder.
 
-RRF works on ranks, not raw scores, so the unbounded ts_rank_cd scale and the
+RRF works on ranks, not raw scores, so the unbounded BM25 scale and the
 [0,1] cosine scale never mix (a raw weighted sum let the vector term dominate
-regardless of alpha). The full-text branch matches query terms with OR
-semantics (partial coverage qualifies, fuller coverage ranks higher) rather
-than plainto_tsquery's all-terms AND. The fused top rerank_candidates (default 30) then go
+regardless of alpha). BM25 scores any chunk holding a query term, weighting
+rare terms far above common ones. The fused top rerank_candidates (default 30) then go
 through a cross-encoder that scores each (query, chunk_text) pair jointly --
 one batched forward pass -- and the top k by that score are returned.
 
@@ -23,6 +22,7 @@ from sqlalchemy import text
 
 from rag.config import get_settings
 from rag.embeddings import get_embedder
+from rag.retrieval.bm25 import bm25_search
 from rag.storage.db import get_session
 
 
@@ -60,59 +60,36 @@ def _vector_literal(vec: np.ndarray) -> str:
     return "[" + ",".join(f"{x:.8f}" for x in vec.tolist()) + "]"
 
 
-_HYBRID_SQL = text(
+_VECTOR_SQL = text(
     """
-    WITH or_query AS (
-        -- plainto_tsquery ANDs every term, which drops a chunk over one
-        -- missing word; re-join the lexemes with OR so partial coverage still
-        -- matches, and let ts_rank_cd's cover-density scoring rank fuller,
-        -- tighter coverage higher. An empty tsquery (all stopwords) matches
-        -- nothing, same as before.
-        SELECT CASE WHEN raw.q = ''::tsquery THEN raw.q
-                    ELSE to_tsquery('english', replace(raw.q::text, ' & ', ' | '))
-               END AS tsq
-        FROM (SELECT plainto_tsquery('english', :query_text) AS q) raw
-    ),
-    vector_ranked AS (
-        SELECT chunk_id,
-               1 - (embedding <=> (:query_embedding)::vector) AS vector_score,
-               ROW_NUMBER() OVER (ORDER BY embedding <=> (:query_embedding)::vector) AS rank
-        FROM chunks
-        WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
-          AND ((:doc_ids)::text[] IS NULL OR doc_id = ANY((:doc_ids)::text[]))
-        ORDER BY embedding <=> (:query_embedding)::vector
-        LIMIT :candidate_k
-    ),
-    text_ranked AS (
-        SELECT chunk_id, text_score,
-               ROW_NUMBER() OVER (ORDER BY text_score DESC) AS rank
-        FROM (
-            SELECT chunk_id,
-                   ts_rank_cd(to_tsvector('english', text_for_embedding), or_query.tsq) AS text_score
-            FROM chunks, or_query
-            WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
-              AND ((:doc_ids)::text[] IS NULL OR doc_id = ANY((:doc_ids)::text[]))
-              AND to_tsvector('english', text_for_embedding) @@ or_query.tsq
-            ORDER BY text_score DESC
-            LIMIT :candidate_k
-        ) matches
-    )
-    SELECT c.chunk_id, c.doc_id, c.modality, c.page_number, c.section_title,
-           c.text_for_embedding, c.table_json, c.image_uri, c.caption,
-           d.title, d.doc_metadata->'authors' AS authors,
-           COALESCE(v.vector_score, 0) AS vector_score,
-           COALESCE(t.text_score, 0) AS text_score,
-           :alpha * COALESCE(1.0 / (:rrf_k + v.rank), 0)
-           + (1 - :alpha) * COALESCE(1.0 / (:rrf_k + t.rank), 0) AS combined_score
-    FROM chunks c
-    JOIN documents d ON d.doc_id = c.doc_id
-    LEFT JOIN vector_ranked v ON v.chunk_id = c.chunk_id
-    LEFT JOIN text_ranked t ON t.chunk_id = c.chunk_id
-    WHERE v.chunk_id IS NOT NULL OR t.chunk_id IS NOT NULL
-    ORDER BY combined_score DESC
-    LIMIT :k
+    SELECT chunk_id, 1 - (embedding <=> (:query_embedding)::vector) AS vector_score
+    FROM chunks
+    WHERE ((:modality)::text IS NULL OR modality = (:modality)::text)
+      AND ((:doc_ids)::text[] IS NULL OR doc_id = ANY((:doc_ids)::text[]))
+    ORDER BY embedding <=> (:query_embedding)::vector
+    LIMIT :candidate_k
     """
 )
+
+_ROWS_SQL = text(
+    """
+    SELECT c.chunk_id, c.doc_id, c.modality, c.page_number, c.section_title,
+           c.text_for_embedding, c.table_json, c.image_uri, c.caption,
+           d.title, d.doc_metadata->'authors' AS authors
+    FROM chunks c JOIN documents d ON d.doc_id = c.doc_id
+    WHERE c.chunk_id = ANY((:ids)::uuid[])
+    """
+)
+
+
+def fuse(vector_ids: list[str], text_ids: list[str], alpha: float, rrf_k: int) -> dict[str, float]:
+    """Weighted Reciprocal Rank Fusion of two best-first id lists."""
+    scores: dict[str, float] = {}
+    for rank, chunk_id in enumerate(vector_ids, start=1):
+        scores[chunk_id] = scores.get(chunk_id, 0.0) + alpha / (rrf_k + rank)
+    for rank, chunk_id in enumerate(text_ids, start=1):
+        scores[chunk_id] = scores.get(chunk_id, 0.0) + (1 - alpha) / (rrf_k + rank)
+    return scores
 
 
 def retrieve(
@@ -141,21 +118,36 @@ def retrieve(
     query_embedding = embedder.embed_text([query], is_query=True)[0]
 
     with get_session() as session:
-        rows = session.execute(
-            _HYBRID_SQL,
+        vector_hits = session.execute(
+            _VECTOR_SQL,
             {
                 "query_embedding": _vector_literal(query_embedding),
-                "query_text": query,
-                "alpha": alpha,
-                "rrf_k": settings.rrf_k,
                 "modality": modality,
                 "doc_ids": doc_ids,
                 "candidate_k": candidate_k,
-                "k": fetch_k,
             },
-        ).mappings().all()
+        ).all()
+    text_hits = bm25_search(query, candidate_k, modality, doc_ids)
 
-    chunks = [RetrievedChunk(**dict(row)) for row in rows]
+    vector_score = {str(chunk_id): float(score) for chunk_id, score in vector_hits}
+    text_score = dict(text_hits)
+    combined = fuse(list(vector_score), list(text_score), alpha, settings.rrf_k)
+    top_ids = sorted(combined, key=combined.get, reverse=True)[:fetch_k]
+    if not top_ids:
+        return []
+
+    with get_session() as session:
+        rows = {str(r["chunk_id"]): r for r in session.execute(_ROWS_SQL, {"ids": top_ids}).mappings()}
+    chunks = [
+        RetrievedChunk(
+            **{**rows[cid], "chunk_id": cid},
+            vector_score=vector_score.get(cid, 0.0),
+            text_score=text_score.get(cid, 0.0),
+            combined_score=combined[cid],
+        )
+        for cid in top_ids
+        if cid in rows
+    ]
 
     if rerank and chunks:
         from rag.retrieval.reranker import rerank_chunks  # lazy: keeps the model out of ingest-only processes
