@@ -13,7 +13,8 @@ the best gold rank:
   rerank   - cross-encoder rank within the fused top rerank_candidates (30);
              None when the gold chunk never reaches the cross-encoder
   rerank_bm25 - the same over the fused_bm25 pool
-  rerank[model] - the same with another cross-encoder (--reranker, repeatable)
+  rerank_bm25[model] - the fused_bm25 pool reranked by another cross-encoder
+             (--reranker, repeatable)
   context  - position of a gold chunk in what the LLM sees (retrieve_context)
 
 A gold chunk whose evidence sits only in a table grid is flagged grid_only:
@@ -157,6 +158,7 @@ def main():
 
     extra = {spec: load(spec) for spec in args.reranker}
     seconds = {spec: 0.0 for spec in ["default", *extra]}
+    calls = dict.fromkeys(seconds, 0)
     bm25 = _Bm25()
     with get_session() as s:
         n_chunks = s.execute(text("select count(*) from chunks")).scalar()
@@ -188,6 +190,7 @@ def main():
             started = time.time()
             scores = model.predict([(q["question"], by_id[c]["text_for_embedding"]) for c in pool])
             seconds[key] += time.time() - started
+            calls[key] += 1
             ce = dict(zip(pool, map(float, scores)))
             return {cid: i + 1 for i, cid in enumerate(sorted(pool, key=ce.get, reverse=True))}
 
@@ -195,8 +198,6 @@ def main():
         rerank_bm = rerank_pool(reranker, fused_bm, "default")
         extra_ranks = {}
         for name, model in extra.items():
-            if not args.bm25_only:
-                extra_ranks[f"rerank[{name}]"] = rerank_pool(model, fused, name)
             extra_ranks[f"rerank_bm25[{name}]"] = rerank_pool(model, fused_bm, name)
 
         # the retriever returns string ids; rows here carry the driver's UUIDs
@@ -256,9 +257,8 @@ def main():
         print(f"{stage:40} " + " ".join(f"{c}={sum(1 for r in out if r['category'] == c and r[stage] and r[stage] <= K)}" for c in categories))
     if not args.no_context:
         print(f"context: gold shown to LLM {sum(1 for r in out if r['context'])}/{n}")
-    calls = (1 if args.bm25_only else 2) * len({r["q"] for r in out})  # pools reranked per question
     for key, total in seconds.items():
-        print(f"rerank seconds per 30 candidates [{key}]: {total / calls:.1f}")
+        print(f"rerank seconds per 30 candidates [{key}]: {total / max(calls[key], 1):.1f}")
 
 
 if __name__ == "__main__":

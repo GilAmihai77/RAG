@@ -1,0 +1,3939 @@
+[
+ {
+  "id": "r001",
+  "category": "text",
+  "question": "How does the tokenization efficiency of Llama 3 compare between Bangla and English on a multilingual benchmark, in terms of tokens required per word, and what impact does this have on model usage costs and context length?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21574v1",
+    "chunk_id": "cdd9d0f8-b05a-42e9-8e50-7f6faa95843d",
+    "page": 1,
+    "evidence": "8.14 tokens per Bangla word but 1.24 per English word"
+   }
+  ],
+  "original_question": "How many tokens per word does the Llama 3 tokenizer require for Bangla compared to English on FLORES-200?",
+  "shared_rare": [
+   "bangla"
+  ],
+  "original_shared_rare": [
+   "-200",
+   "bangla",
+   "flore"
+  ]
+ },
+ {
+  "id": "r002",
+  "category": "text",
+  "question": "How much code was needed to adapt a model inference system from one version to another while preserving core functionality and supporting dynamic adapter layers?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21589v1",
+    "chunk_id": "0d7e1556-a557-4db5-8201-e50f327e9750",
+    "page": 8,
+    "evidence": "required under 150 lines of glue"
+   }
+  ],
+  "original_question": "How many lines of glue code were needed to migrate NNceptor from vLLM’s V1 runner to Model Runner V2?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "glue",
+   "migrat",
+   "nnceptor",
+   "runner",
+   "v1"
+  ]
+ },
+ {
+  "id": "r003",
+  "category": "text",
+  "question": "What dataset is released to support reproducibility in detecting authorship of large language models from compiled Go binaries?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22549v1",
+    "chunk_id": "ed53d501-8532-4e13-9b54-3058400e80a5",
+    "page": 2,
+    "evidence": "We release the LLM- GoAsm dataset"
+   }
+  ],
+  "original_question": "What dataset is released to support reproducibility in LLM authorship detection from Go binaries?",
+  "shared_rare": [
+   "authorship"
+  ],
+  "original_shared_rare": [
+   "authorship"
+  ]
+ },
+ {
+  "id": "r004",
+  "category": "text",
+  "question": "Can machine learning models reliably identify which large language model generated Go source code or compiled binaries, and how well do authorship signals persist after compilation across different code representations?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22549v1",
+    "chunk_id": "3b625788-c18c-42c4-81e6-8010e7e2f70b",
+    "page": 1,
+    "evidence": "RQ1: Authorship Attribution. Can conventional machine learning and transformer-based classifiers reliably attribute LLM-generated Go source code and compiled binaries to their generating models? • RQ2: Fingerprint Persistence."
+   }
+  ],
+  "original_question": "What are the two research questions concerning LLM authorship in Go binaries?",
+  "shared_rare": [
+   "authorship"
+  ],
+  "original_shared_rare": [
+   "authorship"
+  ]
+ },
+ {
+  "id": "r005",
+  "category": "text",
+  "question": "In experiments where large language models are used as learning rules, what is the update horizon covered by the secondary controller compared to the primary one?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22787v1",
+    "chunk_id": "bf685e6b-63f7-45ba-a06d-61f83de2b2d7",
+    "page": 19,
+    "evidence": "second controller covers 500 updates"
+   }
+  ],
+  "original_question": "What is the horizon of updates covered by the second controller in the LLM Inference as a Learning Rule experiments?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r006",
+  "category": "text",
+  "question": "What is the typical range of metacognitive sensitivity for large language models like Qwen3, Gemma-3, and Llama-3.1 in multi-turn conversational settings, based on how well their self-assessments align with actual behavior?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22939v1",
+    "chunk_id": "acc9eee2-f452-4f41-ab77-8102eb8556e9",
+    "page": 14,
+    "evidence": "γ falling below 0.3 for most"
+   }
+  ],
+  "original_question": "What is the typical range of metacognitive sensitivity (γ) for Qwen3-8B, Gemma-3-12B-IT, and Llama-3.1-8B-IT in multi-turn settings?",
+  "shared_rare": [
+   "self-assess"
+  ],
+  "original_shared_rare": [
+   "-12",
+   "b-it"
+  ]
+ },
+ {
+  "id": "r007",
+  "category": "text",
+  "question": "What is the parameter count of a large-scale optimizer model that jointly models population dynamics and individual search trajectories, trained with reinforcement learning and pre-training across diverse optimization landscapes?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21514v1",
+    "chunk_id": "e2c0ee1a-9e0c-4c14-8d2b-e5ae8a91f430",
+    "page": 11,
+    "evidence": "a 0.5B-parameter black-box optimizer"
+   }
+  ],
+  "original_question": "What is the parameter count of the Optimization Foundation Model (OFM)?",
+  "shared_rare": [
+   "landscap"
+  ],
+  "original_shared_rare": [
+   "ofm"
+  ]
+ },
+ {
+  "id": "r008",
+  "category": "text",
+  "question": "What is the final accuracy achieved by a full system combining world knowledge verification, reliability scaling, and selective routing on a knowledge graph dataset with 20% injected noise?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22469v1",
+    "chunk_id": "961a66bf-a6b8-4a94-8d4e-ce2d9f046319",
+    "page": 10,
+    "evidence": "The full QuERA configuration reaches 90.7%"
+   }
+  ],
+  "original_question": "What is the final accuracy achieved by the full QuERA configuration on the FB13 dataset?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "fb13",
+   "quera"
+  ]
+ },
+ {
+  "id": "r009",
+  "category": "text",
+  "question": "What range of power limits was tested for the decoding component in a system designed to study latency and energy trade-offs under high load?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21567v1",
+    "chunk_id": "b81b0a39-6f7b-44b0-88c6-2ef04bd74923",
+    "page": 1,
+    "evidence": "sweeping the decode instance’s power cap from 400W to 180W"
+   }
+  ],
+  "original_question": "What power cap range was tested for the decode instance in ConServe to observe latency and energy trade-offs?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r010",
+  "category": "text",
+  "question": "Which product search evaluation dataset uses graded relevance labels to differentiate between exact matches, substitute items, complementary items, and irrelevant items?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22527v1",
+    "chunk_id": "0e48b960-8f75-4283-a626-bf9bde863749",
+    "page": 2,
+    "evidence": "ESCI therefore explicitly model graded relevance"
+   }
+  ],
+  "original_question": "Which benchmark explicitly models graded relevance by distinguishing exact matches, substitutes, complements, and irrelevant products in product search?",
+  "shared_rare": [
+   "substitut"
+  ],
+  "original_shared_rare": [
+   "complement",
+   "substitut"
+  ]
+ },
+ {
+  "id": "r011",
+  "category": "text",
+  "question": "What is a limitation of using posterior sampling for exploration in reinforcement learning when applied to complex model classes that are hard to sample from?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21493v1",
+    "chunk_id": "7b920360-1cb6-434f-8f0c-973ada26e7cd",
+    "page": 2,
+    "evidence": "presumes that the posterior can be sampled tractably"
+   }
+  ],
+  "original_question": "What is a limitation of Thompson sampling in RACER when applied to expressive model classes?",
+  "shared_rare": [
+   "posterior"
+  ],
+  "original_shared_rare": [
+   "thompson"
+  ]
+ },
+ {
+  "id": "r012",
+  "category": "text",
+  "question": "What sparsity level minimizes adversarial success rate in a sparse autoencoder-based cross-lingual voting system, and what value is used as the default setting?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21562v1",
+    "chunk_id": "a30d9c5d-50e8-44d6-a161-a142b24e9b60",
+    "page": 6,
+    "evidence": "MultiJail ASR minimized at K=128 (0.84%)"
+   }
+  ],
+  "original_question": "What sparsity level K minimizes MultiJail ASR in SAEVoting, and what value is adopted as default?",
+  "shared_rare": [
+   "sparsiti"
+  ],
+  "original_shared_rare": [
+   "asr",
+   "multijail",
+   "sparsiti"
+  ]
+ },
+ {
+  "id": "r013",
+  "category": "text",
+  "question": "What is the improvement in noise detection F1 score achieved by a method that combines uncertainty signals from multiple reasoning chains, structural plausibility, and calibrated confidence over a baseline LLM similarity detector on knowledge graph benchmarks under injected noise?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22468v1",
+    "chunk_id": "2c72a0e9-87eb-4c04-addd-d5a5fc2d1d98",
+    "page": 1,
+    "evidence": "improves noise-detection F1 over the strongest prior LLM-based detector"
+   }
+  ],
+  "original_question": "What is the improvement in noise-detection F1 that CASCADE achieves over LLM sim on WN18RR and FB15k-237 under injected noise?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "-237",
+   "cascad",
+   "fb15k",
+   "noise-detect",
+   "wn18rr"
+  ]
+ },
+ {
+  "id": "r014",
+  "category": "text",
+  "question": "What is the default utilization threshold for GPU memory in a system that triggers a full compaction when free segments are exhausted and memory is mostly allocated?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22688v1",
+    "chunk_id": "936c7e5c-c589-484a-8c25-3969a44c4eb4",
+    "page": 6,
+    "evidence": "utilization is below a threshold (95% by default)"
+   }
+  ],
+  "original_question": "What is the default threshold for GPU KV pool utilization in CODA that triggers stop-the-world compaction?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "stop-the-world"
+  ]
+ },
+ {
+  "id": "r015",
+  "category": "text",
+  "question": "In decision-making with a signal, how is the value of information defined as the difference between expected utility before and after observing the signal?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21516v1",
+    "chunk_id": "f0c15284-1510-46f6-869d-15bb235721af",
+    "page": 2,
+    "evidence": "value of information of w (Howard, 1966)."
+   }
+  ],
+  "original_question": "What does the value of information represent in the context of decision-making with a signal w?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r016",
+  "category": "text",
+  "question": "What are the two basic sampling methods used in test-time scaling for generating solution trajectories in reasoning tasks with large language models?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21487v1",
+    "chunk_id": "a4c38f10-fe13-41d2-951d-7dd67af9e47f",
+    "page": 1,
+    "evidence": "Rollout generation largely relies on two primitives."
+   }
+  ],
+  "original_question": "What are the two primitives that rollout generation largely relies on in test-time scaling?",
+  "shared_rare": [
+   "test-tim"
+  ],
+  "original_shared_rare": [
+   "primit",
+   "test-tim"
+  ]
+ },
+ {
+  "id": "r017",
+  "category": "text",
+  "question": "What is the impact on graph similarity when filtering out terms not present in a trusted input vocabulary during ontology learning with large language models?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21402v1",
+    "chunk_id": "08cada41-bfeb-402e-b4de-d1b42a180e60",
+    "page": 7,
+    "evidence": "+0.1008 graph similarity"
+   }
+  ],
+  "original_question": "What is the effect on graph similarity when applying the unknown-term filter in the LLM-based Ontology Learning task?",
+  "shared_rare": [
+   "ontolog"
+  ],
+  "original_shared_rare": [
+   "ontolog",
+   "unknown",
+   "unknown-term"
+  ]
+ },
+ {
+  "id": "r018",
+  "category": "text",
+  "question": "Do models show lower generation-time confidence for claims they later retract compared to those they maintain, and is this measured via token log-probability or entropy in reasoning traces?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22117v1",
+    "chunk_id": "db476ce2-1046-4b36-9d20-868c1863a678",
+    "page": 6,
+    "evidence": "mean token log-probability of the sentence"
+   }
+  ],
+  "original_question": "What metric was used to assess whether broken commitments correlate with lower generation-time confidence in the examined models?",
+  "shared_rare": [
+   "generation-tim",
+   "log-prob"
+  ],
+  "original_shared_rare": [
+   "broken",
+   "generation-tim"
+  ]
+ },
+ {
+  "id": "r019",
+  "category": "text",
+  "question": "How is a binary label for metacognitive alignment determined by comparing a model's self-assessment judgment with its actual performance outcome, using a threshold on the judgment scale?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22939v1",
+    "chunk_id": "2e4cbf04-e639-468d-a9ba-c8d590617f55",
+    "page": 11,
+    "evidence": "assign yMC t = 1 (aligned) when a high judgment coincides with a positive criterion outcome"
+   }
+  ],
+  "original_question": "How is the binary metacognitive alignment label yMC t determined in the Metacognitive Alignment method?",
+  "shared_rare": [
+   "self-assess"
+  ],
+  "original_shared_rare": [
+   "ymc"
+  ]
+ },
+ {
+  "id": "r020",
+  "category": "text",
+  "question": "What is the term for internal model variations tied to identity that influence stereotypes or decisions in large language models, distinct from final output bias?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21552v1",
+    "chunk_id": "dadee2fd-9c72-4f15-9c8f-c79c6752c313",
+    "page": 1,
+    "evidence": "identity-conditioned internal variation that is relevant"
+   }
+  ],
+  "original_question": "What does Intrinsic Identity Bias refer to in the context of large language models?",
+  "shared_rare": [
+   "stereotyp"
+  ],
+  "original_shared_rare": [
+   "intrins"
+  ]
+ },
+ {
+  "id": "r021",
+  "category": "text",
+  "question": "What dataset and token window size are used for offline calibration across layers and key-value channels in a method that avoids per-layer retraining by reusing codebooks across tasks and context lengths?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22714v1",
+    "chunk_id": "a816e46d-ec0b-496e-95b7-996f8ad5f418",
+    "page": 3,
+    "evidence": "16 Wikitext-2 training windows of 2,048 tokens"
+   }
+  ],
+  "original_question": "What dataset and token window size does DEFECT use for offline calibration across layers and KV channels?",
+  "shared_rare": [
+   "codebook"
+  ],
+  "original_shared_rare": [
+   "defect"
+  ]
+ },
+ {
+  "id": "r022",
+  "category": "text",
+  "question": "What throughput improvement does a method that decouples request completion from durable storage achieve over a baseline inter-process communication approach for returning results in a distributed inference system at a batch size of 16?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21589v1",
+    "chunk_id": "e3829e0c-2051-457d-9da8-0f2e5e5c230d",
+    "page": 11,
+    "evidence": "35×–58× (async completion) and 28×–44×"
+   }
+  ],
+  "original_question": "What throughput improvement does bounded pinned staging achieve over vLLM-Lens’s worker-to-driver IPC return at B = 16?",
+  "shared_rare": [
+   "durabl"
+  ],
+  "original_shared_rare": [
+   "driver",
+   "ipc",
+   "len",
+   "vllm-len",
+   "worker",
+   "worker-to-driv"
+  ]
+ },
+ {
+  "id": "r023",
+  "category": "text",
+  "question": "What type of comparative method is used to analyze how large language models make decisions in clinical scenarios by evaluating relative similarity between patient cases?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21334v1",
+    "chunk_id": "065d3528-5d2b-4804-9b7d-e8c6d6335a5e",
+    "page": 2,
+    "evidence": "Triplet comparisons provide a modern instance"
+   }
+  ],
+  "original_question": "What type of comparison does the method use to probe LLM decisions in clinical settings?",
+  "shared_rare": [
+   "patient"
+  ],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r024",
+  "category": "text",
+  "question": "How well does a simulation method scale to many GPUs while being evaluated on a single GPU, in terms of accuracy and cost?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21875v1",
+    "chunk_id": "2cd50700-5917-4593-aa0c-2a5659266e94",
+    "page": 8,
+    "evidence": "scale up to 256 GPUs on one GPU"
+   }
+  ],
+  "original_question": "How many GPUs does ITERSIM scale up to on one GPU for evaluation?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "itersim"
+  ]
+ },
+ {
+  "id": "r025",
+  "category": "text",
+  "question": "What is the name of the intervention method that tests whether a fact is stored by modifying its value and checking for changes in output behavior in a system that tracks memory access?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21479v1",
+    "chunk_id": "c5ec9450-b3ec-446e-9856-02ced70cd505",
+    "page": 3,
+    "evidence": "Write: inspect whether some slot holds"
+   }
+  ],
+  "original_question": "What is the intervention called that checks if a fact is stored by altering its value and observing output changes in LEDGER?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r026",
+  "category": "text",
+  "question": "How many kinds of self-assessment judgments were elicited from large language models in multi-turn conversational settings to study their metacognitive awareness?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22939v1",
+    "chunk_id": "19be35aa-4408-444b-af05-dca004c6dc60",
+    "page": 1,
+    "evidence": "elicit eight types of metacognitive judgments"
+   }
+  ],
+  "original_question": "How many types of metacognitive judgments were elicited from LLMs in the study?",
+  "shared_rare": [
+   "self-assess"
+  ],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r027",
+  "category": "text",
+  "question": "What fraction of newly generated programs from a specific large language model were correctly classified by a text-based authorship detection model after the model's hosting provider was changed, despite the model name remaining the same?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22549v1",
+    "chunk_id": "6197b1b2-c8f4-4330-8c4e-1f6ed3e2022d",
+    "page": 1,
+    "evidence": "correctly identified only 1 out of 500"
+   }
+  ],
+  "original_question": "What percentage of new Qwen-generated programs were correctly identified by the five-class BERT classifier after OpenRouter switched hosting providers?",
+  "shared_rare": [
+   "authorship"
+  ],
+  "original_shared_rare": [
+   "bert",
+   "five-class",
+   "openrout",
+   "qwen-gener"
+  ]
+ },
+ {
+  "id": "r028",
+  "category": "text",
+  "question": "What is the rate of performance degradation for candidates trained on one domain but evaluated on another, when using a method that adapts training pairs to improve cross-domain generalization?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22409v1",
+    "chunk_id": "533a2b8b-3457-49f2-b788-55bb3c24d53c",
+    "page": 7,
+    "evidence": "0% degeneracy (looping fully migrated)"
+   }
+  ],
+  "original_question": "What is the degeneracy rate for B_new arm’s old-domain candidates in the calibration battery experiment?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "degeneraci",
+   "old-domain"
+  ]
+ },
+ {
+  "id": "r029",
+  "category": "text",
+  "question": "What is the diagnostic accuracy when using a sequential information acquisition approach with a gatekeeper mechanism adapted for ophthalmology, compared to static case presentations?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21321v1",
+    "chunk_id": "a15e104b-b78f-4d17-8a71-78c3962761b7",
+    "page": 17,
+    "evidence": "90.3% when models were required"
+   }
+  ],
+  "original_question": "What was the sequential diagnosis accuracy after adapting ophthalmic vignettes using an SDBench-based gatekeeper?",
+  "shared_rare": [
+   "gatekeep"
+  ],
+  "original_shared_rare": [
+   "gatekeep",
+   "ophthalm",
+   "sdbench",
+   "sdbench-bas",
+   "vignett"
+  ]
+ },
+ {
+  "id": "r030",
+  "category": "text",
+  "question": "What type of human-generated reference labels are used in place of synthetic or benchmark-based ground truth for evaluating AI safety mechanisms?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21585v1",
+    "chunk_id": "e7e7b02e-8d19-4bf9-965a-dc2cb7638873",
+    "page": 4,
+    "evidence": "approval decisions that humans made in production"
+   }
+  ],
+  "original_question": "What type of reference labels does the study use instead of benchmarks or simulated environments?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r031",
+  "category": "text",
+  "question": "What is the term for the fraction of items that none of the models in an ensemble can correctly answer, and how is it related to the overall accuracy of the best model and the ensemble's collective performance?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22896v1",
+    "chunk_id": "6d94824d-09b9-4fe6-bb80-04700921b655",
+    "page": 3,
+    "evidence": "Zero coverage is 1 −oracle: the fraction no member answers."
+   }
+  ],
+  "original_question": "What is the definition of zero coverage in the context of a pool of k models?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r032",
+  "category": "text",
+  "question": "In a finite-horizon episodic Markov decision process, what does the horizon parameter represent in the context of agent-environment interaction over multiple episodes?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21493v1",
+    "chunk_id": "11518e67-ac1d-4ea3-9a0b-407d9c8da70c",
+    "page": 2,
+    "evidence": "H ∈N is the horizon."
+   }
+  ],
+  "original_question": "What is the horizon parameter H in the MDP formulation used by RACER?",
+  "shared_rare": [
+   "finite-horizon",
+   "markov"
+  ],
+  "original_shared_rare": [
+   "mdp"
+  ]
+ },
+ {
+  "id": "r033",
+  "category": "text",
+  "question": "What pipeline is used to combine semantic evidence from multiple queries for annotating tables and columns, when evidence is distributed and requires separate interpretation per query before reconciliation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21432v1",
+    "chunk_id": "67b40cb3-4d6f-4b08-8e87-dbae6fcce613",
+    "page": 4,
+    "evidence": "Map-Reduce pipeline that first extracts local"
+   }
+  ],
+  "original_question": "What pipeline does Subtext use to reconcile semantic evidence across queries for table and column annotations?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "reconcil"
+  ]
+ },
+ {
+  "id": "r034",
+  "category": "text",
+  "question": "Which optimization algorithms were evaluated alongside gradient-based methods in experiments with a fixed budget of function evaluations, including coordinate-wise search strategies and Bayesian approaches?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22787v1",
+    "chunk_id": "ee00eecc-bf27-41e8-a1eb-c5564900a0f8",
+    "page": 8,
+    "evidence": "SPSA, NES, CMA-ES, local random search, BOBYQA"
+   }
+  ],
+  "original_question": "Which numerical optimizers were compared against Adam and L-BFGS in the experiments with 1,401 target evaluations?",
+  "shared_rare": [
+   "bayesian",
+   "gradient-bas"
+  ],
+  "original_shared_rare": [
+   "401",
+   "adam",
+   "bfgs",
+   "l-bfgs"
+  ]
+ },
+ {
+  "id": "r035",
+  "category": "text",
+  "question": "What scoring function measures deviations in planning behavior between alternative planning segments compared to a baseline in a system that evaluates preference satisfaction and task success?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22794v1",
+    "chunk_id": "917c704e-1211-467c-bb93-10844d03cd03",
+    "page": 7,
+    "evidence": "scoring function f over the applicable sub-plan Ps"
+   }
+  ],
+  "original_question": "What scoring function is used in PreferTripPlan to measure behavior deviation between sub-plans?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "sub-plan"
+  ]
+ },
+ {
+  "id": "r036",
+  "category": "text",
+  "question": "What formalism is used to model conditional dependencies in preference structures for AI planning tasks?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22794v1",
+    "chunk_id": "428bdd86-8864-4282-84bc-6845d6fc3c63",
+    "page": 3,
+    "evidence": "conditional dependence in CP-nets"
+   }
+  ],
+  "original_question": "What formalism captures conditional dependence in preferences for AI planning?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r037",
+  "category": "text",
+  "question": "What is the visibility range of correct answers in low-resource language items under a limited token budget, specifically for the initial language level?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21574v1",
+    "chunk_id": "0b1796a0-3499-4380-8d08-514fc367177b",
+    "page": 6,
+    "evidence": "0.19–0.31 of answerable Bangla items"
+   }
+  ],
+  "original_question": "What is the range of visibility for gold answers in Bangla items at L0 with a 512-token budget?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "512",
+   "bangla",
+   "l0"
+  ]
+ },
+ {
+  "id": "r038",
+  "category": "text",
+  "question": "What standard characteristics are used to define intentions in large language models, based on philosophical frameworks for intentionality, when analyzing their goal-directed behavior?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22864v1",
+    "chunk_id": "595598af-01b0-4060-b784-301ce11ae9c4",
+    "page": 3,
+    "evidence": "Directive Function: Intentions have the function"
+   }
+  ],
+  "original_question": "What canonical features does Williams use to fill in FI regarding LLM intentions, referencing Bratman 1987?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "1987",
+   "bratman",
+   "canon",
+   "fi",
+   "william"
+  ]
+ },
+ {
+  "id": "r039",
+  "category": "text",
+  "question": "Which method continues to generate auditory hallucinations triggered by visual cues, even after eliminating irrelevant visual features?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21914v1",
+    "chunk_id": "2c5b60cb-7ea3-49e8-9b4a-b4671345e4b4",
+    "page": 1,
+    "evidence": "it still retains the visually induced creaking sound"
+   }
+  ],
+  "original_question": "What method retains visually induced creaking sound despite removing unsupported visual attributes?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "creak",
+   "sound",
+   "unsupport"
+  ]
+ },
+ {
+  "id": "r040",
+  "category": "text",
+  "question": "What approach does a simulation framework use instead of detailed hardware modeling to evaluate GPU kernel performance, relying on actual GPU execution and network-level modeling for faster feedback?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21875v1",
+    "chunk_id": "d62a6021-08e3-41f0-9312-1e60dc26098c",
+    "page": 13,
+    "evidence": "executing kernels on a physical GPU"
+   }
+  ],
+  "original_question": "What does ITERSIM use instead of microarchitectural modeling for GPU kernel execution?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "itersim",
+   "microarchitectur"
+  ]
+ },
+ {
+  "id": "r041",
+  "category": "text",
+  "question": "What determines when memories are removed in a system that iteratively probes and verifies memory subsets for sufficiency, ensuring deletion only occurs when a route or value copy justifies it, while prioritizing recall in candidate selection?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21492v1",
+    "chunk_id": "3cae51db-a9f6-4f89-88f2-15575ec2fc60",
+    "page": 3,
+    "evidence": "a memory is deleted only when a discovered route"
+   }
+  ],
+  "original_question": "What governs the deletion of memories in Uproot's design?",
+  "shared_rare": [
+   "justifi"
+  ],
+  "original_shared_rare": [
+   "uproot"
+  ]
+ },
+ {
+  "id": "r042",
+  "category": "text",
+  "question": "Which optimization algorithms achieve better performance than large language model-based approaches on a challenging target function, and are these improvements statistically significant?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22787v1",
+    "chunk_id": "ebd83a2b-845a-4e6d-bd7f-a8ec45a496f2",
+    "page": 8,
+    "evidence": "BOBYQA and L-BFGS, with paired intervals that exclude zero"
+   }
+  ],
+  "original_question": "Which numerical methods outperform both LLM conditions on target B, and what is their statistical significance?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r043",
+  "category": "text",
+  "question": "In a user simulation model for recommendation systems, how does the coefficient for a positively weighted item category change when applying a regularization method that shrinks parameters toward zero?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21573v1",
+    "chunk_id": "c57c5206-e738-4210-8e2b-efea914d16f4",
+    "page": 18,
+    "evidence": "Car falls from 0.006 to 0.003"
+   }
+  ],
+  "original_question": "In HabitSim, what happens to the positive coefficient for the Car category under MMR?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "car",
+   "habitsim",
+   "mmr"
+  ]
+ },
+ {
+  "id": "r044",
+  "category": "text",
+  "question": "What approach selects informative example subsets for in-context learning with large language models without using model confidence scores?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21772v1",
+    "chunk_id": "0101fb6f-d6ed-4d96-858c-794cc82fc60a",
+    "page": 1,
+    "evidence": "EXPLORA, a static exemplar subset selection method"
+   }
+  ],
+  "original_question": "What method does the thesis propose for exemplar subset selection in in-context learning with LLMs that avoids using model confidence scores?",
+  "shared_rare": [
+   "in-context"
+  ],
+  "original_shared_rare": [
+   "exemplar",
+   "in-context",
+   "thesi"
+  ]
+ },
+ {
+  "id": "r045",
+  "category": "text",
+  "question": "In multi-turn interactions, is metacognitive self-assessment in large language models correlated with their task performance, and what statistical pattern was found for predictions of future performance accuracy?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22939v1",
+    "chunk_id": "d5dba86c-5bd7-4339-836f-ce9cb1308ef4",
+    "page": 16,
+    "evidence": "higher task accuracy does not necessarily lead"
+   }
+  ],
+  "original_question": "In multi-turn settings, is metacognitive monitoring in LLMs correlated with task accuracy, and what statistical trend was observed for prospective competence judgments?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "prospect"
+  ]
+ },
+ {
+  "id": "r046",
+  "category": "text",
+  "question": "How does a system manage request scheduling in a pipeline under heavy load to ensure timely processing without relying on resource scaling, using a metric that combines remaining time and estimated work?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21567v1",
+    "chunk_id": "86b85f4f-5883-4cc0-9b12-67fc7b031606",
+    "page": 4,
+    "evidence": "CLASP orders by laxity, the remaining deadline budget minus projected remaining service time"
+   }
+  ],
+  "original_question": "How does CLASP prioritize requests in its queueing system to handle overload?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "clasp",
+   "overload",
+   "priorit"
+  ]
+ },
+ {
+  "id": "r047",
+  "category": "text",
+  "question": "Which large language model used the least number of tokens when evaluated on a benchmark for diffusion MRI analysis agents?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22002v1",
+    "chunk_id": "4eb2b5e5-306a-4435-a218-e9df36686b86",
+    "page": 7,
+    "evidence": "GPT-5.4 required the fewest tokens"
+   }
+  ],
+  "original_question": "Which LLM used the fewest tokens in the dMRI-Agent benchmark?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "dmri",
+   "dmri-ag",
+   "fewest"
+  ]
+ },
+ {
+  "id": "r048",
+  "category": "text",
+  "question": "What improvement in code correctness did a small language model achieve by using its own evaluation capability after compiler validation in languages with limited training data?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22722v1",
+    "chunk_id": "76d300ed-b0c4-4f5e-a89d-1bebe9c9a466",
+    "page": 8,
+    "evidence": "gains 7 points from its own judgment"
+   }
+  ],
+  "original_question": "What performance gain did Qwen3.5-4B achieve through reranking using its own judgment after compiler check in rarest languages?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "qwen3.5-4b",
+   "rarest",
+   "rerank"
+  ]
+ },
+ {
+  "id": "r049",
+  "category": "text",
+  "question": "What property ensures that sequence length normalization is exact under a zero-reward-model generation method using an autoregressive reference model?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22262v1",
+    "chunk_id": "a077550f-733a-4d5d-a5a3-670f2653d497",
+    "page": 10,
+    "evidence": "Exact length normalization: ∑︁ 𝑦˜𝜋tok ref,𝜃(𝑦| 𝑥) = 1"
+   }
+  ],
+  "original_question": "What property does the autoregressive reference π_ref ensure under the zero-RM production mechanism regarding sequence length normalization?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "ref",
+   "rm",
+   "zero-rm"
+  ]
+ },
+ {
+  "id": "r050",
+  "category": "text",
+  "question": "What percentage range of raw graphs derived from resumes and job postings are not fully connected when no additional structural enhancements are applied?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22270v1",
+    "chunk_id": "652e0972-fc54-487d-8383-60d25db07a26",
+    "page": 6,
+    "evidence": "disconnected more often than not, ranging from around 20%"
+   }
+  ],
+  "original_question": "What percentage range of raw graphs from CVs and vacancies are disconnected without bridge triples?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "bridg",
+   "cvs",
+   "disconnect",
+   "vacanc"
+  ]
+ },
+ {
+  "id": "r051",
+  "category": "text",
+  "question": "How does a system manage synthetic data during RDMA receive operations to avoid affecting timing-critical paths?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21875v1",
+    "chunk_id": "8d45aa92-5b2f-4854-9cf8-b3be7617ddd2",
+    "page": 6,
+    "evidence": "warmup prepares synthetic payloads and a per-channel arrival schedule"
+   }
+  ],
+  "original_question": "How does IterSim handle synthetic payloads during RDMA receives?",
+  "shared_rare": [
+   "rdma"
+  ],
+  "original_shared_rare": [
+   "payload",
+   "rdma"
+  ]
+ },
+ {
+  "id": "r052",
+  "category": "text",
+  "question": "What fusion technique multiplies corresponding components of query, listing, and image embeddings to capture direct feature interactions in multimodal relevance modeling?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22527v1",
+    "chunk_id": "f6c69052-5fe8-46fa-8ffe-29eadb3ab5c6",
+    "page": 5,
+    "evidence": "Hadamard Fusion: Computes the element-wise product"
+   }
+  ],
+  "original_question": "What fusion method computes element-wise products between query, listing, and image embeddings in the Hadamard Fusion approach?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "element",
+   "element-wis",
+   "hadamard"
+  ]
+ },
+ {
+  "id": "r053",
+  "category": "text",
+  "question": "Why was C++ selected instead of another systems programming language for agent-based code generation, given considerations around developer familiarity and ability to identify problematic code patterns during review?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21776v1",
+    "chunk_id": "19369e1a-8ad2-417f-9c9b-ecc3e47b7650",
+    "page": 7,
+    "evidence": "we have experience in C++ and can thus spot risky patterns"
+   }
+  ],
+  "original_question": "Why was C++ chosen over Rust for agentic coding in Slurmtainer?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "rust"
+  ]
+ },
+ {
+  "id": "r054",
+  "category": "text",
+  "question": "How does a simulation framework handle multi-stage model parallel transfers involving intermediate relay devices and subsequent aggregation under network skew?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21875v1",
+    "chunk_id": "93abac28-0856-4c16-b783-18f402806bee",
+    "page": 6,
+    "evidence": "routes batches across RDMA to a relay GPU"
+   }
+  ],
+  "original_question": "How does IterSim handle two-hop MoE transfers in its simulation?",
+  "shared_rare": [
+   "relay"
+  ],
+  "original_shared_rare": [
+   "hop",
+   "two-hop"
+  ]
+ },
+ {
+  "id": "r055",
+  "category": "text",
+  "question": "How many large language models were assessed for their performance in transcribing speech across a wide range of languages, particularly focusing on differences in error rates by language resource level?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22457v1",
+    "chunk_id": "0a5c2ed6-b51f-4aea-8e10-9f64103e5a7e",
+    "page": 29,
+    "evidence": "The seven core LLMs rank the 108 languages"
+   }
+  ],
+  "original_question": "How many core LLMs were evaluated for transcription difficulty across 108 languages?",
+  "shared_rare": [
+   "speech"
+  ],
+  "original_shared_rare": [
+   "108"
+  ]
+ },
+ {
+  "id": "r056",
+  "category": "text",
+  "question": "How many natural language variations are included in the evaluation dataset for a hierarchical task network system, across three different phrasing styles per scenario?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21640v1",
+    "chunk_id": "502276c4-e605-4752-974e-16ac8371a58e",
+    "page": 4,
+    "evidence": "12,900 NL variants across three styles"
+   }
+  ],
+  "original_question": "How many natural language variants are included in the corpus used for evaluating VIC-HTN across three phrasing styles?",
+  "shared_rare": [
+   "phrase"
+  ],
+  "original_shared_rare": [
+   "corpus",
+   "htn",
+   "phrase",
+   "vic",
+   "vic-htn"
+  ]
+ },
+ {
+  "id": "r057",
+  "category": "text",
+  "question": "What approach is used to set a baseline for measuring how paraphrasing affects judgments in studies that modify evaluation rubrics?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22475v1",
+    "chunk_id": "fe744d4a-8903-4456-8ed9-8496c6732c73",
+    "page": 2,
+    "evidence": "take paraphrase as the zero point"
+   }
+  ],
+  "original_question": "What method do researchers use to establish a baseline for paraphrase effects in rubric perturbation studies?",
+  "shared_rare": [
+   "paraphras"
+  ],
+  "original_shared_rare": [
+   "paraphras"
+  ]
+ },
+ {
+  "id": "r058",
+  "category": "text",
+  "question": "What model size does the OLMo 3.1 system offer for its full post-training scaling path?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21459v1",
+    "chunk_id": "465e0491-0ff5-42f5-841e-4daeb5f988eb",
+    "page": 2,
+    "evidence": "OLMo 3.1 provides a second complete ladder at 32B"
+   }
+  ],
+  "original_question": "What model size does OLMo 3.1 provide for its post-training ladder?",
+  "shared_rare": [
+   "olmo"
+  ],
+  "original_shared_rare": [
+   "ladder",
+   "olmo"
+  ]
+ },
+ {
+  "id": "r059",
+  "category": "text",
+  "question": "What is the average level reached by a hybrid approach compared to a policy-only method in a procedurally generated card-based game environment?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21758v1",
+    "chunk_id": "32069548-25c9-427b-ab8c-9f411ec51ab6",
+    "page": 10,
+    "evidence": "from 9.80 for PFN-only to 15.90"
+   }
+  ],
+  "original_question": "What is the mean floor reached by the hybrid method compared to PFN-only in the Slay the Spire 2 benchmark?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "floor",
+   "pfn",
+   "pfn-on",
+   "slay",
+   "spire"
+  ]
+ },
+ {
+  "id": "r060",
+  "category": "text",
+  "question": "What method uses a probabilistic encoder to map sparse and noisy physical measurements into a latent space representing possible governing equations, while also quantifying uncertainty in the identified models?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22806v1",
+    "chunk_id": "57d476ca-920d-4649-8e51-bf491f00cfc5",
+    "page": 16,
+    "evidence": "probabilistic encoder, which returns a distribution"
+   }
+  ],
+  "original_question": "What mechanism does OLM use to handle sparse and noisy measurements when mapping them into Ot?",
+  "shared_rare": [
+   "probabilist"
+  ],
+  "original_shared_rare": [
+   "olm",
+   "ot"
+  ]
+ },
+ {
+  "id": "r061",
+  "category": "text",
+  "question": "What form can queries involving variables that are not directly observed take according to methods that synthesize queries dynamically?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22311v1",
+    "chunk_id": "7f8a4cf2-eb35-4761-977b-97a9a681ab96",
+    "page": 3,
+    "evidence": "expressed in Disjunctive Normal Form (DNF)"
+   }
+  ],
+  "original_question": "What form can queries with existential variables take according to the Dynamic Query Synthesizer method?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "existenti"
+  ]
+ },
+ {
+  "id": "r062",
+  "category": "text",
+  "question": "In a setup where large language models are used to generate parameter updates during inference, how many valid parameter changes led to a loss increase of more than tenfold across different training trajectories?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22787v1",
+    "chunk_id": "c228da14-ba19-42dc-bcf5-cea3d5c57af9",
+    "page": 13,
+    "evidence": "31 updates raise the loss more than tenfold"
+   }
+  ],
+  "original_question": "In the LLM Inference as a Learning Rule setup, how many valid updates caused more than tenfold loss increase across trajectories?",
+  "shared_rare": [
+   "tenfold"
+  ],
+  "original_shared_rare": [
+   "tenfold"
+  ]
+ },
+ {
+  "id": "r063",
+  "category": "text",
+  "question": "What is the accuracy penalty per additional token per word when text is split into more tokens, for Bangla and English, under fixed model and content conditions?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21574v1",
+    "chunk_id": "778689f2-adce-4aa7-b012-1e6631bfca75",
+    "page": 7,
+    "evidence": "about 3–7 points per extra token per word"
+   }
+  ],
+  "original_question": "What is the within-model cost in accuracy points per extra token per word for Bangla and English when text is fragmented?",
+  "shared_rare": [
+   "bangla"
+  ],
+  "original_shared_rare": [
+   "bangla",
+   "within-model"
+  ]
+ },
+ {
+  "id": "r064",
+  "category": "text",
+  "question": "What weight was chosen for combining predictions from a contextual model and a lexical classifier in a document authorship task, using grid search on a held-out validation set?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22549v1",
+    "chunk_id": "a792c623-1626-410d-8883-51410999404d",
+    "page": 7,
+    "evidence": "With the selected 𝑤= 0.35"
+   }
+  ],
+  "original_question": "What weight 𝑤 was selected for fusing predictions between CodeT5 and the term-frequency classifier in the assembly document example?",
+  "shared_rare": [
+   "lexic"
+  ],
+  "original_shared_rare": [
+   "codet5",
+   "term-frequ",
+   "𝑤"
+  ]
+ },
+ {
+  "id": "r065",
+  "category": "text",
+  "question": "What distinguishes social engineering attacks targeting AI agents in organizational settings, particularly in terms of the type of persuasive content used to manipulate their behavior?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21905v1",
+    "chunk_id": "44e90474-f160-418a-94d9-c1a839d11fa9",
+    "page": 4,
+    "evidence": "use of socially persuasive information"
+   }
+  ],
+  "original_question": "What is the defining analytical feature of agent-targeted social engineering attacks in organizational AI systems?",
+  "shared_rare": [
+   "organiz"
+  ],
+  "original_shared_rare": [
+   "agent-target",
+   "organiz"
+  ]
+ },
+ {
+  "id": "r066",
+  "category": "text",
+  "question": "What is the GSM8K accuracy for a 32B parameter model under standard preference optimization with default hyperparameter settings?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22262v1",
+    "chunk_id": "95abb3da-2555-459e-a3aa-d8e85e0eb7e1",
+    "page": 16,
+    "evidence": "93.3% 0.115 0.260 (0.115)"
+   }
+  ],
+  "original_question": "What is the GSM8K accuracy for Qwen2.5-32B under Standard DPO with θ=1?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "qwen2.5-32b"
+  ]
+ },
+ {
+  "id": "r067",
+  "category": "text",
+  "question": "What is a major drawback of defense methods that add safety prompts or modify token probabilities during generation in large language models?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22423v1",
+    "chunk_id": "a7548f96-ecd1-453a-b0f3-35a634545729",
+    "page": 1,
+    "evidence": "disrupt LLMs’ original inference paradigms"
+   }
+  ],
+  "original_question": "What is a key limitation of defense strategies like injecting safety instructions or altering token distributions in LLMs?",
+  "shared_rare": [
+   "defens"
+  ],
+  "original_shared_rare": [
+   "defens"
+  ]
+ },
+ {
+  "id": "r068",
+  "category": "text",
+  "question": "What end-to-end speedup does a KV-cache compression method achieve on a GPU workload compared to BF16, when it uses attention-aware precision allocation and fused decoding for long-context tasks?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22714v1",
+    "chunk_id": "738fcd5c-a27f-4ebc-82e4-65bee017dc37",
+    "page": 8,
+    "evidence": "delivers up to a 1.59× end-to-end speedup"
+   }
+  ],
+  "original_question": "What speedup does DEFECT achieve on the A800 workload compared to BF16?",
+  "shared_rare": [
+   "long-context"
+  ],
+  "original_shared_rare": [
+   "a800",
+   "defect"
+  ]
+ },
+ {
+  "id": "r069",
+  "category": "text",
+  "question": "How does performance on math problem-solving tasks change when a model is conditioned on increasing numbers of prior failed attempts, evaluated across multiple math competitions?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21487v1",
+    "chunk_id": "74ea6a85-a0fa-4380-bea9-ca6201428489",
+    "page": 8,
+    "evidence": "solve@8 increases monotonically with the amount"
+   }
+  ],
+  "original_question": "How does solve@8 performance change with more accumulated failures in FLEx when evaluated on AIME 2025, AIME 2026, and HMMT 2026?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "flex",
+   "hmmt"
+  ]
+ },
+ {
+  "id": "r070",
+  "category": "text",
+  "question": "In token pruning for autoregressive generation, what trade-off does a weighting parameter control between cumulative probability and token depth in the search tree?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21876v1",
+    "chunk_id": "0e8562b2-03b8-4f38-9af9-46eb7cb70a21",
+    "page": 4,
+    "evidence": "controls the trade-off between cumulative probability and depth"
+   }
+  ],
+  "original_question": "In WETAP, what trade-off does the parameter α control when computing the pruning score for tokens?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "wetap"
+  ]
+ },
+ {
+  "id": "r071",
+  "category": "text",
+  "question": "What traditional statistical techniques are commonly used in real-world applications to detect changes in data distributions or model performance over time?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22542v1",
+    "chunk_id": "47af8597-5f70-4404-987e-45b56580208c",
+    "page": 3,
+    "evidence": "Classical statistics such as the population stability index"
+   }
+  ],
+  "original_question": "What statistical methods are still standard in practice for detecting drift and dataset shift?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r072",
+  "category": "text",
+  "question": "What throughput degradation occurs in long-context LLM inference when context length increases significantly, due to KV cache growth and memory bottlenecks, and how does it affect batch size and token generation speed?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22688v1",
+    "chunk_id": "c49dbdbf-44bd-4001-be99-6ebaad5e411e",
+    "page": 1,
+    "evidence": "7.0×–16.4× drop in token generation throughput"
+   }
+  ],
+  "original_question": "What throughput drop does CODA aim to address when context length increases from 4K to 128K tokens?",
+  "shared_rare": [
+   "long-context"
+  ],
+  "original_shared_rare": [
+   "4k"
+  ]
+ },
+ {
+  "id": "r073",
+  "category": "text",
+  "question": "What percentage of total latency is attributed to the draft forward pass during the speculative decoding draft stage in a system that uses probability-depth joint pruning for token tree construction?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21876v1",
+    "chunk_id": "ef58cb6d-6b94-4176-b884-798a49c664bb",
+    "page": 7,
+    "evidence": "accounting for 82.41% of the total latency"
+   }
+  ],
+  "original_question": "What percentage of total latency does the draft forward pass account for in WETAP's draft stage per speculative decoding round?",
+  "shared_rare": [
+   "probability-depth"
+  ],
+  "original_shared_rare": [
+   "wetap"
+  ]
+ },
+ {
+  "id": "r074",
+  "category": "text",
+  "question": "What improvement in hallucination reduction score does a method using selective intervention and visual attention scoring achieve compared to the best baseline, in a visual captioning task?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22157v1",
+    "chunk_id": "9d30436c-629a-4ced-a4a1-c22f293cdf60",
+    "page": 2,
+    "evidence": "lowers CHAIRi from 24.0 to 21.2"
+   }
+  ],
+  "original_question": "What is the CHAIRi score improvement achieved by COHPB compared to the strongest baseline?",
+  "shared_rare": [
+   "caption"
+  ],
+  "original_shared_rare": [
+   "chairi",
+   "cohpb"
+  ]
+ },
+ {
+  "id": "r075",
+  "category": "text",
+  "question": "What computational bottleneck limits training throughput when scaling up model size in evolutionary or population-based optimization methods that integrate search history and parallel evaluation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21514v1",
+    "chunk_id": "73a45cc8-58d3-4185-b663-c155c1260c76",
+    "page": 2,
+    "evidence": "coordinate-level neural processing, such as dense"
+   }
+  ],
+  "original_question": "What computational constraint affects training throughput as model capacity grows in EvoTF and similar methods?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "evotf"
+  ]
+ },
+ {
+  "id": "r076",
+  "category": "text",
+  "question": "What is the maximum number of layers a vectorized neural network inference system can handle without running out of memory at a batch size of 256?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21589v1",
+    "chunk_id": "71a95590-ed05-4f4e-9658-7eee5dee7dfd",
+    "page": 10,
+    "evidence": "Up to all 32 layers at B = 256"
+   }
+  ],
+  "original_question": "What is the maximum number of layers for which vectorized NNceptor avoids OOM at batch size 256?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "nnceptor",
+   "oom"
+  ]
+ },
+ {
+  "id": "r077",
+  "category": "text",
+  "question": "How many scalar offsets are learned by a rounding-based quantization method for Llama-3-8B under grouped-query attention configuration?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21533v1",
+    "chunk_id": "d18559b7-1a53-40a8-abc1-20aa080dafb1",
+    "page": 6,
+    "evidence": "0.18M scalars (under 0.4 MB in FP16)"
+   }
+  ],
+  "original_question": "How many scalar offsets does SinkRound learn for Llama-3-8B under GQA configuration?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "gqa",
+   "sinkround"
+  ]
+ },
+ {
+  "id": "r078",
+  "category": "text",
+  "question": "How many problem-teacher pairs are chosen for training using a diversity-focused selection method based on behavioral and structural features?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21514v1",
+    "chunk_id": "a498930e-6340-40f3-93d8-14bc15810c80",
+    "page": 5,
+    "evidence": "select 50K pairs from the qualified pool"
+   }
+  ],
+  "original_question": "How many problem–teacher pairs are selected for the OFM corpus using greedy farthest-point selection?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "corpus",
+   "farthest",
+   "farthest-point"
+  ]
+ },
+ {
+  "id": "r079",
+  "category": "text",
+  "question": "What are the three phases of a method that combines multiple roles into one composite role by initializing merge probabilities, refining them over random topologies, and reducing token usage at runtime using output similarity?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22073v1",
+    "chunk_id": "b8d5636a-ef2d-41dc-a51c-7d1ae4b992d0",
+    "page": 3,
+    "evidence": "AgentMerge operates in three stages."
+   }
+  ],
+  "original_question": "What are the three stages of the AgentMerge method for merging roles?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "agentmerg"
+  ]
+ },
+ {
+  "id": "r080",
+  "category": "text",
+  "question": "What large language model serves as the base architecture for user simulation in a recommendation system that models user behavior over time, using parameter-efficient fine-tuning and offline reward modeling?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21573v1",
+    "chunk_id": "2ffa57cd-a13e-4908-8fb8-2a5a76b36fcd",
+    "page": 13,
+    "evidence": "Qwen-2.5-7B-Instruct as the backbone"
+   }
+  ],
+  "original_question": "What backbone model is used in HabitSim for user simulation?",
+  "shared_rare": [
+   "parameter-effici"
+  ],
+  "original_shared_rare": [
+   "habitsim"
+  ]
+ },
+ {
+  "id": "r081",
+  "category": "text",
+  "question": "What is the default value of the calibration weight parameter that boosts temporal prediction accuracy in a method using sparse code representations and auxiliary supervision, compared to baselines?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21785v1",
+    "chunk_id": "93ab5968-9dbf-478d-9cc5-dee7dfc8b455",
+    "page": 2,
+    "evidence": "default λcal=0.3 configuration raises When accuracy"
+   }
+  ],
+  "original_question": "What is the default λcal value used in the SIMPL method that improves When accuracy to 88.4%?",
+  "shared_rare": [
+   "auxiliari"
+  ],
+  "original_shared_rare": [
+   "88.4",
+   "λcal"
+  ]
+ },
+ {
+  "id": "r082",
+  "category": "text",
+  "question": "What percentage more of critical source material do texts generated by a content map-based writing assistant cover compared to alternative methods, without compromising usability or coherence?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21949v1",
+    "chunk_id": "f1344b1b-889f-49b0-9713-0038c61e984c",
+    "page": 2,
+    "evidence": "texts covered 39% more of the vital source content"
+   }
+  ],
+  "original_question": "What percentage more vital source content did texts produced with WRITRACE cover compared to alternatives?",
+  "shared_rare": [
+   "coher"
+  ],
+  "original_shared_rare": [
+   "vital",
+   "writrac"
+  ]
+ },
+ {
+  "id": "r083",
+  "category": "text",
+  "question": "What is the drop in exact match accuracy for Llama when processing Bangla text as token count increases by 10%?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21574v1",
+    "chunk_id": "1b1e5068-f551-4a69-8e9e-e0d3c65afabc",
+    "page": 5,
+    "evidence": "−11.5 points (English: −1.5)"
+   }
+  ],
+  "original_question": "What is the EM drop for Llama on Bangla when token count increases by 10%?",
+  "shared_rare": [
+   "bangla"
+  ],
+  "original_shared_rare": [
+   "bangla",
+   "em"
+  ]
+ },
+ {
+  "id": "r084",
+  "category": "text",
+  "question": "What was the repetition rate after applying preference-based fine-tuning using judge-generated labels on a small language model?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22409v1",
+    "chunk_id": "bf4939b7-990a-494b-8438-7c995f7daf49",
+    "page": 2,
+    "evidence": "repetition rate 0.114 →0.000"
+   }
+  ],
+  "original_question": "What was the repetition rate after using judge preference labels in DPO for a 0.6B model?",
+  "shared_rare": [
+   "repetit"
+  ],
+  "original_shared_rare": [
+   "repetit"
+  ]
+ },
+ {
+  "id": "r085",
+  "category": "text",
+  "question": "How many parameters are in the base neural network used for raw state input in a reinforcement learning system that maps internal representations to discrete action outputs, including any auxiliary heads for compatibility?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21586v1",
+    "chunk_id": "c8f1d29a-1bad-4850-852a-19262185eb36",
+    "page": 4,
+    "evidence": "the raw RAM network contains about 190k parameters"
+   }
+  ],
+  "original_question": "How many parameters does the raw RAM network in AstraForge have?",
+  "shared_rare": [
+   "compat"
+  ],
+  "original_shared_rare": [
+   "ram"
+  ]
+ },
+ {
+  "id": "r086",
+  "category": "text",
+  "question": "What is the recall rate when matching words from issue descriptions against a symbol table in code retrieval evaluation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21797v1",
+    "chunk_id": "21c48c63-c859-4ce4-94e1-f176cf4b3619",
+    "page": 5,
+    "evidence": "22.4% recall"
+   }
+  ],
+  "original_question": "What is the recall percentage when matching issue text words with the symbol table in the retrieval evaluation?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r087",
+  "category": "text",
+  "question": "How many benchmarks and models were used to evaluate a method that improves solution diversity and accuracy by leveraging prior failures in tasks like math, coding, and instruction following?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21487v1",
+    "chunk_id": "43013e09-4b00-4230-b912-175e7a1d701e",
+    "page": 2,
+    "evidence": "six mathematics, coding, and instruction-following benchmarks and eight models"
+   }
+  ],
+  "original_question": "How many benchmarks and models were used to evaluate FLEx's performance?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "flex"
+  ]
+ },
+ {
+  "id": "r088",
+  "category": "text",
+  "question": "How does a planning module assign specific processing tasks to an execution module in a hierarchical system, and what architectural principle supports their interaction through natural language rather than fixed interfaces?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22002v1",
+    "chunk_id": "e0f7d7f7-5dad-4c48-bf51-329b8105f0dc",
+    "page": 10,
+    "evidence": "subagent-as-tool design, in which the Executor"
+   }
+  ],
+  "original_question": "How does dMRI-Agent's Planner delegate tasks to the Executor, and what design principle enables this interaction?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "deleg"
+  ]
+ },
+ {
+  "id": "r089",
+  "category": "text",
+  "question": "What is the computational complexity per iteration for the dual optimization procedure in a GPU-accelerated frontier-based solver for constrained policy optimization?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22262v1",
+    "chunk_id": "ae176abe-6a00-4b1b-bf33-22732bdadac0",
+    "page": 10,
+    "evidence": "𝑂(|X|𝐾) work/step, 𝑂(log𝐾) depth"
+   }
+  ],
+  "original_question": "What is the computational complexity per step for the DualSolve procedure in the Unified Frontier Stack?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "dualsolv"
+  ]
+ },
+ {
+  "id": "r090",
+  "category": "text",
+  "question": "How is the threshold for a prediction interval determined in a conformal prediction method for request length forecasting, using a calibration set to ensure coverage guarantees?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21567v1",
+    "chunk_id": "cbf34e79-537d-4ac1-b7e2-6e3cde51c6b8",
+    "page": 5,
+    "evidence": "⌈(1 −α)(n+1)⌉-th order statistic as the interval threshold"
+   }
+  ],
+  "original_question": "In ConServe, how is the conformal interval threshold determined for request length prediction?",
+  "shared_rare": [
+   "conform"
+  ],
+  "original_shared_rare": [
+   "conform"
+  ]
+ },
+ {
+  "id": "r091",
+  "category": "text",
+  "question": "Which large language model achieved the best average performance in job recommendation tasks across different prompt formats?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22270v1",
+    "chunk_id": "330a273a-df77-4330-8251-16422da7cfc6",
+    "page": 7,
+    "evidence": "Gemma performs best on average"
+   }
+  ],
+  "original_question": "Which model performed best on average in the evaluation of job recommendation performance?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r092",
+  "category": "text",
+  "question": "What is the percentage of energy savings achieved by a system that prioritizes urgent requests and dynamically adjusts power on A100/A800 GPUs?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21567v1",
+    "chunk_id": "08658422-530c-4d95-b7c2-238f28941570",
+    "page": 6,
+    "evidence": "higher energy savings (16.0–21.7%)"
+   }
+  ],
+  "original_question": "What is the energy savings percentage achieved by ConServe on A100/A800 GPUs?",
+  "shared_rare": [
+   "a100/a800"
+  ],
+  "original_shared_rare": [
+   "a100/a800"
+  ]
+ },
+ {
+  "id": "r093",
+  "category": "text",
+  "question": "What is the average pass rate of a method that uses adaptive verification and repair with GPT-5.4-mini, and how does it compare to chain-of-thought prompting?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21529v1",
+    "chunk_id": "62571810-1dfa-4789-83d0-668d1ae02971",
+    "page": 4,
+    "evidence": "74.73, improving over CoT by 10.98 percentage points"
+   }
+  ],
+  "original_question": "What is SteerNavy's average pass rate with GPT-5.4-mini, and how does it compare to CoT?",
+  "shared_rare": [
+   "-5.4"
+  ],
+  "original_shared_rare": [
+   "-5.4",
+   "cot",
+   "steernavi"
+  ]
+ },
+ {
+  "id": "r094",
+  "category": "text",
+  "question": "What is the performance comparison of a Bayesian optimization method with adaptive candidate selection against tree-structured Parzen estimator and random search on a three-seed averaged cost metric, and how does it fare on single-seed evaluation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22550v1",
+    "chunk_id": "4eb1cb92-e35d-4f60-aefa-e6c696568460",
+    "page": 11,
+    "evidence": "ACTA reaches 0.197, against 0.215 for TPE"
+   }
+  ],
+  "original_question": "What is the three-seed design cost score for ACTA compared to TPE and random search?",
+  "shared_rare": [
+   "three-se"
+  ],
+  "original_shared_rare": [
+   "acta",
+   "three-se",
+   "tpe"
+  ]
+ },
+ {
+  "id": "r095",
+  "category": "text",
+  "question": "What is the measured performance overhead in milliseconds for submitting and terminating a job in a containerized batch scheduling environment on a cluster login node?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21776v1",
+    "chunk_id": "bb04324e-2928-47f8-b622-66059b20273b",
+    "page": 8,
+    "evidence": "118 ms to a full submit and cancel"
+   }
+  ],
+  "original_question": "What is the measured overhead in milliseconds added by the shim to a full submit and cancel operation in Slurmtainer?",
+  "shared_rare": [
+   "container",
+   "login"
+  ],
+  "original_shared_rare": [
+   "cancel",
+   "shim"
+  ]
+ },
+ {
+  "id": "r096",
+  "category": "text",
+  "question": "How much does a training-free method that converts failed attempts into token-level guidance improve solve@8 over independent sampling across multiple models and benchmarks?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21487v1",
+    "chunk_id": "96f7999a-8214-4bb8-83fd-a25978980011",
+    "page": 2,
+    "evidence": "improves solve@8 over independent sampling by 3.3pp"
+   }
+  ],
+  "original_question": "By how many percentage points does FLEx improve solve@8 over independent sampling across eight models and six benchmarks?",
+  "shared_rare": [
+   "token-level"
+  ],
+  "original_shared_rare": [
+   "flex"
+  ]
+ },
+ {
+  "id": "r097",
+  "category": "text",
+  "question": "Which generative AI tools were used to help draft and edit the manuscript, and which models studied in the paper were explicitly excluded from this disclosure?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21402v1",
+    "chunk_id": "cc68dc18-89f5-4f7e-a3a2-b32f2e476ae3",
+    "page": 10,
+    "evidence": "Claude (Anthropic), accessed via Claude Code, to assist with drafting, editing, and revising the manuscript’s prose"
+   }
+  ],
+  "original_question": "Which generative AI tools were used to assist with drafting and editing the manuscript, and which were excluded from the declaration?",
+  "shared_rare": [
+   "manuscript"
+  ],
+  "original_shared_rare": [
+   "manuscript"
+  ]
+ },
+ {
+  "id": "r098",
+  "category": "text",
+  "question": "What two inputs are used to model distributed timing in agent training simulations for systems where synchronization and compute latency can be adjusted without affecting network measurements?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21875v1",
+    "chunk_id": "daf24554-8022-411d-aa2a-5d93f6d27b6f",
+    "page": 6,
+    "evidence": "factor distributed timing into two inputs"
+   }
+  ],
+  "original_question": "In IterSim, what two inputs are used to factor distributed timing for agent training simulations?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r099",
+  "category": "text",
+  "question": "What standard datasets are commonly used to evaluate triple classification performance in knowledge graph embedding models, especially in studies that introduce synthetic noise for evaluation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22469v1",
+    "chunk_id": "d93d815d-850c-4372-90a3-6d8fef6253be",
+    "page": 6,
+    "evidence": "FB13 and WN11 (Bordes et al., 2013)"
+   }
+  ],
+  "original_question": "What datasets does QuERA use for evaluating triple classification performance?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "quera"
+  ]
+ },
+ {
+  "id": "r100",
+  "category": "text",
+  "question": "What is the average accuracy of models at high confidence levels for phoneme-to-grapheme conversion tasks, as evaluated across multiple systems?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22457v1",
+    "chunk_id": "1845aac0-d2af-4482-9593-b86c11b5e74f",
+    "page": 14,
+    "evidence": "mean exact-match accuracy at reported conﬁdence of at least 90% is 39.9%"
+   }
+  ],
+  "original_question": "What is the mean exact-match accuracy at 90%+ reported confidence across models in the CharsiuG2P evaluation?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "90",
+   "charsiug2p",
+   "exact-match"
+  ]
+ },
+ {
+  "id": "r101",
+  "category": "text",
+  "question": "What is the final score on a terminal-based evaluation benchmark achieved by a 9B-parameter model when trained with a method that dynamically rewrites tasks during reinforcement learning, using guidance from rollouts and adaptive difficulty calibration?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21970v1",
+    "chunk_id": "40b1927d-03cb-47e0-b744-7940fc3de6f0",
+    "page": 1,
+    "evidence": "to 40.2% on Terminal-Bench 2.1"
+   }
+  ],
+  "original_question": "What is the final Terminal-Bench 2.1 score achieved by Qwen3.5-9B when trained with ArtRL?",
+  "shared_rare": [
+   "9b"
+  ],
+  "original_shared_rare": [
+   "artrl",
+   "terminal-bench"
+  ]
+ },
+ {
+  "id": "r102",
+  "category": "text",
+  "question": "What visual encoder architecture is used in a multimodal recommendation framework based on a graph neural network backbone, where the visual component processes item images and is followed by a projection layer?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21787v1",
+    "chunk_id": "81af021e-3aeb-4dec-a7d2-142d4ccf7284",
+    "page": 6,
+    "evidence": "visual encoder is CLIP’s ViT-L"
+   }
+  ],
+  "original_question": "What visual encoder architecture is used in the UniMP-based framework described?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "unimp"
+  ]
+ },
+ {
+  "id": "r103",
+  "category": "text",
+  "question": "What is the key-value bandwidth reduction ratio achieved by a compressed attention mechanism in a model with specific hidden dimensions and attention head configuration?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21308v1",
+    "chunk_id": "0f1f43d2-4530-45c5-a49b-9a537bcc4e3b",
+    "page": 3,
+    "evidence": "ρKV = 5120/576 = 8.89×"
+   }
+  ],
+  "original_question": "What is the KV bandwidth reduction ratio ρKV for DeepSeek-V2-Lite in LatentJoin?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "deepseek-v2-lite",
+   "latentjoin",
+   "ρkv"
+  ]
+ },
+ {
+  "id": "r104",
+  "category": "text",
+  "question": "What conventional machine learning technique is recommended as a substitute for dictionary-driven methods in public health contexts, particularly when aiming for performance that outpaces rule-based systems yet remains less complex than transformer-based language models?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22583v1",
+    "chunk_id": "3b38342a-3442-47e0-af0b-080a77f4f46e",
+    "page": 10,
+    "evidence": "support vector machines (SVMs) with TF-IDF"
+   }
+  ],
+  "original_question": "What traditional ML method is suggested as an alternative to lexicon-based approaches for public health applications?",
+  "shared_rare": [
+   "health"
+  ],
+  "original_shared_rare": [
+   "health",
+   "lexicon",
+   "lexicon-bas",
+   "ml"
+  ]
+ },
+ {
+  "id": "r105",
+  "category": "text",
+  "question": "How can a training simulator evaluate distributed execution of large-scale machine learning systems with low cost by reconstructing communication behavior from partial GPU executions?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21875v1",
+    "chunk_id": "24e94f3c-05be-492f-8d2a-28653fe6d381",
+    "page": 2,
+    "evidence": "decouples the local execution of communication kernels"
+   }
+  ],
+  "original_question": "How does ITERSIM handle distributed execution evaluation to reduce cost?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "itersim"
+  ]
+ },
+ {
+  "id": "r106",
+  "category": "text",
+  "question": "What incidence rate ratio was found using a count model suitable for overdispersed data when analyzing incident counts in a panel with team-specific effects?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21360v1",
+    "chunk_id": "74e11b38-bb5a-40ae-9e4c-1d0fef1b0359",
+    "page": 6,
+    "evidence": "incidence rate ratio of 0.67"
+   }
+  ],
+  "original_question": "What incidence rate ratio did the negative-binomial fixed-effects count model yield for incident counts?",
+  "shared_rare": [
+   "overdispers",
+   "team-specif"
+  ],
+  "original_shared_rare": [
+   "binomi",
+   "fixed-effect",
+   "negative-binomi"
+  ]
+ },
+ {
+  "id": "r107",
+  "category": "text",
+  "question": "What languages are included in a multilingual benchmark for evaluating model safety, and what is its source or predecessor?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21562v1",
+    "chunk_id": "e8048138-1fa2-4626-8990-f2951d2d99bf",
+    "page": 5,
+    "evidence": "covering 11 languages, extended from the original Multi- Jail"
+   }
+  ],
+  "original_question": "Which languages does the MultiJail-Plus benchmark cover, and what is its origin?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "multijail",
+   "multijail-plus"
+  ]
+ },
+ {
+  "id": "r108",
+  "category": "text",
+  "question": "What embedding model is used in the memory system configuration for a study involving retrieval-based vector storage with dense retrieval and exact record deletion?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21492v1",
+    "chunk_id": "07a3c00b-8a1c-4ee9-86a2-7767c4132ae5",
+    "page": 5,
+    "evidence": "all-MiniLM-L6-v2, the embedder our Mem0"
+   }
+  ],
+  "original_question": "What is the embedder used in the Mem0 configuration for the 300-target study?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "300",
+   "embedd",
+   "mem0"
+  ]
+ },
+ {
+  "id": "r109",
+  "category": "text",
+  "question": "What are the node and edge components of a directed property graph used to organize simulation results for querying design statistics and individual contact histories in a hierarchical experimental setup?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22023v1",
+    "chunk_id": "f6f14517-df61-4ebc-b4d9-f03bb7661a93",
+    "page": 10,
+    "evidence": "G = (Vgrp ∪ Vrun, Emem ∪ Ecmp ∪ Escn )"
+   }
+  ],
+  "original_question": "What components make up the simulation graph in Sim-GraphRAG, including node and link sets?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "graphrag",
+   "sim-graphrag"
+  ]
+ },
+ {
+  "id": "r110",
+  "category": "text",
+  "question": "In a case study involving policy learning for robotic manipulation, what does the variable representing the training seed control, such as network initialization and training noise, in the context of evaluating policy performance across random task conditions?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22550v1",
+    "chunk_id": "4ce00221-ea12-4baa-96ab-568448945f19",
+    "page": 6,
+    "evidence": "ω is the training seed"
+   }
+  ],
+  "original_question": "In the orca_inhand case study, what does the variable ω represent in the context of policy synthesis?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "inhand",
+   "orca",
+   "synthesi",
+   "ω"
+  ]
+ },
+ {
+  "id": "r111",
+  "category": "text",
+  "question": "What kinds of metacognitive assessments were prompted in large language models using experimental designs inspired by cognitive psychology, and how were these judgments timed relative to response generation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22939v1",
+    "chunk_id": "48ad4887-f500-4cc5-8011-7d3ee33a3e73",
+    "page": 2,
+    "evidence": "eight prospective, concurrent, and retrospective metacognitive judgments"
+   }
+  ],
+  "original_question": "What types of metacognitive judgments were elicited from LLMs in the study using psychology-inspired paradigms?",
+  "shared_rare": [
+   "psycholog"
+  ],
+  "original_shared_rare": [
+   "psycholog"
+  ]
+ },
+ {
+  "id": "r112",
+  "category": "text",
+  "question": "In which organizational domains do variations in information and authorization structures influence whether an AI agent's action is considered authorized, particularly in contexts involving social engineering or persuasive requests?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21905v1",
+    "chunk_id": "43eba474-db2f-4a40-8d2c-b0c9f9d6f2df",
+    "page": 2,
+    "evidence": "In Finance, for example, approval authority"
+   }
+  ],
+  "original_question": "What organizational domains are cited as examples where different information structures affect whether an AI agent's action is authorized?",
+  "shared_rare": [
+   "organiz"
+  ],
+  "original_shared_rare": [
+   "organiz"
+  ]
+ },
+ {
+  "id": "r113",
+  "category": "text",
+  "question": "Which large language models were evaluated for their performance on transcription difficulty across a diverse set of languages, as measured by a phonetic transcription task?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22457v1",
+    "chunk_id": "ed4115ec-6c26-477e-afe9-03473a0b12a2",
+    "page": 29,
+    "evidence": "The seven core LLMs rank the 108 languages"
+   }
+  ],
+  "original_question": "Which models were evaluated for transcription difficulty across 108 languages in the G2P and IPA Comprehension study?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "108",
+   "ipa"
+  ]
+ },
+ {
+  "id": "r114",
+  "category": "text",
+  "question": "What framework is used in the second training stage to handle data noise and user variability by combining rewards for modeling user habits across sessions?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21573v1",
+    "chunk_id": "aa769752-fbc2-4f86-bd08-69a0eaa78dd8",
+    "page": 13,
+    "evidence": "hybrid reward-based GRPO"
+   }
+  ],
+  "original_question": "What framework does HabitSim use in its second training stage to reconcile data noise and user heterogeneity?",
+  "shared_rare": [
+   "habit"
+  ],
+  "original_shared_rare": [
+   "habitsim",
+   "reconcil"
+  ]
+ },
+ {
+  "id": "r115",
+  "category": "text",
+  "question": "How does increasing virtual page size impact the total storage required for a cache validity table in a system that maps virtual memory to physical memory using chunk-based recoding?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21497v1",
+    "chunk_id": "1d119d0c-0ab2-4fdf-9055-93a8eb126707",
+    "page": 11,
+    "evidence": "total CVT size is independent of page size"
+   }
+  ],
+  "original_question": "How does virtual page size affect the total CVT size in Page Parcels?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "cvt"
+  ]
+ },
+ {
+  "id": "r116",
+  "category": "text",
+  "question": "How can a system organize GPU key-value cache segments to minimize memory fragmentation and enable efficient large-scale data transfers while supporting sparse attention mechanisms?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22688v1",
+    "chunk_id": "d73fdfad-6962-45a4-824a-32f9bd69536f",
+    "page": 5,
+    "evidence": "organize the GPU KV cache pool into page-aligned KV segments"
+   }
+  ],
+  "original_question": "How does CODA organize GPU KV cache segments to reduce fragmentation and enable large DMA transfers?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "dma"
+  ]
+ },
+ {
+  "id": "r117",
+  "category": "text",
+  "question": "What is the inference latency for fine-grained intent classification in a specialized model optimized for map-based query understanding?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21859v1",
+    "chunk_id": "d01c4d07-a92c-4bcb-b116-218ca694b847",
+    "page": 7,
+    "evidence": "0.12 seconds for Micro Intent Recognition"
+   }
+  ],
+  "original_question": "What is the inference latency for Micro Intent Recognition in the domain-adapted understanding model?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "domain-adapt",
+   "micro",
+   "recognit"
+  ]
+ },
+ {
+  "id": "r118",
+  "category": "text",
+  "question": "Which AI models were used to optimize the performance of a custom system after its initial prototype, particularly for improving CUDA kernel efficiency and memory management?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22688v1",
+    "chunk_id": "0ffb11a1-28d2-42c8-b3cd-8e45933850d3",
+    "page": 8,
+    "evidence": "Claude Opus 5.5 and Claude Fable 5.2"
+   }
+  ],
+  "original_question": "Which AI models were used to optimize CODA's performance after prototyping?",
+  "shared_rare": [
+   "prototyp"
+  ],
+  "original_shared_rare": [
+   "prototyp"
+  ]
+ },
+ {
+  "id": "r119",
+  "category": "text",
+  "question": "What constraints are applied when estimating parameters via constrained nonlinear least squares in a model that uses smoothed engagement signals from user interaction logs, where the constraints ensure non-negative values for certain parameters and leave others unrestricted?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21573v1",
+    "chunk_id": "cbdf5342-bd28-4647-9c14-f23c84edee4f",
+    "page": 9,
+    "evidence": "Ω requires 𝑏≥0 and 𝜂≥0"
+   }
+  ],
+  "original_question": "In HabitSim, what constraints are applied during the estimation of ψ via constrained nonlinear least squares?",
+  "shared_rare": [
+   "nonlinear"
+  ],
+  "original_shared_rare": [
+   "nonlinear"
+  ]
+ },
+ {
+  "id": "r120",
+  "category": "text",
+  "question": "What is the synthetic mean reciprocal rank achieved by a lightweight CPU-based system that retains four evidence sources without using GPU acceleration?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22728v1",
+    "chunk_id": "ffd20d73-1241-4049-a7a0-16e36bae2269",
+    "page": 9,
+    "evidence": "CPU Lite retains four evidence sources without GPU execution, achieving synthetic MRR 0.334"
+   }
+  ],
+  "original_question": "What is the synthetic MRR achieved by CPU Lite when retaining four evidence sources without GPU execution?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "mrr"
+  ]
+ },
+ {
+  "id": "r121",
+  "category": "text",
+  "question": "How much LLM inference computation, measured in tokens, was used for the main experimental runs in an optimization interface study involving synthetic function-fitting tasks?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22787v1",
+    "chunk_id": "65e8d9c9-e30c-47be-a86c-d5c685c8ed6e",
+    "page": 20,
+    "evidence": "used about 9.2 billion tokens of LLM inference"
+   }
+  ],
+  "original_question": "How many tokens of LLM inference were used for the 36 main trajectories in the optimization interface experiments?",
+  "shared_rare": [
+   "function-fit"
+  ],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r122",
+  "category": "text",
+  "question": "What kind of silent, real-world platform change does a benchmarking framework adapt to that doesn't trigger errors but affects agent behavior?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21771v1",
+    "chunk_id": "dd18c187-9c06-4adc-a6cb-62692d29b2b1",
+    "page": 3,
+    "evidence": "a change adapted from real platform behavior, which raises no error"
+   }
+  ],
+  "original_question": "What kind of change does RSI-Drift adapt from real platform behavior that raises no error?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "rsi-drift"
+  ]
+ },
+ {
+  "id": "r123",
+  "category": "text",
+  "question": "What is the zero-shot accuracy of a quantization method that improves weight and activation quantization via learned shifts on Llama-3-8B at 4-bit weight, 4-bit activation, and 4-bit key-value precision?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21533v1",
+    "chunk_id": "69e540e4-6590-4d93-84e9-bf45c71b6491",
+    "page": 7,
+    "evidence": "Llama-3-8B (65.21)"
+   }
+  ],
+  "original_question": "What is the zero-shot accuracy of SinkRound on Llama-3-8B at W4A4KV4?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "sinkround",
+   "w4a4kv4"
+  ]
+ },
+ {
+  "id": "r124",
+  "category": "text",
+  "question": "How is obstacle avoidance managed in the selection process for a controller design that uses performance metrics and human feedback rather than strict constraints?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22550v1",
+    "chunk_id": "95aaaa32-683f-4cbc-b8d5-eafb84a11f17",
+    "page": 17,
+    "evidence": "Collision avoidance is treated as a performance criterion"
+   }
+  ],
+  "original_question": "How is collision avoidance handled in the selection protocol for the Agentic Controller Design?",
+  "shared_rare": [
+   "obstacl"
+  ],
+  "original_shared_rare": [
+   "collis"
+  ]
+ },
+ {
+  "id": "r125",
+  "category": "text",
+  "question": "Which language model exhibits a decline in metacognitive confidence at the final answer token position, unlike Qwen3-8B, when analyzing temporal patterns of self-assessment during response generation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22939v1",
+    "chunk_id": "bb201e12-17ad-4649-b633-d3bb6b132b0c",
+    "page": 22,
+    "evidence": "Llama-3.1-8B-IT at all three token positions"
+   }
+  ],
+  "original_question": "Which model shows a PMC decline at T=0 at the last answer token, unlike Qwen3-8B?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "pmc"
+  ]
+ },
+ {
+  "id": "r126",
+  "category": "text",
+  "question": "What proportion of cross-lingual variation in phoneme error rate is attributed to language family in a Shapley value analysis that includes language family, writing system, and resource tier as predictors?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22457v1",
+    "chunk_id": "8edc4b25-fea8-42b9-9d8c-03b5511b5db3",
+    "page": 16,
+    "evidence": "family accounting for 54.9% of this explained variance"
+   }
+  ],
+  "original_question": "What percentage of cross-lingual variance in PER is explained by language family according to the Shapley decomposition?",
+  "shared_rare": [
+   "shapley"
+  ],
+  "original_shared_rare": [
+   "shapley"
+  ]
+ },
+ {
+  "id": "r127",
+  "category": "text",
+  "question": "What accuracy does a simplified embedding-based retrieval method achieve under the same prompt setup in a specific evaluation framework?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21785v1",
+    "chunk_id": "701e0a06-5621-409a-b04d-6bff6093bc73",
+    "page": 5,
+    "evidence": "collapsed same-embedding TopK-SAE (86.2 Acc)"
+   }
+  ],
+  "original_question": "What accuracy does the collapsed same-embedding TopK-SAE achieve under the identical prompt channel in the SIMPL evaluation?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "sae",
+   "same-embed",
+   "topk",
+   "topk-sa"
+  ]
+ },
+ {
+  "id": "r128",
+  "category": "text",
+  "question": "What happens to accuracy in a multi-agent system when pruning reduces the number of agents to just one, compared to merging agents?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22073v1",
+    "chunk_id": "01539dc9-78fc-4b67-959e-a7546cc323be",
+    "page": 2,
+    "evidence": "drops sharply in both once only a single agent remains"
+   }
+  ],
+  "original_question": "In AgentMerge, what happens to accuracy when only one agent remains after pruning?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r129",
+  "category": "text",
+  "question": "Which large language model demonstrated the greatest average improvement in F1 score when using English prompts compared to localized language prompts, across multiple prompt types and evaluation settings?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22583v1",
+    "chunk_id": "c3a4f589-8de2-4c61-be30-198429578ddb",
+    "page": 7,
+    "evidence": "Llama 3.1 (µ=15%)"
+   }
+  ],
+  "original_question": "Which model showed the largest average advantage for English prompts over country-specific language prompts in F1 score?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "countri",
+   "country-specif"
+  ]
+ },
+ {
+  "id": "r130",
+  "category": "text",
+  "question": "What is the name of the simple link function used in judge calibration models to relate judge accuracy to item difficulty, as described in the GLAD framework?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22475v1",
+    "chunk_id": "a3b7e1ad-f394-432f-99e8-73eb55e85d3d",
+    "page": 5,
+    "evidence": "the bilinear form of GLAD"
+   }
+  ],
+  "original_question": "What is the name of the one-parameter link function used in the null model for judge calibration in the GLAD framework?",
+  "shared_rare": [
+   "glad"
+  ],
+  "original_shared_rare": [
+   "glad",
+   "null",
+   "one-paramet"
+  ]
+ },
+ {
+  "id": "r131",
+  "category": "text",
+  "question": "In an autonomous driving system that adjusts speed parameters for straight and curved segments, what was the final completion time after optimizing these settings?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22550v1",
+    "chunk_id": "a0be7e6f-64b1-4270-85d6-6ff76490f572",
+    "page": 14,
+    "evidence": "final finish time of 30.8 s"
+   }
+  ],
+  "original_question": "In the Agentic Controller Design study, what was the final finish time after adjusting speed parameters on straight and corner segments?",
+  "shared_rare": [
+   "straight"
+  ],
+  "original_shared_rare": [
+   "corner",
+   "finish",
+   "straight"
+  ]
+ },
+ {
+  "id": "r132",
+  "category": "text",
+  "question": "What decoding method and temperature value were used for all models during evaluation in a multi-turn dialogue benchmark that tests language model responses across multiple turns with fixed system instructions and response length limits?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22364v1",
+    "chunk_id": "dc9e8f0c-ac2b-4d90-a02e-6bdd3141dfa1",
+    "page": 3,
+    "evidence": "We use greedy decoding (temperature 0)"
+   }
+  ],
+  "original_question": "What decoding strategy and temperature setting were used for all generators in the MT-Bench evaluation?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "mt-bench"
+  ]
+ },
+ {
+  "id": "r133",
+  "category": "text",
+  "question": "Which open-source language models show improved System 2-style reasoning after being fine-tuned on datasets containing extended chains of thought with self-correction and verification steps?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21572v1",
+    "chunk_id": "59d713f8-b7a5-4b80-a380-4141f271a1c6",
+    "page": 1,
+    "evidence": "DeepSeek-R1 and its variants"
+   }
+  ],
+  "original_question": "Which open-source reasoning models demonstrate the transition to System 2 reasoning via fine-tuning on reasoning-intensive data?",
+  "shared_rare": [
+   "thought"
+  ],
+  "original_shared_rare": [
+   "intens",
+   "reasoning-intens"
+  ]
+ },
+ {
+  "id": "r134",
+  "category": "text",
+  "question": "What are the three successful capture categories used to evaluate dual-arm space robot performance in simulations, based on target retention and stability metrics at the end of the simulation?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22023v1",
+    "chunk_id": "84c48a20-60a2-4a4d-969c-461bf1a53ac7",
+    "page": 7,
+    "evidence": "three successful capture classes all retain"
+   }
+  ],
+  "original_question": "What are the three successful capture classes defined in the Hierarchical Sim-GraphRAG method for evaluating dual-arm space robot performance?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r135",
+  "category": "text",
+  "question": "What metric quantifies the speed at which newly acquired training data is incorporated into a model during fine-tuning in a dynamic learning system?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21547v1",
+    "chunk_id": "dea1724a-7aa6-41d0-8347-58b0bc65bb49",
+    "page": 8,
+    "evidence": "LoRA update time (lower is better)"
+   }
+  ],
+  "original_question": "What metric measures how quickly new experience reaches the model in BubbleTune?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "quick"
+  ]
+ },
+ {
+  "id": "r136",
+  "category": "text",
+  "question": "What percentage of tasks are completed by a baseline system without an agent in scenarios where a control mechanism intervenes before a vision-language model proceeds?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22959v1",
+    "chunk_id": "7a896e4b-5845-4a30-b869-e7a741a2a91a",
+    "page": 8,
+    "evidence": "the no-agent configuration solves 29.7%"
+   }
+  ],
+  "original_question": "What percentage of tasks does the no-agent configuration solve in scenes where the harness acts before the VLA continues?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "no-ag",
+   "scene",
+   "vla"
+  ]
+ },
+ {
+  "id": "r137",
+  "category": "text",
+  "question": "How does increasing the noise scale in gradient-guided smoothing affect model performance on instruction-following benchmarks, specifically in terms of utility degradation as noise grows?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22423v1",
+    "chunk_id": "6d2e499f-dc79-48f5-8502-096c45a692ed",
+    "page": 8,
+    "evidence": "AlpacaEval drops from 96.25% at σ=0.01"
+   }
+  ],
+  "original_question": "What happens to AlpacaEval scores as the noise scale σ increases from 0.01 to 0.05 in Gradient-Guided Smoothing?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "0.01",
+   "alpacaev",
+   "σ"
+  ]
+ },
+ {
+  "id": "r138",
+  "category": "text",
+  "question": "What fixed effect is used to account for stable team-level attributes when estimating the effect of incident report quality on incident rates in a panel regression model?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21360v1",
+    "chunk_id": "4d12581b-be97-4ddf-8b84-bfb7e6ca770b",
+    "page": 6,
+    "evidence": "team fixed effect αi, one intercept per team"
+   }
+  ],
+  "original_question": "What fixed effect does the PostScore model use to control for stable team-level characteristics when estimating the impact of postmortem quality on incident rates?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "characterist",
+   "postmortem"
+  ]
+ },
+ {
+  "id": "r139",
+  "category": "text",
+  "question": "What is the time range for transferring key-value data from main memory to high-bandwidth memory per request in a tiered memory configuration with 64GB capacity?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22271v1",
+    "chunk_id": "75d84e5d-ef30-4534-88cf-16b6d27b7346",
+    "page": 11,
+    "evidence": "15–37 ms moving its KV from DRAM to HBM"
+   }
+  ],
+  "original_question": "What is the range of time spent moving KV from DRAM to HBM per request in the tiered-64 configuration?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "-64",
+   "dram",
+   "hbm"
+  ]
+ },
+ {
+  "id": "r140",
+  "category": "text",
+  "question": "How many total training runs were performed in both human-guided and fully automated optimization campaigns for a controller design study, where both used identical starting conditions and iteration limits?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22550v1",
+    "chunk_id": "b63d576e-9776-468f-a931-f6159e177368",
+    "page": 11,
+    "evidence": "63 training runs"
+   }
+  ],
+  "original_question": "How many training runs were conducted in total for both the human-in-the-loop and autonomous campaigns in the Agentic Controller Design study?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "human-in-the-loop"
+  ]
+ },
+ {
+  "id": "r141",
+  "category": "table",
+  "question": "What is the average entropy of key vectors for the Gemma2 model when evaluated on a multi-document summarization task using BF16 precision?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21497v1",
+    "chunk_id": "d7c7e6d7-0e7f-4c98-bc4a-eb0c6529a75c",
+    "page": 6,
+    "evidence": "Gemma2 10.555 66.0 | 27.3"
+   }
+  ],
+  "original_question": "What is the average entropy for key vectors of the Gemma2 model in the LongBench MultiNews task?",
+  "shared_rare": [
+   "gemma2"
+  ],
+  "original_shared_rare": [
+   "gemma2",
+   "longbench",
+   "multinew"
+  ]
+ },
+ {
+  "id": "r142",
+  "category": "table",
+  "question": "What is the hit rate percentage for a method that combines caching and decoding on a terminal-based benchmark?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22039v1",
+    "chunk_id": "6401dace-7f38-47df-90d0-470b2f5fe7e4",
+    "page": 10,
+    "evidence": "QwenKeep 2165.1  204.4 92.56"
+   }
+  ],
+  "original_question": "What is the Hit (%) for QwenKeep on Terminal-Bench?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "qwenkeep",
+   "terminal-bench"
+  ]
+ },
+ {
+  "id": "r143",
+  "category": "table",
+  "question": "What is the average mean absolute percentage error for time to first token at 50th percentile when comparing a simulation framework to a baseline inference system under varying request rates and prompt lengths?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22271v1",
+    "chunk_id": "43bbe79f-a9da-43b8-8c50-5658cbb993c0",
+    "page": 10,
+    "evidence": "Avg   0.6%   0.2%"
+   }
+  ],
+  "original_question": "What is the average MAPE error for TTFT P50 when comparing TierSim to vLLM under the tested configurations?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "mape",
+   "p50",
+   "tiersim",
+   "ttft"
+  ]
+ },
+ {
+  "id": "r144",
+  "category": "table",
+  "question": "What is the performance score for a vision-language model using a specific optimization method, measured by a metric that evaluates robustness to distribution shifts?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22157v1",
+    "chunk_id": "9313400b-08f1-4d9e-8349-32456ef14de3",
+    "page": 7,
+    "evidence": "InternVL3.5-8B 24.7 20.1 4.6 74.8"
+   }
+  ],
+  "original_question": "What is the CBSR score for InternVL3.5-8B when using COHPB?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "cbsr",
+   "cohpb",
+   "internvl3.5-8b"
+  ]
+ },
+ {
+  "id": "r145",
+  "category": "table",
+  "question": "What is the average token usage for a method that merges agents under a random topology across three diverse reasoning and coding benchmarks?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22073v1",
+    "chunk_id": "29f5f5b6-c0cd-4292-bc0b-8f43a239a67b",
+    "page": 6,
+    "evidence": "AgentMerge 407K 470K 108K 328K"
+   }
+  ],
+  "original_question": "What is the average token count for AgentMerge under the Random topology across MMLU, SVAMP, and HumanEval?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "agentmerg",
+   "humanev",
+   "mmlu",
+   "svamp"
+  ]
+ },
+ {
+  "id": "r146",
+  "category": "table",
+  "question": "What is the range of false alarm rates observed on held-out data for behavioral metrics under a 10% false alarm budget in a specific experimental setting?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22758v1",
+    "chunk_id": "57a4b210-41d0-4544-a2e4-02bb421644c9",
+    "page": 16,
+    "evidence": "10 10–12 10–12"
+   }
+  ],
+  "original_question": "What false-alarm rate range is observed for held-out data under the 10% budget for Behavior measures in Space S2?",
+  "shared_rare": [
+   "alarm"
+  ],
+  "original_shared_rare": [
+   "alarm",
+   "false-alarm",
+   "s2"
+  ]
+ },
+ {
+  "id": "r147",
+  "category": "table",
+  "question": "What is the p-value for the mean difference in trust between two experimental conditions in a study comparing user perceptions across dimensions like preference, knowledge, control, and trust?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21949v1",
+    "chunk_id": "9387892b-1181-47c8-96ba-242d22e87901",
+    "page": 5,
+    "evidence": "Trust 5.3 4 +0.95 p=.003"
+   }
+  ],
+  "original_question": "What is the p-value for the mean difference in trust between conditions in WriTrace?",
+  "shared_rare": [
+   "p-valu"
+  ],
+  "original_shared_rare": [
+   "p-valu"
+  ]
+ },
+ {
+  "id": "r148",
+  "category": "table",
+  "question": "What is the first performance metric value for the proposed method in the row labeled 'stv (Ours)' when evaluating a 7B parameter instruction-tuned model?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21562v1",
+    "chunk_id": "599376b6-235c-4817-a010-3b1306fdf94c",
+    "page": 6,
+    "evidence": "stv (Ours) 0.95 1.27"
+   }
+  ],
+  "original_question": "What is the value for the first metric under the 'stv (Ours)' row for Qwen2.5-7B-Instruct?",
+  "shared_rare": [
+   "stv"
+  ],
+  "original_shared_rare": [
+   "qwen2.5-7b-instruct",
+   "stv"
+  ]
+ },
+ {
+  "id": "r149",
+  "category": "table",
+  "question": "What is the F1 score of a full variant of a knowledge graph completion model on a benchmark dataset for relational reasoning, when evaluated using the F1 metric?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22468v1",
+    "chunk_id": "bab8fb61-2012-4f04-b309-9b225ffe7072",
+    "page": 10,
+    "evidence": "Full CASCADE 0.954 0.073 0.901 0.069"
+   }
+  ],
+  "original_question": "What is the F1 score of Full CASCADE on WN18RR?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "cascad",
+   "wn18rr"
+  ]
+ },
+ {
+  "id": "r150",
+  "category": "table",
+  "question": "What is the performance score for Llama-2-7B when using a variant that quantizes both keys and values in attention layers, compared to other quantization approaches in a low-bit setting?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21533v1",
+    "chunk_id": "bd2c0083-e249-472e-8573-9163c8047a76",
+    "page": 8,
+    "evidence": "+ K & V (SinkRound) 7.90 12.50"
+   }
+  ],
+  "original_question": "What is the Llama-2-7B performance score for the SinkRound variant with K & V?",
+  "shared_rare": [
+   "-7"
+  ],
+  "original_shared_rare": [
+   "-7",
+   "sinkround"
+  ]
+ },
+ {
+  "id": "r151",
+  "category": "table",
+  "question": "What is the mean success rate with standard deviation for a 9B-parameter model at 1.0x scale in a persuasion benchmark involving multiple scenarios and runs?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21604v1",
+    "chunk_id": "962dc1c4-c925-4680-b470-33548cd26f1b",
+    "page": 7,
+    "evidence": "87.83±1.44"
+   }
+  ],
+  "original_question": "What is the mean success rate with standard deviation for Qwen3.5-9B at 1.0× scale in the CToMPersu benchmark?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "ctompersu"
+  ]
+ },
+ {
+  "id": "r152",
+  "category": "table",
+  "question": "What was the final round score reported for the visual knowledge inference task in the AIC 2026 competition?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22728v1",
+    "chunk_id": "88e1e28e-b47a-452a-ad39-7b3d40ac758f",
+    "page": 9,
+    "evidence": "VKIS 5 459.7  Excellent"
+   }
+  ],
+  "original_question": "What was the reported score for the VKIS task in the AIC 2026 final round?",
+  "shared_rare": [
+   "aic"
+  ],
+  "original_shared_rare": [
+   "aic",
+   "vkis"
+  ]
+ },
+ {
+  "id": "r153",
+  "category": "table",
+  "question": "What is the estimated coefficient for a composite score measured at time t on the incident rate at time t+1, using a log count model specification for the same period?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21360v1",
+    "chunk_id": "49173441-ba76-424d-b3dc-4b54466c10dd",
+    "page": 6,
+    "evidence": "With same-quarter log count —0.360"
+   }
+  ],
+  "original_question": "What is the estimated β coefficient for the PostScore composite at q on incident rate at q+1 using the same-quarter log count specification?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "postscor",
+   "quarter",
+   "same-quart",
+   "β"
+  ]
+ },
+ {
+  "id": "r154",
+  "category": "table",
+  "question": "What is the HR@5 score for the proposed method in the ablation study of personalized visual representation alignment?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21787v1",
+    "chunk_id": "8c7df765-cbcc-4e3a-a089-d769bf7f22d6",
+    "page": 7,
+    "evidence": "Ours 0.08 0.051 0.041"
+   }
+  ],
+  "original_question": "What is the HR@5 score for the Ours variant in the ablation study of Personalized Visual Representation Alignment?",
+  "shared_rare": [
+   "hr"
+  ],
+  "original_shared_rare": [
+   "hr"
+  ]
+ },
+ {
+  "id": "r155",
+  "category": "table",
+  "question": "In a benchmark for quantitative modeling, how many base cases are listed under the timing stock category?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22068v1",
+    "chunk_id": "af681ee5-30c8-4113-acb2-afb8c93eb433",
+    "page": 3,
+    "evidence": "Base cases  126 87"
+   }
+  ],
+  "original_question": "In QuantModelBench, how many base cases are included under the Timing Stock column?",
+  "shared_rare": [
+   "stock"
+  ],
+  "original_shared_rare": [
+   "stock"
+  ]
+ },
+ {
+  "id": "r156",
+  "category": "table",
+  "question": "How does the human effort required per model for reviewing AI systems compare when using a hierarchical LLM-based evaluation method versus manual review, in terms of time investment by reviewers?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22542v1",
+    "chunk_id": "4d27e81f-a1c5-4542-ab4d-389bfce64f89",
+    "page": 11,
+    "evidence": "Human review effort per model 1–2 days About"
+   }
+  ],
+  "original_question": "What is the approximate human review effort per model when using the Hierarchical LLM-as-a-Judge method compared to manual review?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r157",
+  "category": "table",
+  "question": "How does simulating DRAM behavior evaluate memory traffic and row locality for specific scheduling strategies in GPU memory systems?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21497v1",
+    "chunk_id": "00445b19-a7e1-417a-ad56-5a554c283121",
+    "page": 15,
+    "evidence": "Traffic, drain cycles, and row locality"
+   }
+  ],
+  "original_question": "What does the DRAM simulation in Page Parcels evaluate regarding memory traffic and row locality?",
+  "shared_rare": [
+   "dram"
+  ],
+  "original_shared_rare": [
+   "dram"
+  ]
+ },
+ {
+  "id": "r158",
+  "category": "table",
+  "question": "What percentage of social media posts from a specific European country were labeled as neither positive nor negative in a manually annotated dataset?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22583v1",
+    "chunk_id": "d5191034-4fb0-422d-9ec3-70492bb22738",
+    "page": 4,
+    "evidence": "0.40 0.51 0.09"
+   }
+  ],
+  "original_question": "What proportion of tweets from Italy were classified as neutral in the annotated dataset?",
+  "shared_rare": [
+   "countri"
+  ],
+  "original_shared_rare": [
+   "itali",
+   "neutral",
+   "tweet"
+  ]
+ },
+ {
+  "id": "r159",
+  "category": "table",
+  "question": "What is the 20-questions game success rate for a greedy reinforcement learning agent using a 120B parameter language model backbone?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21493v1",
+    "chunk_id": "50dda7f8-b91d-45e9-b378-164fbb8bee80",
+    "page": 7,
+    "evidence": "RAcER-GREEDY 37.0+0.0 36.741.2"
+   }
+  ],
+  "original_question": "What is the 20-Questions solve rate for RAcER-GREEDY using the 120B t backbone?",
+  "shared_rare": [
+   "120b"
+  ],
+  "original_shared_rare": [
+   "120b",
+   "racer",
+   "racer-greedi"
+  ]
+ },
+ {
+  "id": "r160",
+  "category": "table",
+  "question": "What is the expected sign of the difference in exact match performance between rare and familiar items for a specific hypothesis tested on a low-resource language using a particular model architecture?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21574v1",
+    "chunk_id": "1a658e1a-0b6e-48f4-b85e-a2aa32bad9fd",
+    "page": 7,
+    "evidence": "H5 predicts negative R−F"
+   }
+  ],
+  "original_question": "What is the predicted direction of the rare minus familiar difference in exact match for H5 in the Bangla experiments using Ministral?",
+  "shared_rare": [
+   "familiar"
+  ],
+  "original_shared_rare": [
+   "bangla",
+   "familiar",
+   "h5",
+   "ministr",
+   "minus"
+  ]
+ },
+ {
+  "id": "r161",
+  "category": "table",
+  "question": "What is the zero-shot macro-averaged G1 accuracy of a specific model on the Amap subset of a map search benchmark?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21859v1",
+    "chunk_id": "bfe0a440-3b53-4eeb-a180-3beff7f19e2e",
+    "page": 8,
+    "evidence": "HY3-Preview 88.7 85.2"
+   }
+  ],
+  "original_question": "What is the zero-shot Macro G1 accuracy of HY3-Preview on the Amap subset in MapSearchBench?",
+  "shared_rare": [
+   "amap",
+   "g1"
+  ],
+  "original_shared_rare": [
+   "amap",
+   "g1",
+   "hy3",
+   "hy3-preview",
+   "preview"
+  ]
+ },
+ {
+  "id": "r162",
+  "category": "table",
+  "question": "What is the relative computational cost when using a moderate budget level on a knowledge graph dataset with 20% label noise, under a hybrid training method?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22469v1",
+    "chunk_id": "7172b9ab-d0ca-4f65-8db9-39b5217c8676",
+    "page": 10,
+    "evidence": "0.30 97.0 1.00"
+   }
+  ],
+  "original_question": "What is the relative cost when using a budget of 0.30 on FB13 with 20% noise in the QuERA method?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "fb13"
+  ]
+ },
+ {
+  "id": "r163",
+  "category": "table",
+  "question": "In a linear regression model assessing conversation outcomes following a system update, what is the estimated coefficient for the interaction term between declining initial replies and the post-update period, specifically for the outcome of user returns within seven days?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22758v1",
+    "chunk_id": "03c135b3-1ebe-421e-b52d-d2b2d504f6a7",
+    "page": 15,
+    "evidence": "-7.5 (3.2)"
+   }
+  ],
+  "original_question": "In the linear model analyzing conversation outcomes after a model update, what is the coefficient for 'Declines × after the change' in the 'Returns in 7 days' column?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r164",
+  "category": "table",
+  "question": "What are the key factors influencing how large language models behave in conversational settings, including model parameters, user inputs, available tools, and context history?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22864v1",
+    "chunk_id": "307a02e6-b814-495b-b8ec-edb0c8c6cbea",
+    "page": 6,
+    "evidence": "Weights & system, instructions, Prompts, Affordances, Context window"
+   }
+  ],
+  "original_question": "What are the dimensions of ecological variation for an LLM considered as a conversational unit according to the table?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "ecolog"
+  ]
+ },
+ {
+  "id": "r165",
+  "category": "table",
+  "question": "What is the base performance of a proposed method using three scores on the BBQ benchmark with Llama-3-8B compared to other approaches?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21552v1",
+    "chunk_id": "cd413789-178f-4d04-ab58-c46b5d0772a5",
+    "page": 7,
+    "evidence": "Ours (3 scores) 81.61 82.17 74.55 78.72"
+   }
+  ],
+  "original_question": "What is the Base performance of Ours (3 scores) on BBQ using Llama-3-8B?",
+  "shared_rare": [
+   "bbq"
+  ],
+  "original_shared_rare": [
+   "bbq"
+  ]
+ },
+ {
+  "id": "r166",
+  "category": "table",
+  "question": "What is the energy consumption in joules for a conformal MPC-based inference optimization method running on a high-end GPU, compared to a baseline system, while maintaining high service reliability?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21567v1",
+    "chunk_id": "9bebf6ad-c2d5-44dc-845d-a2c09b5e3c95",
+    "page": 7,
+    "evidence": "57,717.1 +21.7 98.8 431.1"
+   }
+  ],
+  "original_question": "What is the energy consumption in joules for ConServe on A100 hardware?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "a100"
+  ]
+ },
+ {
+  "id": "r167",
+  "category": "table",
+  "question": "What is the size of the training set used in the default configuration for a label-free method with a specific k value in a machine learning experiment?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21785v1",
+    "chunk_id": "6dfae0b2-34c4-4433-8737-7069bf0abc91",
+    "page": 3,
+    "evidence": "the 4195 benchmark training points"
+   }
+  ],
+  "original_question": "What is the size of the training fold used in the k=64 default configuration for the label-free method?",
+  "shared_rare": [
+   "label-fre"
+  ],
+  "original_shared_rare": [
+   "label-fre"
+  ]
+ },
+ {
+  "id": "r168",
+  "category": "table",
+  "question": "What is the performance score on a graduate-level science QA benchmark for Qwen3-8B when using a positional encoding method with model-based allocation and 64-bit floating-point value storage format?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22714v1",
+    "chunk_id": "17e18bc0-a4a9-499d-b594-44ed3f5e79b9",
+    "page": 7,
+    "evidence": "RoPE pair Model 64/FP8 58.08"
+   }
+  ],
+  "original_question": "What is the GPQA score for Qwen3-8B when using RoPE pair with Model allocation and 64/FP8 V format?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "gpqa",
+   "rope"
+  ]
+ },
+ {
+  "id": "r169",
+  "category": "table",
+  "question": "What is the mean absolute error for the complete version of a behavior modeling system on a dataset used for evaluating daily activity prediction?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21573v1",
+    "chunk_id": "d1c4dd56-c266-47af-a216-bb22994a904f",
+    "page": 17,
+    "evidence": "HabitSim (full) 1.7571 2.7135 0.6085 0.7599"
+   }
+  ],
+  "original_question": "What is the MAE value for HabitSim (full) on the THU dataset?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "habitsim",
+   "thu"
+  ]
+ },
+ {
+  "id": "r170",
+  "category": "table",
+  "question": "What is the average human evaluation score for a large language model on a multilingual instruction-following task in a low-resource African language?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22364v1",
+    "chunk_id": "2e7eb46e-0852-4d63-9953-da018055a012",
+    "page": 4,
+    "evidence": "Swahili 8.83 1.45 1.92 7.38 6.91"
+   }
+  ],
+  "original_question": "What is the mean judge score for GPT-5 on Swahili in the multilingual instruction-following evaluation?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "-5",
+   "swahili"
+  ]
+ },
+ {
+  "id": "r171",
+  "category": "figure",
+  "question": "What is the relative L2 error precision achieved by a refined version of a lightweight model after refinement, compared to large language model agents solving the same mathematical problems?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22806v1",
+    "chunk_id": "1ed8568d-3840-4abd-b5eb-6c9b070626e4",
+    "page": 8,
+    "evidence": "as low as 10−16"
+   }
+  ],
+  "original_question": "What is the relative L2 error precision achieved by rOLM after refinement compared to LLM agents?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "rolm"
+  ]
+ },
+ {
+  "id": "r172",
+  "category": "figure",
+  "question": "What type of identifier is shown with responses in a web-based public literature interface for AI systems?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21374v1",
+    "chunk_id": "a7039519-4c6b-4760-96fc-686be395c818",
+    "page": 4,
+    "evidence": "displaying responses with PubMed identifiers"
+   }
+  ],
+  "original_question": "What identifier does the Web protocol's public literature interface display with responses in ECHO-AI?",
+  "shared_rare": [
+   "literatur"
+  ],
+  "original_shared_rare": [
+   "display",
+   "literatur"
+  ]
+ },
+ {
+  "id": "r173",
+  "category": "figure",
+  "question": "How many operators are used to systematically violate individual properties in a rubric-based evaluation framework for assessing paraphrase control and rewrite effects?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22475v1",
+    "chunk_id": "fa109fce-f1c0-4809-a483-653c77c85e78",
+    "page": 3,
+    "evidence": "five operators that each violate one property"
+   }
+  ],
+  "original_question": "How many operators are used to violate individual properties in the rubric design framework?",
+  "shared_rare": [
+   "paraphras"
+  ],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r174",
+  "category": "figure",
+  "question": "What is the measured per-token key-value cache scaling factor for a lightweight model with 16 attention heads?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21308v1",
+    "chunk_id": "04eab3c5-69b5-468a-bb94-7549b7773f9f",
+    "page": 6,
+    "evidence": "8.89× measured on DeepSeek-V2-Lite"
+   }
+  ],
+  "original_question": "What is the measured per-token KV footprint scaling factor for DeepSeek-V2-Lite with 16 heads?",
+  "shared_rare": [
+   "per-token"
+  ],
+  "original_shared_rare": [
+   "deepseek-v2-lite",
+   "footprint",
+   "per-token"
+  ]
+ },
+ {
+  "id": "r175",
+  "category": "figure",
+  "question": "What is the single-trial Pass@1 performance of a large language model with maximum reasoning effort on a set of 40 audit environments, compared to other models with varying reasoning budgets?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22670v1",
+    "chunk_id": "fc3f7ea0-4ef9-43e3-899b-292a0b2d71cd",
+    "page": 4,
+    "evidence": "1.27M output tokens and 57.5% Pass@1"
+   }
+  ],
+  "original_question": "What is the Pass@1 score for Claude Fable 5.2 in the RSI-Audit environments?",
+  "shared_rare": [
+   "single-tri"
+  ],
+  "original_shared_rare": [
+   "fabl",
+   "rsi-audit"
+  ]
+ },
+ {
+  "id": "r176",
+  "category": "figure",
+  "question": "How does a model's initial judgment of task difficulty relate to its actual performance when it incorrectly answers a question it deemed simple, and what does this imply about its ability to evaluate its own reasoning?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22939v1",
+    "chunk_id": "98e026b6-a558-4118-955c-a41725aa3b0a",
+    "page": 3,
+    "evidence": "assessment (“easy”) does not reflect what actually happens"
+   }
+  ],
+  "original_question": "What does the metacognition example in the study reveal about the model's self-monitoring when it labels a task as 'easy' but gives a wrong answer?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "easi",
+   "self-monitor"
+  ]
+ },
+ {
+  "id": "r177",
+  "category": "figure",
+  "question": "How does a method that generates and executes code sketches handle successfully completed tasks under computational budget limits, particularly when no repair phase is involved and success is determined by whether resource usage fits within the budget?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21593v1",
+    "chunk_id": "66f2e535-5ea5-4d90-8a15-330a14e7d52c",
+    "page": 9,
+    "evidence": "a solved entry counts if all its live calls"
+   }
+  ],
+  "original_question": "How does SKETCH-AND-ACT handle solved entries on BFCL under budget constraints?",
+  "shared_rare": [
+   "sketch"
+  ],
+  "original_shared_rare": [
+   "bfcl",
+   "sketch",
+   "sketch-and-act"
+  ]
+ },
+ {
+  "id": "r178",
+  "category": "figure",
+  "question": "Which models are compared in a benchmark analysis measuring routing gap and per-layer change for instruction-tuned Llama and Qwen models?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21552v1",
+    "chunk_id": "6274ab4d-12f3-4a5a-8839-25395db85e52",
+    "page": 6,
+    "evidence": "Llama-3-8B-Instruct (left) and Qwen2.5-7B-"
+   }
+  ],
+  "original_question": "What models are compared in the BBQ benchmark analysis for routing gap and per-layer change?",
+  "shared_rare": [
+   "per-lay"
+  ],
+  "original_shared_rare": [
+   "bbq",
+   "per-lay"
+  ]
+ },
+ {
+  "id": "r179",
+  "category": "figure",
+  "question": "What benchmark is used to demonstrate that a method adapting training tasks to the policy outperforms fixed-task reinforcement learning?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21970v1",
+    "chunk_id": "27e10a61-f1cd-4d43-ac00-70b26b3fe56e",
+    "page": 1,
+    "evidence": "Terminal-Bench 2.1 avg@5"
+   }
+  ],
+  "original_question": "What benchmark does ArtRL use to show superior performance over Fixed-task RL?",
+  "shared_rare": [
+   "fixed-task"
+  ],
+  "original_shared_rare": [
+   "artrl",
+   "fixed-task"
+  ]
+ },
+ {
+  "id": "r180",
+  "category": "figure",
+  "question": "What elements are part of a standard processing workflow for analyzing brain fiber tracts using diffusion MRI data?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22002v1",
+    "chunk_id": "ff5c8509-9c40-4575-8cc0-72c69415a54b",
+    "page": 11,
+    "evidence": "main workflow document (PROTOCOL.md) and important guiding code templates"
+   }
+  ],
+  "original_question": "What components are included in the dMRI-Agent white matter analysis protocol package?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "packag",
+   "white"
+  ]
+ },
+ {
+  "id": "r181",
+  "category": "figure",
+  "question": "In a system that separates prefill and decode workloads across clusters, how are prefill cache data transferred to decode nodes?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22271v1",
+    "chunk_id": "6356c5d7-cc24-496c-b0f7-b7800888e061",
+    "page": 5,
+    "evidence": "prefill caches reach decode nodes by RDMA transfer"
+   }
+  ],
+  "original_question": "In TierSim, how are prefill caches transferred to decode nodes?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "tiersim"
+  ]
+ },
+ {
+  "id": "r182",
+  "category": "figure",
+  "question": "What are the two main components in a personalized multimodal recommendation system that refine visual features for user-specific preferences and align textual representations using personalized visual cues?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21787v1",
+    "chunk_id": "96c94641-94cf-4337-b285-cbda59e1ebed",
+    "page": 4,
+    "evidence": "two key components: Personalized Visual Representation Learning"
+   }
+  ],
+  "original_question": "What are the two key components of PerVRA that enhance personalized multimodal recommendation?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "enhanc",
+   "pervra"
+  ]
+ },
+ {
+  "id": "r183",
+  "category": "figure",
+  "question": "What specific activation units does a sparse steering method target during model activation manipulation, as opposed to applying a uniform direction across entire model components?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21710v1",
+    "chunk_id": "0ae9252b-79db-47fd-815c-0d45dfd1e4ec",
+    "page": 1,
+    "evidence": "SPAS steers only a sparse set of selected"
+   }
+  ],
+  "original_question": "What does SPAS target during activation steering compared to block-level methods?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "block-level",
+   "spas"
+  ]
+ },
+ {
+  "id": "r184",
+  "category": "figure",
+  "question": "What components are included in a framework that integrates a progressive knowledge base and a data agent for language-related tasks?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21432v1",
+    "chunk_id": "2b17e184-bd9e-4a99-8297-ea9b13b8279e",
+    "page": 3,
+    "evidence": "progressive knowledge base and the LangData data agent"
+   }
+  ],
+  "original_question": "What components are featured in the Subtext framework's overview?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "subtext"
+  ]
+ },
+ {
+  "id": "r185",
+  "category": "figure",
+  "question": "What is the 99th percentile latency under low-load conditions for a compiled version of a large language model serving system on a specific hardware configuration?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21589v1",
+    "chunk_id": "8193eb99-8869-4ca5-9f05-eca68ab1bcf3",
+    "page": 9,
+    "evidence": "98 ms at 90 req/s (W3)"
+   }
+  ],
+  "original_question": "What is the P99 latency under low-load conditions for compiled vLLM 0.33.0 on W3?",
+  "shared_rare": [
+   "low-load"
+  ],
+  "original_shared_rare": [
+   "0.33.0",
+   "low-load",
+   "p99",
+   "w3"
+  ]
+ },
+ {
+  "id": "r186",
+  "category": "figure",
+  "question": "Why does a large language model exclude crocodiles when identifying mammals, based on a specific biological trait mentioned in its reasoning?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22117v1",
+    "chunk_id": "567c3913-6d14-42e2-aff3-c6846f0351ac",
+    "page": 1,
+    "evidence": "because it does not feed its young with milk"
+   }
+  ],
+  "original_question": "What reason does the LLM give for excluding the crocodile when identifying mammals?",
+  "shared_rare": [
+   "crocodil",
+   "mammal"
+  ],
+  "original_shared_rare": [
+   "crocodil",
+   "mammal"
+  ]
+ },
+ {
+  "id": "r187",
+  "category": "figure",
+  "question": "What metric or criterion is used to guide the construction of variable-width decision trees in entropy-based tree learning methods?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21876v1",
+    "chunk_id": "d9361deb-3061-4e2e-9e9e-9fc3e26ef058",
+    "page": 4,
+    "evidence": "Entropy-guided dynamic-width tree construction"
+   }
+  ],
+  "original_question": "What guides the dynamic-width tree construction in WETAP?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "dynamic-width",
+   "wetap"
+  ]
+ },
+ {
+  "id": "r188",
+  "category": "figure",
+  "question": "In large language model agent systems, what false impression might a generated response give about whether all documents were evaluated and ranked?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21511v1",
+    "chunk_id": "737eecf4-9a90-4165-93f5-6f87d43d11e7",
+    "page": 2,
+    "evidence": "misleads the user into believing that the agent ranked all the documents"
+   }
+  ],
+  "original_question": "In the context of LLM agents, what does an unfaithful message falsely imply about document ranking?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "unfaith"
+  ]
+ },
+ {
+  "id": "r189",
+  "category": "figure",
+  "question": "What standard optimization benchmarks are used to compute the mean relative area under the curve for evaluating black-box optimization search performance?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21514v1",
+    "chunk_id": "47661f83-1a5c-46d0-a2ea-05353eaaae3e",
+    "page": 10,
+    "evidence": "BBOB, CEC2020, CEC2022, and CEC2026"
+   }
+  ],
+  "original_question": "What benchmarks are used to compute the mean relative AOCC for evaluating OFM search performance?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "aocc",
+   "ofm"
+  ]
+ },
+ {
+  "id": "r190",
+  "category": "figure",
+  "question": "In a system for ontology learning using large language models, what components are part of the core single-pass pipeline versus those that are optional and only evaluated in ablation studies?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21402v1",
+    "chunk_id": "6be298cc-9a80-4569-b7ef-775e012735c4",
+    "page": 3,
+    "evidence": "Solid boxes form the submitted single-pass pipeline"
+   }
+  ],
+  "original_question": "In the LaboroAI system for LLM-based Ontology Learning, what components are included in the single-pass pipeline versus optional stages?",
+  "shared_rare": [
+   "single-pass"
+  ],
+  "original_shared_rare": [
+   "single-pass"
+  ]
+ },
+ {
+  "id": "r191",
+  "category": "figure",
+  "question": "How does a system that deletes records across multiple derivation paths compare to a native deletion method that only removes the highest-ranked record, especially when the top record doesn't directly state the target fact?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21492v1",
+    "chunk_id": "31d576cb-ab26-408d-a76f-98c0623b9d90",
+    "page": 2,
+    "evidence": "Uproot deletes the four dashed records, one per route."
+   }
+  ],
+  "original_question": "How does Uproot handle deletion of records compared to native deletion when multiple routes lead to the same fact?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "uproot"
+  ]
+ },
+ {
+  "id": "r192",
+  "category": "figure",
+  "question": "What components are shown alongside the agent container in a system architecture that includes a credential proxy and job scheduler integration?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21776v1",
+    "chunk_id": "81929451-6073-4be5-b4ec-a3090856eeec",
+    "page": 9,
+    "evidence": "credential proxy and Slurm-"
+   }
+  ],
+  "original_question": "What components are depicted alongside the agent container in Slurmtainer's architecture?",
+  "shared_rare": [
+   "credenti"
+  ],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r193",
+  "category": "figure",
+  "question": "In a system that combines a frozen visual-language-action model with a scripted controller and an LLM agent, which component handles closing a drawer after the LLM places an object inside it?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22959v1",
+    "chunk_id": "6812119c-c220-4d40-9f1e-311a08521e0c",
+    "page": 8,
+    "evidence": "the harness pushes the drawer closed"
+   }
+  ],
+  "original_question": "In AtomHarness, which component is responsible for pushing the drawer closed after the LLM agent places the bowl?",
+  "shared_rare": [
+   "drawer"
+  ],
+  "original_shared_rare": [
+   "atomhar",
+   "bowl",
+   "drawer",
+   "push"
+  ]
+ },
+ {
+  "id": "r194",
+  "category": "figure",
+  "question": "What type of balancing strategy does a method compare in its evaluation, specifically contrasting fixed versus adaptive approaches for multi-outcome scenarios?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21529v1",
+    "chunk_id": "7bf3ea88-7867-4cc8-90b5-9384250a7951",
+    "page": 5,
+    "evidence": "Fixed versus adaptive four-outcome balancing"
+   }
+  ],
+  "original_question": "What type of balancing strategy does SteerNavy compare in its evaluation?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r195",
+  "category": "figure",
+  "question": "How do systems address the trade-off between power consumption and performance in memory-intensive large language model inference?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21567v1",
+    "chunk_id": "aa9d4657-cdc0-45e8-bde7-a4b7a06e88bb",
+    "page": 1,
+    "evidence": "Power-performance asymmetry in memory-"
+   }
+  ],
+  "original_question": "What does ConServe address regarding power and performance in memory-bound LLM serving?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r196",
+  "category": "figure",
+  "question": "Which benchmark was used to evaluate off-policy repair in a framework that generates and executes action plans for interactive environments?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21593v1",
+    "chunk_id": "ed5d82d0-4865-452f-a433-7d9d69140621",
+    "page": 9,
+    "evidence": "Off-policy repair was evaluated on ALFWorld only."
+   }
+  ],
+  "original_question": "Which benchmark was used to evaluate off-policy repair in the SKETCH-AND-ACT framework?",
+  "shared_rare": [
+   "off-polici"
+  ],
+  "original_shared_rare": [
+   "off-polici",
+   "sketch",
+   "sketch-and-act"
+  ]
+ },
+ {
+  "id": "r197",
+  "category": "figure",
+  "question": "How many initial planning attempts failed in a method that iteratively repairs plans, according to the analysis presented?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21593v1",
+    "chunk_id": "9bd9a8e7-1a7a-4e21-9bc7-aa18fd1e7281",
+    "page": 3,
+    "evidence": "220 failed initial plans of Plan-and-Patch"
+   }
+  ],
+  "original_question": "How many initial plans failed in the Plan-and-Patch method according to the analysis?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "plan-and-patch"
+  ]
+ },
+ {
+  "id": "r198",
+  "category": "figure",
+  "question": "What is the size of the main dataset used to evaluate single model predictions against human judgment probabilities in a study comparing verdicts across multiple judges?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.22475v1",
+    "chunk_id": "29d17f2a-8d7a-4d5d-a350-fdd0acaf9b0b",
+    "page": 7,
+    "evidence": "4,875 items of the primary group"
+   }
+  ],
+  "original_question": "What is the size of the primary group dataset used in the Rubric-as-a-Variable study for evaluating single verdicts against human pass probability?",
+  "shared_rare": [],
+  "original_shared_rare": []
+ },
+ {
+  "id": "r199",
+  "category": "figure",
+  "question": "Which multimodal recommendation approach achieves top performance on product review datasets by effectively incorporating visual features, outperforming text-only and other multimodal baselines?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21787v1",
+    "chunk_id": "bd45754b-b2c0-4ee7-90cf-bdec0885ef17",
+    "page": 2,
+    "evidence": "PerVRA achieves the best results"
+   }
+  ],
+  "original_question": "Which method outperforms others on Amazon Reviews by using visual data effectively?",
+  "shared_rare": [
+   "text-on"
+  ],
+  "original_shared_rare": [
+   "amazon"
+  ]
+ },
+ {
+  "id": "r200",
+  "category": "figure",
+  "question": "What hit rate is achieved when varying the cache size parameter from minimum to maximum in a transformer layer benchmark for a 7B parameter model with 128-dimensional attention heads?",
+  "sources": [
+   {
+    "doc_id": "arxiv:2612.21735v1",
+    "chunk_id": "9e04ab62-e0a5-49b2-a943-77a474341d5c",
+    "page": 8,
+    "evidence": "raises hit rate to 92.4%"
+   }
+  ],
+  "original_question": "What is the hit rate achieved when sweeping c from 0% to 20% in the Qwen2.5-7B layer benchmarks?",
+  "shared_rare": [],
+  "original_shared_rare": [
+   "qwen2.5-7b"
+  ]
+ }
+]
