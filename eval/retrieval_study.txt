@@ -1,0 +1,173 @@
+RETRIEVAL STUDY: KEYWORD RANKING, RERANKER AND RETRIEVAL TEST SETS
+Date: 2026-12-16
+
+1. STARTING POINT
+-----------------
+- Pipeline before the study:
+    - e5-base-v2 vector search and Postgres full-text search (ts_rank_cd, OR
+      query) are fused with Reciprocal Rank Fusion (alpha 0.5, k 60).
+    - A MiniLM-L-6 cross-encoder reranks the fused top 30.
+    - The LLM sees the top 6, plus up to 2 extra tables.
+- ts_rank_cd has no IDF and no length normalisation, so a common word such as
+  "model" weighs as much as a rare name such as "PolyCoSci".
+- The store grew from 6 papers + 20 model cards to 106 papers + 20 cards
+  (4,854 chunks). The 100 new papers are the newest that pass the relevance
+  filter (late December 2026).
+
+2. STEPS AND RESULTS
+--------------------
+2.1 Recall check (eval/retrieval_recall.py)
+  - For each of the 26 eval questions (38 answer passages), finds where the
+    answer passage ranks at every stage.
+  - Answer passages found, top 30 / top 6:
+
+      stage                         6 papers   106 papers
+      Postgres keyword (ts_rank_cd)   35/20       23/15
+      BM25                            33/21       31/18
+      vector                          36/26       33/23
+      fused, vector + ts_rank_cd      36/24       32/21
+      fused, vector + BM25            34/25       33/23
+      + MiniLM rerank (top 6)           24          25
+      + bge-reranker-base (top 6)       26          27
+
+  - Finding: the old keyword ranking collapses as the store grows (top 30
+    falls from 35 to 23). BM25 holds up.
+
+2.2 BM25 replaced ts_rank_cd (rag/retrieval/bm25.py)
+  - Okapi BM25 (k1 1.2, b 0.75) over Postgres's English word stems, kept in
+    memory and rebuilt when the chunks change.
+  - Index build ~4 s, search 0.03 s. RRF now runs in Python.
+
+2.3 Reranker: bge-reranker-base vs MiniLM
+  - Input length (106 papers): bge puts 26 answers in the top 6 at 256, 384
+    and 512 tokens, against 24 for MiniLM.
+  - Time per 30 candidates: MiniLM 3.3 s; bge 8.0 s at 256 tokens, 15.5 s at
+    384, 15.8 s at 512.
+  - Answers to the 26 questions (one run each, one judge):
+
+      pipeline                    correct  partial  wrong  time/question
+      old: ts_rank_cd + MiniLM       23       3       0       17.5 s
+      BM25 + bge                     20       4       2       31.6 s
+
+  - Each disputed question was rerun 3 times:
+      - q24 and q10: run-to-run variation (q10 varies in both pipelines).
+      - q23: real regression. bge ranks the jina-reranker-v3 card 8th, so it
+        drops out of the top 6. Not caused by truncation.
+      - q09: real regression. The right figures are in the context, but with
+        the new passage order the LLM misread the chart every time. A table
+        the old pipeline added scored -7.08 under bge, below the -5.0 limit
+        for extra tables.
+  - Decision: keep BM25, go back to MiniLM (with its old table thresholds).
+
+2.4 200 generated questions (eval/make_retrieval_questions.py)
+  - One question per sampled chunk of the 100 new papers: 140 text, 30 table,
+    30 figure, seed 13.
+  - Each question comes with an evidence span; it is kept only if that span
+    is really in the chunk (268 of 280 replies were usable).
+  - Answer passages found, out of 200 ("easy" set):
+
+      stage                     top1  top3  top6  top10  top30
+      Postgres keyword            58    92   114    132    161
+      BM25                       148   183   191    194    196
+      vector                     108   142   172    181    193
+      fused, vector + BM25       133   170   184    190    198
+      + MiniLM                   151   179   193    197    198
+      + bge-reranker-base        145   171   188    193    198
+
+  - Problem: BM25 alone ranks the answer first for 148 of 200. The questions
+    reuse their passage's rare words (method names, dataset names, numbers),
+    which makes the set too easy for keyword search.
+
+2.5 Harder set (eval/harden_retrieval_questions.py)
+  - The LLM rewrites each question the way a user who has not read the paper
+    would ask it: generic descriptions instead of coined names, no numbers
+    from the passage, its own wording. The gold passage stays the same.
+  - A rewrite is retried (up to 2 times) while it shares more than one rare
+    word (one found in at most 50 chunks) with its passage.
+  - Rare words shared with the passage: 1.82 -> 0.51 per question. 193 of 200
+    rewrites are within the limit.
+  - Side effects: the rewrites are longer (25 words on average against 15). A
+    few hint at the answer or add a second question; one became too vague.
+  - Answer passages found, out of 200 ("hard" set):
+
+      stage                          top1  top3  top6  top10  top30
+      Postgres keyword                 42    69    81     88    121
+      BM25                            101   136   155    165    177
+      vector                           90   127   148    156    169
+      fused, vector + ts_rank_cd       70   103   120    129    163
+      fused, vector + BM25            103   140   155    168    182
+      old pipeline (+ MiniLM)         107   143   153    157    163
+      new pipeline (+ MiniLM)         110   149   166    174    182
+      new pipeline with bge           116   160   169    174    182
+
+  - Reranker vs fusion alone, top 6, same 30 candidates:
+      - MiniLM: 18 answers moved in, 7 moved out, net +11 (sign test p ~0.04).
+      - bge: 23 in, 9 out, net +14.
+      - By type, fusion -> MiniLM: text 121 -> 122, tables 15 -> 20,
+        figures 19 -> 24.
+  - MiniLM vs bge, answers only one of them gets:
+
+      set, cutoff     bge only   MiniLM only
+      easy, top 3         7          15
+      hard, top 3        20           9
+      easy, top 6         3           8
+      hard, top 6         9           6
+
+3. CONCLUSIONS
+--------------
+1. BM25 is a clear win over ts_rank_cd at no cost in speed. On the hard set
+   the new pipeline puts 166 answers in the top 6 against 153 for the old one.
+   The gain is mostly in figures (24 against 18) and tables (20 against 15).
+2. The gain comes from the candidate pool: 182 of 200 answers reach the
+   reranker, against 163 with the old keyword ranking.
+3. The reranker is worth its ~2.5 s per question, but almost only for tables
+   and figures. Their searchable text (caption, column names, figure
+   description) is short, so word counts and embeddings judge it poorly. For
+   text passages fusion alone does about as well.
+4. MiniLM stays. bge ranks a little better on realistic questions and a little
+   worse on keyword-heavy ones. At the top 6 the two differ by 3 to 5
+   questions either way, within chance. bge takes 3.5x the time on this CPU
+   and gave worse answers on q09 and q23.
+5. Better retrieval does not always mean better answers. Passage order and
+   which extra tables are added change what the LLM reads (q09).
+6. Generated questions need a hardening pass. Written while looking at the
+   passage, they flatter keyword search (BM25 alone: 191 of 200 in the top 6
+   on the easy set, 155 on the hard set).
+7. Vector search is the weaker branch even on the hard set (148 against 155
+   in the top 6), which points at the embedding model.
+
+4. NEXT STEPS
+-------------
+- 18 hard-set answers never reach the reranker, and no ranking can fix those.
+  Try a stronger embedding model (bge-base, e5-large). It means re-embedding
+  the 4,854 chunks, roughly 20-30 minutes on CPU.
+- Reranking only table and figure candidates could cut reranking time. Test
+  it on the hard set (ranking) and the 26 questions (answers) before using it.
+- Switch to bge-reranker-base if the system moves to a GPU. The table
+  thresholds in rag/generation.py would need setting again.
+
+5. CAVEATS
+----------
+- The 26 eval questions cover only the first 6 papers and 7 model cards, and
+  were graded once by one judge (q09, q10, q23 and q24 rerun 3 times).
+- The generated sets measure retrieval only, not answers. Each question has
+  one gold passage, though another chunk may sometimes answer it too.
+- The hard set still shares common words with its passages, so BM25 keeps
+  some advantage.
+- All timings are on one laptop CPU (8 cores).
+
+6. FILES
+--------
+rag/retrieval/bm25.py                  BM25 index and search
+rag/retrieval/retriever.py             vector + BM25 fusion, then rerank
+eval/retrieval_recall.py               rank of the answer passage per stage
+eval/make_retrieval_questions.py       generates the 200 questions
+eval/harden_retrieval_questions.py     rewrites them into the hard set
+eval/retrieval_questions.json          easy set
+eval/retrieval_questions_hard.json     hard set
+eval/retrieval_recall_6papers.json     recall, 26 questions, 6 papers
+eval/retrieval_recall_106papers.json   recall, 26 questions, 106 papers
+eval/retrieval_recall_200q.json        recall, easy set
+eval/retrieval_recall_200q_hard.json   recall, hard set
+eval/simple_106papers_old_pipeline.json  graded answers, old pipeline
+eval/simple_106papers_bm25_bge.json      graded answers, BM25 + bge
