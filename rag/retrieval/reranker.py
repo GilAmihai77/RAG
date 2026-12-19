@@ -11,6 +11,7 @@ indexed (caption/headers, never the markdown grid) -- see
 rag.parsing.tables.table_embedding_text for the rationale.
 """
 import logging
+import os
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
@@ -32,7 +33,9 @@ def get_reranker() -> "CrossEncoder":
     from sentence_transformers import CrossEncoder
 
     settings = get_settings()
-    log.info("Loading reranker %s", settings.reranker_model)
+    # process-wide: the query embedder runs on the same threads
+    torch.set_num_threads(settings.torch_threads or os.cpu_count() or 1)
+    log.info("Loading reranker %s (%d threads)", settings.reranker_model, torch.get_num_threads())
     # raw logits for every model: some (bge) default to a sigmoid, which would
     # put their scores on a different scale from the thresholds in rag.generation
     return CrossEncoder(

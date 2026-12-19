@@ -15,6 +15,7 @@ Full table grids and figure images enter the pipeline only after final top-k
 selection (rag.retrieval.context.build_context).
 """
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Literal
 
 import numpy as np
@@ -82,6 +83,13 @@ _ROWS_SQL = text(
 )
 
 
+@lru_cache(maxsize=128)
+def _query_embedding(query: str) -> str:
+    """One embedding per query string: answering a question searches it twice
+    (top k, then the extra tables in rag.generation.retrieve_context)."""
+    return _vector_literal(get_embedder().embed_text([query], is_query=True)[0])
+
+
 def fuse(vector_ids: list[str], text_ids: list[str], alpha: float, rrf_k: int) -> dict[str, float]:
     """Weighted Reciprocal Rank Fusion of two best-first id lists."""
     scores: dict[str, float] = {}
@@ -114,14 +122,11 @@ def retrieve(
     # With reranking on, pull a wider fused pool for the cross-encoder to sort.
     fetch_k = max(k, settings.rerank_candidates) if rerank else k
 
-    embedder = get_embedder()
-    query_embedding = embedder.embed_text([query], is_query=True)[0]
-
     with get_session() as session:
         vector_hits = session.execute(
             _VECTOR_SQL,
             {
-                "query_embedding": _vector_literal(query_embedding),
+                "query_embedding": _query_embedding(query),
                 "modality": modality,
                 "doc_ids": doc_ids,
                 "candidate_k": candidate_k,

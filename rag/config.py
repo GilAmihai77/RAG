@@ -101,6 +101,11 @@ class Settings(BaseSettings):
     # every chunk whole.
     reranker_max_length: int = 512
     rerank_candidates: int = 30  # fused candidates fed to the cross-encoder
+    # CPU threads for torch (reranker and query embedding), set when the
+    # reranker loads. None = every logical core: on the 8-core dev laptop 30
+    # pairs take 2.7 s against 3.5 s with torch's default of 4, but other
+    # programs slow down while it runs. Lower it to leave cores free.
+    torch_threads: int | None = None
 
 
 @lru_cache
