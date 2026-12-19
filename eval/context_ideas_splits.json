@@ -1,0 +1,91 @@
+{
+ "q01": [
+  "Mini-Frontier-Lab evaluation total trials",
+  "Mini-Frontier-Lab evaluation total agent hours"
+ ],
+ "q02": [
+  "How long does TAME take to calibrate Llama-2-7B",
+  "What hardware is used for TAME calibration of Llama-2-7B"
+ ],
+ "q03": [
+  "Which LLM acted as the agent in the PolyCoSci campaigns?"
+ ],
+ "q04": [
+  "SGD-RA benchmark number of revisions",
+  "SGD-RA benchmark dataset source"
+ ],
+ "q05": [
+  "Vision-DeepResearch-8B overall accuracy on MI-MMSearch with agent inference"
+ ],
+ "q06": [
+  "Mini-Frontier-Lab meta-task SWE-bench Verified agent with largest loss and point difference",
+  "Which agent performed worst on SWE-bench Verified in Mini-Frontier-Lab and by how many points"
+ ],
+ "q07": [
+  "What accuracy does LightRAG get on Symptom2Disease (S2D) in the HarnessKG paper's retriever comparison?"
+ ],
+ "q08": [
+  "ViT-base 1KVP approximate multiplier TAME ImageNet accuracy",
+  "ViT-base 1KVP approximate multiplier TransAxx ImageNet accuracy",
+  "TAME vs TransAxx ImageNet accuracy comparison ViT-base 1KVP approximate multiplier"
+ ],
+ "q09": [
+  "Mini-Frontier-Lab full-loop checkpoints win rates against SmolLM2-360M-Instruct",
+  "Which Mini-Frontier-Lab full-loop checkpoints won more than 50% of chats against SmolLM2-360M-Instruct"
+ ],
+ "q10": [
+  "MI-MMSearch adjusted odds ratio of correct answer for 2-image questions",
+  "MI-MMSearch confidence interval for adjusted odds ratio of correct answer for 2-image questions includes 1"
+ ],
+ "q11": [
+  "How does HarnessKG decide whether a new memory candidate is worth keeping during its search?"
+ ],
+ "q12": [
+  "How does TAME correct multiplier errors at inference time without adding extra arithmetic?"
+ ],
+ "q13": [
+  "Why do a snapshot and a plain undo log fail when a user restates a dependent value and then reverts the revision in the justification ledger context",
+  "How does the justification ledger avoid the failure that occurs with snapshot and plain undo log when reverting a revision after restating a dependent value"
+ ],
+ "q14": [
+  "HarnessKG iterative LLM loop feedback mechanism",
+  "PolyCoSci iterative LLM loop feedback mechanism"
+ ],
+ "q15": [
+  "Mini-Frontier-Lab benchmark size and best model performance",
+  "MI-MMSearch benchmark size and best model performance",
+  "Comparison of Mini-Frontier-Lab and MI-MMSearch in terms of benchmark size and best model performance"
+ ],
+ "q16": [
+  "Which papers use Claude Opus 4.8 in their experiments and for what purpose?"
+ ],
+ "q17": [
+  "gpt-6-2-astra performance in Mini-Frontier-Lab full-loop",
+  "gpt-6-2-astra performance in meta-task and comparison with full-loop",
+  "reasons for performance difference between gpt-6-2-astra in Mini-Frontier-Lab full-loop vs meta-task"
+ ],
+ "q18": [
+  "hardware benefits of using 1KX5 multiplier with TAME",
+  "accuracy risks of using 1KX5 multiplier with TAME"
+ ],
+ "q21": [
+  "granite-embedding-small-english-r2 embedding size",
+  "granite-embedding-small-english-r2 maximum context length"
+ ],
+ "q22": [
+  "jina-reranker-v3 base model architecture",
+  "Jina recommended version for new projects jina-reranker-v3"
+ ],
+ "q23": [
+  "Which rerankers support multiple languages",
+  "List multilingual rerankers in the knowledge base"
+ ],
+ "q24": [
+  "Does Qwen3-Reranker-8B beat Qwen3-Reranker-4B on MTEB-R?",
+  "Does Qwen3-Reranker-8B beat Qwen3-Reranker-4B on FollowIR?"
+ ],
+ "q25": [
+  "SGD-RA dialogue revision paper Gemma 4 models tested",
+  "Gemma 4 model cards context window and input types"
+ ]
+}
